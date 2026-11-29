@@ -12,7 +12,7 @@ permissions:
 jobs:
   run-smart-manager:
     runs-on: ubuntu-latest
-    
+
     steps:
       - name: 📥 檢出程式碼
         uses: actions/checkout@v4
@@ -26,25 +26,25 @@ jobs:
         run: pip install requests
 
       - name: 🚀 執行智慧管理員 (抓取朋友與原作者車次)
-  env:
-    GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
-  run: python change/auto_smart_manager.py
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: python change/auto_smart_manager.py
 
       - name: 💾 自動提交並推播 (Commit & Push)
         run: |
           git config --local user.email "actions@github.com"
           git config --local user.name "Smart Manager Bot"
-          
+
           # 1. 加入 data/ 資料夾內的日期檔變動
           git add data/
-          
+
           # 2. 安全處理「給程式看」的暫存 JSON 檔
           if [ -f pending_trains.json ]; then
             git add -f pending_trains.json
           else
             git rm --ignore-unmatch pending_trains.json
           fi
-          
+
           # 3. 安全處理「暫存等待車次」報告文字檔
           if [ -f catch_log.txt ]; then
             git add -f catch_log.txt
@@ -58,7 +58,7 @@ jobs:
           else
             git rm --ignore-unmatch merged_history.txt
           fi
-          
+
           # 5. 提交並更新
           if git diff-index --quiet HEAD --; then
             echo "沒有檔案變動，略過提交。"
