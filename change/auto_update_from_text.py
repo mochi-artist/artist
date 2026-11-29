@@ -483,7 +483,7 @@ def process_text_update():
 
     for idx, line in enumerate(lines):
         line = line.strip()
-        if not line:
+        if not line or line.startswith('#') or line.startswith('//'):
             continue
 
         found_dates = parse_date(line)
