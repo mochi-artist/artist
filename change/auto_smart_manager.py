@@ -10,19 +10,28 @@ import requests
 
 # ================= 自動定位根目錄 =================
 SCRIPT_DIR = os.path.dirname(os.path.abspath(__file__))
-if os.path.exists(os.path.join(os.getcwd(), "final_train_diagram.json")) or os.path.exists(os.path.join(os.getcwd(), "data")):
+if (
+    os.path.exists(os.path.join(os.getcwd(), "data all"))
+    or os.path.exists(os.path.join(os.getcwd(), "data"))
+    or os.path.exists(os.path.join(os.getcwd(), "final_train_diagram.json"))
+):
     BASE_DIR = os.getcwd()
-elif os.path.exists(os.path.join(os.path.dirname(SCRIPT_DIR), "final_train_diagram.json")) or os.path.exists(os.path.join(os.path.dirname(SCRIPT_DIR), "data")):
+elif (
+    os.path.exists(os.path.join(os.path.dirname(SCRIPT_DIR), "data all"))
+    or os.path.exists(os.path.join(os.path.dirname(SCRIPT_DIR), "data"))
+    or os.path.exists(os.path.join(os.path.dirname(SCRIPT_DIR), "final_train_diagram.json"))
+):
     BASE_DIR = os.path.dirname(SCRIPT_DIR)
 else:
     BASE_DIR = os.getcwd()
 
 # ================= 設定區 =================
 TARGET_DIR = os.path.join(BASE_DIR, "data")
-MASTER_FILE_PATH = os.path.join(BASE_DIR, "final_train_diagram.json")
+DATA_ALL_DIR = os.path.join(BASE_DIR, "data all")
+MASTER_FILE_PATH = os.path.join(BASE_DIR, "final_train_diagram.json")  # 僅作 data all/ 無對應版本時的備援
 PENDING_FILE = os.path.join(BASE_DIR, "pending_trains.json")
-CATCH_LOG_FILE = os.path.join(BASE_DIR, "catch_log.txt")            # 僅顯示：預備等著抓的暫存車次 (pending_trains.json)
-MERGED_HISTORY_FILE = os.path.join(BASE_DIR, "merged_history.txt")  # 🌟 專門顯示：已經抓進 data/ 檔案內的所有加班車
+CATCH_LOG_FILE = os.path.join(BASE_DIR, "catch_log.txt")               # 僅顯示：預備等著抓的暫存車次 (pending_trains.json)
+MERGED_HISTORY_FILE = os.path.join(BASE_DIR, "merged_history.txt")     # 🌟 專門顯示：已經抓進 data/ 檔案內的所有加班車
 TRAIN_ID_KEY = "Train"
 
 # 自動取得台灣時間 (UTC+8)「今天」的 YYYYMMDD 數值
@@ -175,6 +184,18 @@ def get_filename_date(filename):
         return 0
 
 
+def parse_diagram_epoch_date(filename):
+    """解析 data all/final_train_diagram_xxxxxxx.json 檔名中的生效日期（支援民國 7 碼與西元 8 碼）"""
+    match = re.match(r"^final_train_diagram_(\d{7,8})\.json$", filename)
+    if not match:
+        return None
+    raw = match.group(1)
+    if len(raw) == 7:
+        ad_year = int(raw[:3]) + 1911
+        return int(f"{ad_year}{raw[3:]}")
+    return int(raw)
+
+
 def fetch_json(url):
     if not url:
         return None
@@ -258,18 +279,87 @@ def load_local_file(path):
         return []
 
 
-def load_master_ids():
+def load_train_ids_from_file(path):
     ids = set()
-    if os.path.exists(MASTER_FILE_PATH):
+    if os.path.exists(path):
         try:
-            with open(MASTER_FILE_PATH, 'r', encoding='utf-8') as f:
+            with open(path, 'r', encoding='utf-8') as f:
                 data = extract_train_list(json.load(f))
                 for t in data:
                     if isinstance(t, dict):
-                        ids.add(str(t.get(TRAIN_ID_KEY, t.get("TrainNo", ""))))
+                        tid = str(t.get(TRAIN_ID_KEY, t.get("TrainNo", ""))).strip()
+                        if tid:
+                            ids.add(tid)
         except Exception:
             pass
     return ids
+
+
+def load_master_epochs():
+    """
+    掃描 data all/ 內所有 final_train_diagram_xxxxxxx.json 作為各改點日期起生效的基準總表，
+    並保留根目錄 final_train_diagram.json 作為無對應版本時的備援。
+    """
+    default_ids = load_train_ids_from_file(MASTER_FILE_PATH)
+    epochs = []
+
+    if os.path.isdir(DATA_ALL_DIR):
+        for fname in sorted(os.listdir(DATA_ALL_DIR)):
+            epoch_date = parse_diagram_epoch_date(fname)
+            if epoch_date is None:
+                continue
+            fpath = os.path.join(DATA_ALL_DIR, fname)
+            ids = load_train_ids_from_file(fpath)
+            if ids:
+                epochs.append((epoch_date, fname, ids))
+
+    epochs.sort(key=lambda x: x[0])
+    return epochs, default_ids
+
+
+def get_master_for_date(date_val, master_epochs, default_ids):
+    """依據目標日期選出 <= 該日期的最新改點基準檔，回傳 (檔名, 正規車次集合)"""
+    try:
+        d_int = int(str(date_val).replace("-", "").strip())
+    except Exception:
+        return os.path.basename(MASTER_FILE_PATH), default_ids
+
+    for epoch_date, fname, ids in reversed(master_epochs):
+        if d_int >= epoch_date:
+            return fname, ids
+    return os.path.basename(MASTER_FILE_PATH), default_ids
+
+
+def print_active_epoch_ranges(master_epochs, default_ids):
+    """印出今日與未來各改點基準檔各自負責的日期區塊"""
+    if not master_epochs:
+        print(f"📚 未於 data all/ 找到改點基準檔，改用備援 {os.path.basename(MASTER_FILE_PATH)}（{len(default_ids)} 筆正規車次）")
+        return
+
+    # 找出今日 (START_DATE) 生效的那一份基準檔索引
+    active_idx = -1
+    for i, (epoch_date, _, _) in enumerate(master_epochs):
+        if START_DATE >= epoch_date:
+            active_idx = i
+
+    print("📚 基準總表時間分區設定（依 data all/ 自動切換）：")
+    relevant_indices = []
+    if active_idx != -1:
+        relevant_indices.append(active_idx)
+    for i in range(active_idx + 1, len(master_epochs)):
+        relevant_indices.append(i)
+
+    for idx_pos, i in enumerate(relevant_indices):
+        epoch_date, fname, ids = master_epochs[i]
+        range_start = START_DATE if i == active_idx else epoch_date
+        if idx_pos + 1 < len(relevant_indices):
+            next_epoch_date = master_epochs[relevant_indices[idx_pos + 1]][0]
+            end_dt = datetime.strptime(str(next_epoch_date), "%Y%m%d") - timedelta(days=1)
+            range_end = end_dt.strftime("%Y%m%d")
+        else:
+            range_end = "未來"
+        tag = "今日生效" if i == active_idx else "未來改點"
+        print(f"   • [{tag}] {range_start} ~ {range_end} ➔ {fname}（{len(ids)} 筆正規車次）")
 
 
 def load_dicts():
@@ -353,7 +443,7 @@ def print_source_detection_summary(source_reports):
 
 
 # 🌟 【二、已經抓進 data/ 檔案內的加班車】：完整掃描 data/ 並寫入 merged_history.txt
-def generate_merged_in_data_txt(master_ids, source_map_by_date, newly_patched_ids_by_date, s_map, c_map):
+def generate_merged_in_data_txt(master_epochs, default_master_ids, source_map_by_date, newly_patched_ids_by_date, s_map, c_map):
     now_str = (datetime.now(timezone.utc) + timedelta(hours=8)).strftime('%Y-%m-%d %H:%M:%S')
     merged_in_data = defaultdict(list)
 
@@ -365,6 +455,7 @@ def generate_merged_in_data_txt(master_ids, source_map_by_date, newly_patched_id
             if fdate < START_DATE:
                 continue
             date_str = str(fdate)
+            _, date_master_ids = get_master_for_date(fdate, master_epochs, default_master_ids)
             fpath = os.path.join(TARGET_DIR, fname)
             local_trains = load_local_file(fpath) or []
 
@@ -372,7 +463,7 @@ def generate_merged_in_data_txt(master_ids, source_map_by_date, newly_patched_id
                 if not isinstance(t, dict):
                     continue
                 tid = str(t.get(TRAIN_ID_KEY, t.get("TrainNo", "")))
-                if (not tid or tid in master_ids or
+                if (not tid or tid in date_master_ids or
                     any(tid.startswith(p) for p in EXCLUDE_PREFIXES) or
                     any(k in tid for k in EXCLUDE_KEYWORDS)):
                     continue
@@ -506,8 +597,8 @@ def main():
     print(f"🔑 GITHUB_TOKEN 狀態: {'已載入 (使用授權額度)' if GITHUB_TOKEN else '⚠️ 未設定 (匿名額度易觸發 HTTP 403)'}")
 
     s_map, c_map = load_dicts()
-    master_ids = load_master_ids()
-    print(f"📚 基準總表 ({os.path.basename(MASTER_FILE_PATH)}) 已載入，共 {len(master_ids)} 筆正規車次")
+    master_epochs, default_master_ids = load_master_epochs()
+    print_active_epoch_ranges(master_epochs, default_master_ids)
 
     all_data_pool = defaultdict(list)
     seen_trains_by_date = defaultdict(set)
@@ -567,6 +658,7 @@ def main():
             fname = file.get("name", "")
             fdate = get_filename_date(fname)
             date_str = str(fdate)
+            epoch_fname, date_master_ids = get_master_for_date(fdate, master_epochs, default_master_ids)
 
             raw = fetch_json(file.get("download_url"))
             if not raw:
@@ -581,7 +673,7 @@ def main():
             for t in trains:
                 if isinstance(t, dict):
                     tid = str(t.get(TRAIN_ID_KEY, t.get("TrainNo", "")))
-                    if (not tid or tid in master_ids or
+                    if (not tid or tid in date_master_ids or
                         any(tid.startswith(p) for p in EXCLUDE_PREFIXES) or
                         any(k in tid for k in EXCLUDE_KEYWORDS)):
                         continue
@@ -600,20 +692,31 @@ def main():
                     rep_info["captured_trains"] += 1
                     file_captured += 1
 
-            print(f"   📥 已抓取 [{label}] {fname} -> 總車次: {len(trains)} 筆 | 新增特殊/加班車: {file_captured} 筆 | 跳過重複: {file_skipped} 筆")
+            print(f"   📥 已抓取 [{label}] {fname} [基準: {epoch_fname}] -> 總車次: {len(trains)} 筆 | 新增特殊/加班車: {file_captured} 筆 | 跳過重複: {file_skipped} 筆")
             time.sleep(0.05)
 
         source_reports.append(rep_info)
 
-    # 2. 合併本地舊有的 pending_trains.json
+    # 2. 合併本地舊有的 pending_trains.json（凡出現在該日期基準檔內的車次一律刪除）
+    pruned_pending_total = 0
+    pruned_pending_summary = []
     if os.path.exists(PENDING_FILE):
         try:
             with open(PENDING_FILE, 'r', encoding='utf-8') as f:
                 saved_data = json.load(f)
-                for date_str, trains in saved_data.items():
-                    for t in trains:
+                for date_str, trains in sorted(saved_data.items()):
+                    epoch_fname, date_master_ids = get_master_for_date(date_str, master_epochs, default_master_ids)
+                    pruned_this_date = 0
+                    for raw_t in trains:
+                        t = normalize_train_obj(raw_t)
+                        if not t:
+                            continue
                         tid = str(t.get(TRAIN_ID_KEY, t.get("TrainNo", "")))
-                        if (not tid or tid in master_ids or
+                        if tid in date_master_ids:
+                            pruned_this_date += 1
+                            pruned_pending_total += 1
+                            continue
+                        if (not tid or
                             any(tid.startswith(p) for p in EXCLUDE_PREFIXES) or
                             any(k in tid for k in EXCLUDE_KEYWORDS)):
                             continue
@@ -623,8 +726,15 @@ def main():
                         t["_source"] = t.get("_source", "本地暫存(pending)")
                         seen_trains_by_date[date_str].add(tid)
                         all_data_pool[date_str].append(t)
-        except Exception:
-            pass
+                    if pruned_this_date > 0:
+                        pruned_pending_summary.append(f"{date_str}: 刪除 {pruned_this_date} 筆 ({epoch_fname})")
+        except Exception as e:
+            print(f"⚠️ 讀取 pending_trains.json 時發生錯誤: {e}")
+
+    if pruned_pending_total > 0:
+        print(f"\n🧹 已從 pending_trains.json 刪除 {pruned_pending_total} 筆基準檔既有車次：")
+        for msg in pruned_pending_summary:
+            print(f"   - {msg}")
 
     # 3. 處理跨午夜 04:00 切分車次
     final_data_pool = defaultdict(list)
@@ -661,11 +771,13 @@ def main():
 
     os.makedirs(TARGET_DIR, exist_ok=True)
 
-    for date_str, candidates in all_data_pool.items():
+    for date_str, candidates in sorted(all_data_pool.items()):
+        # 依該日期對應的基準檔再次把關（避免跨日切分進新改點日的正規車次殘留）
+        _, date_master_ids = get_master_for_date(date_str, master_epochs, default_master_ids)
         unique_dict = {}
         for t in candidates:
             tid = str(t.get(TRAIN_ID_KEY, ""))
-            if tid and tid not in unique_dict:
+            if tid and tid not in date_master_ids and tid not in unique_dict:
                 unique_dict[tid] = t
         unique = list(unique_dict.values())
 
@@ -704,7 +816,7 @@ def main():
 
     if keep_in_pending:
         clean_pending = {}
-        for d_str, t_list in keep_in_pending.items():
+        for d_str, t_list in sorted(keep_in_pending.items()):
             clean_pending[d_str] = []
             for t in t_list:
                 t_clean = copy.deepcopy(t)
@@ -724,7 +836,7 @@ def main():
     print_source_detection_summary(source_reports)
 
     # (2) 已經抓進 data/ 檔案內的加班車：寫入 merged_history.txt
-    generate_merged_in_data_txt(master_ids, source_map_by_date, newly_patched_ids_by_date, s_map, c_map)
+    generate_merged_in_data_txt(master_epochs, default_master_ids, source_map_by_date, newly_patched_ids_by_date, s_map, c_map)
 
     # (3) 預備等著抓的暫存車次 (pending_trains.json)：寫入 catch_log.txt
     generate_catch_log_txt(keep_in_pending, s_map, c_map)
