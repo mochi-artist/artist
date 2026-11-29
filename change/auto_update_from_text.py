@@ -121,14 +121,28 @@ def build_source_file_list(whitelist_epochs):
     """
     組合來源檔載入順序（後者覆蓋前者）：
     1. 根目錄 final_train_diagram.json（輔）
-    2. data all/ 內各期改點檔（依日期由舊到新，以最新為主）
-    3. extratrain_data.json（臨時加班車專屬來源，優先權最高）
+    2. data all/ 內各期改點檔（依日期由舊到新）
+    3. 根目錄 final_train_diagram_*.json（自動掃描含加班車的來源檔，且不加入白名單鎖定）
+    4. extratrain_data.json（臨時加班車專屬來源，優先權最高）
     """
     ordered = []
     if os.path.exists(FINAL_WHITELIST_FILE):
         ordered.append((os.path.basename(FINAL_WHITELIST_FILE), FINAL_WHITELIST_FILE))
     for _, fname, fpath, _ in whitelist_epochs:
         ordered.append((f"data all/{fname}", fpath))
+
+    # 🌟 自動掃描根目錄的 final_train_diagram_*.json（如 final_train_diagram_1151229.json）
+    root_diagrams = []
+    for fname in sorted(os.listdir(BASE_DIR)):
+        if fname.startswith('final_train_diagram_') and fname.endswith('.json'):
+            fpath = os.path.join(BASE_DIR, fname)
+            if os.path.isfile(fpath):
+                epoch_date = parse_diagram_epoch_date(fname) or 0
+                root_diagrams.append((epoch_date, fname, fpath))
+    root_diagrams.sort(key=lambda x: (x[0], x[1]))
+    for _, fname, fpath in root_diagrams:
+        ordered.append((fname, fpath))
+
     for extra_path in EXTRA_SOURCE_FILES:
         ordered.append((os.path.basename(extra_path), extra_path))
     return ordered
