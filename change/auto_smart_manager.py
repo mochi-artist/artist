@@ -1,11 +1,12 @@
-import requests
+import copy
 import json
 import os
-import time
 import re
-import copy
-from datetime import datetime, timedelta, timezone
+import time
 from collections import defaultdict
+from datetime import datetime, timedelta, timezone
+
+import requests
 
 # ================= 自動定位根目錄 =================
 SCRIPT_DIR = os.path.dirname(os.path.abspath(__file__))
@@ -31,18 +32,29 @@ START_DATE = int(TW_NOW.strftime("%Y%m%d"))
 EXCLUDE_PREFIXES = ["29", "47", "48", "49", "6631", "6632", "6633"]
 EXCLUDE_KEYWORDS = ["(林)", "(高)"]
 
+# 外部資料抓進來時自動替換的站碼（相容外部倉庫仍使用舊樹調代碼 1045）
+STATION_CODE_REMAP = {
+    "1045": "1998",
+}
+
 # 抓取順序：朋友倉庫優先抓取，原作者排第二
 TARGETS = [
     ("朋友倉庫", "mochi-artist", "TRA-Timetable-Data", "Timetable-Json"),
-    ("原作者倉庫", "billy1125", "billy1125.github.io", "data")
+    ("原作者倉庫", "billy1125", "billy1125.github.io", "data"),
 ]
 
-HEADERS = {
-    "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) TRA-Smart-Manager/1.0",
-    "Accept": "application/vnd.github.v3+json"
+# GitHub API 與 Raw 下載標頭分離
+GITHUB_TOKEN = os.environ.get("GITHUB_TOKEN", "").strip()
+API_HEADERS = {
+    "Accept": "application/vnd.github+json",
+    "User-Agent": "mochi-artist-smart-manager/1.0",
 }
-if os.environ.get("GITHUB_TOKEN"):
-    HEADERS["Authorization"] = f"token {os.environ['GITHUB_TOKEN']}"
+if GITHUB_TOKEN:
+    API_HEADERS["Authorization"] = f"Bearer {GITHUB_TOKEN}"
+
+RAW_HEADERS = {
+    "User-Agent": "mochi-artist-smart-manager/1.0",
+}
 
 CHINESE_NAME_MAP = {
     "taroko": "太魯閣", "kuaimu": "檜木", "puyuma": "普悠瑪",
@@ -110,6 +122,12 @@ TEMP_110F_RULES = {
 }
 # =========================================
 
+
+def remap_station_code(code):
+    raw = str(code or "").strip()
+    return STATION_CODE_REMAP.get(raw, raw)
+
+
 def find_4am_cutoff_index(time_infos):
     has_early_morning = False
     for i, info in enumerate(time_infos):
@@ -122,6 +140,7 @@ def find_4am_cutoff_index(time_infos):
                 return i
     return -1
 
+
 def split_cross_day_trains(train_list):
     current_day_trains = []
     next_day_trains = []
@@ -130,7 +149,7 @@ def split_cross_day_trains(train_list):
         if not time_infos:
             current_day_trains.append(train)
             continue
-            
+
         cutoff_idx = find_4am_cutoff_index(time_infos)
         if cutoff_idx != -1:
             train_part1 = copy.deepcopy(train)
@@ -147,23 +166,30 @@ def split_cross_day_trains(train_list):
             current_day_trains.append(train)
     return current_day_trains, next_day_trains
 
+
 def get_filename_date(filename):
     try:
         clean_name = filename.replace(".json", "").replace("-", "").strip()
         return int(clean_name)
-    except:
+    except Exception:
         return 0
 
+
 def fetch_json(url):
-    try:
-        res = requests.get(url, headers=HEADERS, timeout=20)
-        return res.json() if res.status_code == 200 else None
-    except:
+    if not url:
         return None
+    try:
+        res = requests.get(url, headers=RAW_HEADERS, timeout=20)
+        return res.json() if res.status_code == 200 else None
+    except Exception:
+        return None
+
 
 def normalize_train_obj(t):
     if not isinstance(t, dict):
         return None
+
+    # TDX 格式轉台鐵標準格式
     if "TrainInfo" in t and isinstance(t["TrainInfo"], dict):
         ti = t["TrainInfo"]
         stop_times = t.get("StopTimes", [])
@@ -171,10 +197,12 @@ def normalize_train_obj(t):
         for idx, st in enumerate(stop_times, 1):
             arr = st.get("ArrivalTime", st.get("DepartureTime", "00:00"))
             dep = st.get("DepartureTime", st.get("ArrivalTime", "00:00"))
-            if len(arr) == 5: arr += ":00"
-            if len(dep) == 5: dep += ":00"
+            if len(arr) == 5:
+                arr += ":00"
+            if len(dep) == 5:
+                dep += ":00"
             time_infos.append({
-                "Station": str(st.get("StationID", "")),
+                "Station": remap_station_code(st.get("StationID", "")),
                 "ARRTime": arr,
                 "DEPTime": dep,
                 "Order": str(st.get("StopSequence", idx))
@@ -186,7 +214,19 @@ def normalize_train_obj(t):
             "LineDir": str(ti.get("Direction", "1")),
             "TimeInfos": time_infos
         }
+
+    # 原生台鐵格式亦套用站碼轉換（如 1045 -> 1998）
+    if STATION_CODE_REMAP:
+        for list_key in ("TimeInfos", "Timetables"):
+            if isinstance(t.get(list_key), list):
+                for st in t[list_key]:
+                    if isinstance(st, dict):
+                        if "Station" in st:
+                            st["Station"] = remap_station_code(st["Station"])
+                        if "StationID" in st:
+                            st["StationID"] = remap_station_code(st["StationID"])
     return t
+
 
 def extract_train_list(data):
     raw_list = []
@@ -199,6 +239,7 @@ def extract_train_list(data):
                 break
         if not raw_list and TRAIN_ID_KEY in data:
             raw_list = [data]
+
     normalized = []
     for item in raw_list:
         nt = normalize_train_obj(item)
@@ -206,13 +247,16 @@ def extract_train_list(data):
             normalized.append(nt)
     return normalized
 
+
 def load_local_file(path):
-    if not os.path.exists(path): return None
+    if not os.path.exists(path):
+        return None
     try:
         with open(path, 'r', encoding='utf-8') as f:
             return extract_train_list(json.load(f))
-    except:
+    except Exception:
         return []
+
 
 def load_master_ids():
     ids = set()
@@ -223,9 +267,10 @@ def load_master_ids():
                 for t in data:
                     if isinstance(t, dict):
                         ids.add(str(t.get(TRAIN_ID_KEY, t.get("TrainNo", ""))))
-        except:
+        except Exception:
             pass
     return ids
+
 
 def load_dicts():
     s_map, c_map = {}, {}
@@ -248,7 +293,7 @@ def load_dicts():
                         for st_key, st in stations.items():
                             if isinstance(st, dict) and "ID" in st and "DSC" in st:
                                 s_map[str(st["ID"]).replace("_LOOP", "")] = st["DSC"]
-        except:
+        except Exception:
             pass
 
     c_path = None
@@ -261,15 +306,18 @@ def load_dicts():
             with open(c_path, 'r', encoding='utf-8') as f:
                 data = json.load(f)
                 c_map = {str(k): v for k, v in data.items()}
-        except:
+        except Exception:
             pass
     return s_map, c_map
+
 
 def train_sort_key(train_obj):
     tid = str(train_obj.get(TRAIN_ID_KEY, "0"))
     match = re.match(r"^(\d+)([a-zA-Z]*)", tid)
-    if match: return (int(match.group(1)), match.group(2)) 
+    if match:
+        return (int(match.group(1)), match.group(2))
     return (float('inf'), tid)
+
 
 def format_train_log(t, s_map, c_map):
     tid = str(t.get(TRAIN_ID_KEY, t.get("TrainNo", "?")))
@@ -287,19 +335,22 @@ def format_train_log(t, s_map, c_map):
     src_tag = f" [來源: {src}]" if src else ""
     return f"  ➜ [{tid}] {chi} {code} ({st_name} -> {end_name}){src_tag}"
 
+
 # 🌟 【一、外部來源連線與檔案偵測狀態】：只印在終端機 (GitHub Actions .yml 執行紀錄)，不寫入 TXT
 def print_source_detection_summary(source_reports):
     print("\n" + "=" * 60)
     print("📡 【外部來源連線與檔案偵測狀態 (僅顯示於 Action 終端機)】")
     for rep in source_reports:
         status_icon = "✅ 讀取成功" if rep["connected"] else f"❌ 讀取失敗 (HTTP {rep['status_code']})"
+        extra_err = f" | 原因: {rep['error_msg']}" if rep.get("error_msg") else ""
         print(
-            f"  • {rep['label']} ({rep['user']}/{rep['repo']}/{rep['path']}): {status_icon}\n"
+            f"  • {rep['label']} ({rep['user']}/{rep['repo']}/{rep['path']}): {status_icon}{extra_err}\n"
             f"    - 資料夾內 JSON 總數: {rep['total_files']} 個 (最新檔案日期: {rep['latest_date'] or '無'})\n"
             f"    - 符合條件 (>={START_DATE}) 並成功抓取: {len(rep['fetched_files'])} 個檔案\n"
             f"    - 篩選出特殊/加班車: {rep['captured_trains']} 筆 (因優先順序跳過重複: {rep['skipped_dups']} 筆)"
         )
     print("=" * 60 + "\n")
+
 
 # 🌟 【二、已經抓進 data/ 檔案內的加班車】：完整掃描 data/ 並寫入 merged_history.txt
 def generate_merged_in_data_txt(master_ids, source_map_by_date, newly_patched_ids_by_date, s_map, c_map):
@@ -354,7 +405,8 @@ def generate_merged_in_data_txt(master_ids, source_map_by_date, newly_patched_id
     except Exception as e:
         print(f"❌ 寫入 {MERGED_HISTORY_FILE} 失敗: {e}")
 
-# 🌟 【四、暫存於 pending_trains.json 等待中的車次】：單獨保留在 catch_log.txt
+
+# 🌟 【三、暫存於 pending_trains.json 等待中的車次】：單獨保留在 catch_log.txt
 def generate_catch_log_txt(keep_in_pending, s_map, c_map):
     now_str = (datetime.now(timezone.utc) + timedelta(hours=8)).strftime('%Y-%m-%d %H:%M:%S')
     lines = []
@@ -378,10 +430,11 @@ def generate_catch_log_txt(keep_in_pending, s_map, c_map):
     except Exception as e:
         print(f"❌ 寫入 {CATCH_LOG_FILE} 失敗: {e}")
 
+
 # 🌟 最終大檢查與強制覆寫功能
 def run_post_processing_corrections():
     print("\n🔧 正在執行最終資料校正 (CarClass 自動替換與 110F 專車規則)...")
-    
+
     if os.path.exists(PENDING_FILE):
         try:
             with open(PENDING_FILE, 'r', encoding='utf-8') as f:
@@ -405,29 +458,30 @@ def run_post_processing_corrections():
 
     if not os.path.exists(TARGET_DIR):
         return
-        
+
     for filename in os.listdir(TARGET_DIR):
-        if not filename.endswith(".json"): continue
+        if not filename.endswith(".json"):
+            continue
         date_str = filename.replace(".json", "")
         filepath = os.path.join(TARGET_DIR, filename)
-        
+
         try:
             with open(filepath, 'r', encoding='utf-8') as f:
                 daily_data = json.load(f)
-                
+
             train_list = []
             if isinstance(daily_data, dict) and "TrainInfos" in daily_data:
                 train_list = daily_data["TrainInfos"]
             elif isinstance(daily_data, list):
                 train_list = daily_data
-                
+
             changed = False
             target_110f_trains = TEMP_110F_RULES.get(date_str, [])
-            
+
             for t in train_list:
                 t_no = str(t.get("TrainNo", t.get(TRAIN_ID_KEY)))
                 curr_class = str(t.get("CarClass", ""))
-                
+
                 if t_no in target_110f_trains:
                     if curr_class != "110F":
                         t["CarClass"] = "110F"
@@ -439,7 +493,7 @@ def run_post_processing_corrections():
                     elif t_no in RULE_CLASS_0002 and curr_class != "0002":
                         t["CarClass"] = "0002"
                         changed = True
-                        
+
             if changed:
                 with open(filepath, 'w', encoding='utf-8') as f:
                     json.dump(daily_data, f, ensure_ascii=False, indent=2)
@@ -449,6 +503,7 @@ def run_post_processing_corrections():
 
 def main():
     print(f"🚀 智慧管理員啟動！(專案根目錄: {BASE_DIR} | 掃描起始日: {START_DATE})")
+    print(f"🔑 GITHUB_TOKEN 狀態: {'已載入 (使用授權額度)' if GITHUB_TOKEN else '⚠️ 未設定 (匿名額度易觸發 HTTP 403)'}")
 
     s_map, c_map = load_dicts()
     master_ids = load_master_ids()
@@ -465,25 +520,34 @@ def main():
         print(f"\n🔍 [偵測來源] {label} ({user}/{repo}/{path}) ...")
         rep_info = {
             "label": label, "user": user, "repo": repo, "path": path,
-            "connected": False, "status_code": 0, "total_files": 0,
-            "latest_date": None, "fetched_files": [],
+            "connected": False, "status_code": 0, "error_msg": "",
+            "total_files": 0, "latest_date": None, "fetched_files": [],
             "captured_trains": 0, "skipped_dups": 0
         }
 
         try:
-            res = requests.get(api_url, headers=HEADERS, timeout=20)
+            res = requests.get(api_url, headers=API_HEADERS, timeout=20)
             rep_info["status_code"] = res.status_code
+            remaining = res.headers.get("X-RateLimit-Remaining", "?")
             if res.status_code != 200:
-                print(f"   ❌ 無法讀取 {label}！HTTP 狀態碼: {res.status_code}")
+                try:
+                    err_msg = res.json().get("message", "")
+                except Exception:
+                    err_msg = res.text[:120]
+                rep_info["error_msg"] = f"{err_msg} (剩餘額度: {remaining})"
+                print(f"   ❌ 無法讀取 {label}！HTTP {res.status_code} | {rep_info['error_msg']}")
                 source_reports.append(rep_info)
                 continue
             files = res.json()
+            print(f"   ℹ️ GitHub API 剩餘額度: {remaining}")
         except Exception as e:
+            rep_info["error_msg"] = str(e)
             print(f"   ❌ 連線 {label} 發生例外錯誤: {e}")
             source_reports.append(rep_info)
             continue
 
         if not isinstance(files, list):
+            rep_info["error_msg"] = "回傳格式非檔案清單"
             print(f"   ❌ {label} 回傳格式非檔案清單")
             source_reports.append(rep_info)
             continue
@@ -517,8 +581,8 @@ def main():
             for t in trains:
                 if isinstance(t, dict):
                     tid = str(t.get(TRAIN_ID_KEY, t.get("TrainNo", "")))
-                    if (not tid or tid in master_ids or 
-                        any(tid.startswith(p) for p in EXCLUDE_PREFIXES) or 
+                    if (not tid or tid in master_ids or
+                        any(tid.startswith(p) for p in EXCLUDE_PREFIXES) or
                         any(k in tid for k in EXCLUDE_KEYWORDS)):
                         continue
 
@@ -549,8 +613,8 @@ def main():
                 for date_str, trains in saved_data.items():
                     for t in trains:
                         tid = str(t.get(TRAIN_ID_KEY, t.get("TrainNo", "")))
-                        if (not tid or tid in master_ids or 
-                            any(tid.startswith(p) for p in EXCLUDE_PREFIXES) or 
+                        if (not tid or tid in master_ids or
+                            any(tid.startswith(p) for p in EXCLUDE_PREFIXES) or
                             any(k in tid for k in EXCLUDE_KEYWORDS)):
                             continue
                         if tid in seen_trains_by_date[date_str]:
@@ -559,7 +623,7 @@ def main():
                         t["_source"] = t.get("_source", "本地暫存(pending)")
                         seen_trains_by_date[date_str].add(tid)
                         all_data_pool[date_str].append(t)
-        except:
+        except Exception:
             pass
 
     # 3. 處理跨午夜 04:00 切分車次
@@ -570,10 +634,10 @@ def main():
         train_list = all_data_pool[date_str]
         if pending_next_day_trains[date_str]:
             train_list.extend(pending_next_day_trains[date_str])
-            
+
         curr_trains, next_trains = split_cross_day_trains(train_list)
         final_data_pool[date_str].extend(curr_trains)
-        
+
         if next_trains:
             try:
                 curr_date_obj = datetime.strptime(date_str, "%Y%m%d")
@@ -585,18 +649,18 @@ def main():
                 pending_next_day_trains[next_date_str].extend(next_trains)
             except ValueError:
                 pass
-                
+
     for next_date_str, next_trains in pending_next_day_trains.items():
         if next_date_str not in final_data_pool:
             final_data_pool[next_date_str].extend(next_trains)
-            
+
     all_data_pool = final_data_pool
     ready_to_patch = {}
     newly_patched_ids_by_date = defaultdict(set)
     keep_in_pending = {}
 
     os.makedirs(TARGET_DIR, exist_ok=True)
-    
+
     for date_str, candidates in all_data_pool.items():
         unique_dict = {}
         for t in candidates:
@@ -609,7 +673,8 @@ def main():
         local_trains = load_local_file(target_path)
 
         if local_trains is None:
-            if unique: keep_in_pending[date_str] = unique
+            if unique:
+                keep_in_pending[date_str] = unique
         else:
             exist = set(str(t.get(TRAIN_ID_KEY, t.get("TrainNo", ""))) for t in local_trains)
             new_stuff = [t for t in unique if str(t.get(TRAIN_ID_KEY)) not in exist]
@@ -634,7 +699,7 @@ def main():
                 final_output = {"TrainInfos": data}
                 with open(target_path, 'w', encoding='utf-8') as f:
                     json.dump(final_output, f, ensure_ascii=False, indent=2)
-            except:
+            except Exception:
                 pass
 
     if keep_in_pending:
@@ -648,8 +713,9 @@ def main():
         with open(PENDING_FILE, 'w', encoding='utf-8') as f:
             json.dump(clean_pending, f, ensure_ascii=False, indent=2)
     else:
-        if os.path.exists(PENDING_FILE): os.remove(PENDING_FILE)
-        
+        if os.path.exists(PENDING_FILE):
+            os.remove(PENDING_FILE)
+
     # 執行 110F 與 0001/0002 校正，讓輸出到 TXT 的車種也是校正後的最新狀態
     run_post_processing_corrections()
 
@@ -664,6 +730,7 @@ def main():
     generate_catch_log_txt(keep_in_pending, s_map, c_map)
 
     print("🎉 智慧管理員作業與校正全部完成！")
+
 
 if __name__ == "__main__":
     main()
