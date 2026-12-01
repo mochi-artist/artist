@@ -182,7 +182,6 @@ const _filterCategories = [
 ];
 
 // 注入美化捲軸與響應式 CSS
-// 注入美化捲軸與響應式 CSS
 if (!document.getElementById('d3-custom-styles')) {
     const style = document.createElement('style');
     style.id = 'd3-custom-styles';
@@ -524,6 +523,52 @@ if (!document.getElementById('d3-custom-styles')) {
                 left: -3.8px !important; 
             }
 
+            /* ========================================= */
+            /* ⌨️ 手機版鍵盤彈出防裁切優化（不影響電腦版） */
+            /* ========================================= */
+            #d3-panel-body {
+                max-height: var(--d3-mobile-panel-max-h, calc(100vh - 90px)) !important;
+            }
+            .d3-top-section-container {
+                height: var(--d3-mobile-top-h, 340px) !important;
+            }
+            .d3-top-section-container.timetable-open {
+                height: var(--d3-mobile-top-h, 345px) !important;
+            }
+            /* 防止 iOS 點擊輸入框觸發頁面自動放大 */
+            .d3-search-input-field {
+                font-size: 16px !important;
+                line-height: 22px !important;
+                padding: 4px 8px !important;
+            }
+            /* 鍵盤彈出時精簡按鈕與上下留白，騰出更多搜尋結果空間 */
+            #d3-control-container.d3-mobile-kb-open #d3-toggle-btn {
+                width: 38px !important;
+                height: 38px !important;
+                font-size: 17px !important;
+                margin-top: 6px !important;
+            }
+            #d3-control-container.d3-mobile-kb-open .d3-filter-section,
+            #d3-control-container.d3-mobile-kb-open .d3-search-section {
+                padding-top: 8px !important;
+            }
+            #d3-control-container.d3-mobile-kb-open .d3-panel-title {
+                margin-bottom: 5px !important;
+                padding-bottom: 4px !important;
+            }
+            #d3-control-container.d3-mobile-kb-open .d3-filter-section > div:not(.d3-panel-title):not(.d3-custom-scrollbar) {
+                height: 28px !important;
+                min-height: 28px !important;
+                max-height: 28px !important;
+            }
+            #d3-control-container.d3-mobile-kb-open .d3-search-section::after {
+                display: none !important;
+            }
+            #d3-control-container.d3-mobile-kb-open .d3-search-section #d3-search-results,
+            #d3-control-container.d3-mobile-kb-open .d3-filter-section .d3-custom-scrollbar {
+                padding-bottom: 6px !important;
+            }
+
         } /* 👈 這是原本 @media (max-width: 768px) 的結束大括號 */
     `;
     document.head.appendChild(style);
@@ -840,6 +885,11 @@ function _renderSearchResults(query, containerElement) {
         
         item.addEventListener('click', (e) => {
             e.stopPropagation();
+
+            // 手機版點擊搜尋結果時自動收起鍵盤
+            if (window.innerWidth <= 768 && document.activeElement && document.activeElement.tagName === 'INPUT') {
+                document.activeElement.blur();
+            }
             
             // 提取真正的 baseId (去除 -End) 來做為選取與高亮判斷
             const basePathId = pathId.replace(/-End\d*/g, '');
@@ -1352,11 +1402,69 @@ async function _showTimetable(pathId, display_train_no, clickY, targetContainerI
 }
 
 // ==========================================
-// 🌟 UI 控制中心 (時刻表填滿橫行 + 放大鏡連動關閉版)
+// 🌟 UI 控制中心 (時刻表填滿橫行 + 放大鏡連動關閉 + 手機鍵盤強制防裁切)
 // ==========================================
 function _init_ui_panels() {
     
     if (document.getElementById('d3-ui-wrapper')) return;
+
+    // 專屬手機鍵盤縮放樣式（掛載於 head 最尾端確保覆蓋舊規則，僅於 .d3-mobile-kb-open 生效，不動電腦版）
+    let kbStyle = document.getElementById('d3-mobile-kb-styles');
+    if (!kbStyle) {
+        kbStyle = document.createElement('style');
+        kbStyle.id = 'd3-mobile-kb-styles';
+        document.head.appendChild(kbStyle);
+    }
+    kbStyle.innerHTML = `
+        @media (max-width: 768px) {
+            .d3-search-input-field {
+                font-size: 16px !important;
+                line-height: 22px !important;
+                padding: 4px 8px !important;
+            }
+        }
+        #d3-control-container.d3-mobile-kb-open .d3-top-section-container {
+            transition: none !important;
+        }
+        #d3-control-container.d3-mobile-kb-open .d3-filter-section,
+        #d3-control-container.d3-mobile-kb-open .d3-search-section {
+            padding-top: 6px !important;
+            padding-bottom: 0px !important;
+            overflow: hidden !important;
+        }
+        #d3-control-container.d3-mobile-kb-open .d3-panel-title {
+            margin-bottom: 4px !important;
+            padding-bottom: 3px !important;
+            font-size: 12px !important;
+        }
+        #d3-control-container.d3-mobile-kb-open .d3-filter-section > div:not(.d3-panel-title):not(.d3-custom-scrollbar) {
+            height: 24px !important;
+            min-height: 24px !important;
+            max-height: 24px !important;
+            margin-bottom: 2px !important;
+        }
+        #d3-control-container.d3-mobile-kb-open .d3-search-input-field {
+            height: 30px !important;
+            font-size: 16px !important;
+            line-height: 20px !important;
+            padding: 3px 8px !important;
+        }
+        #d3-control-container.d3-mobile-kb-open .d3-search-section::after {
+            display: none !important;
+        }
+        #d3-control-container.d3-mobile-kb-open .d3-search-section #d3-search-results,
+        #d3-control-container.d3-mobile-kb-open .d3-filter-section .d3-custom-scrollbar {
+            padding-bottom: 4px !important;
+        }
+    `;
+
+    // 穩定手機判定：不受超大 SVG 影響，且絕不誤觸電腦版
+    const _isMobileView = () => {
+        if (window.matchMedia && window.matchMedia('(max-width: 768px)').matches) return true;
+        const isTouch = window.matchMedia && window.matchMedia('(pointer: coarse)').matches;
+        const minSide = Math.min(window.screen?.width || 9999, window.screen?.height || 9999);
+        return Boolean(isTouch && minSide <= 768);
+    };
 
     const wrapper = document.createElement('div');
     wrapper.id = 'd3-ui-wrapper';
@@ -1375,7 +1483,7 @@ function _init_ui_panels() {
     const panelBody = document.createElement('div');
     panelBody.id = 'd3-panel-body';
     Object.assign(panelBody.style, {
-        background: '#131b2d', // ✅ 改成純實心的深藍/黑底色
+        background: '#131b2d',
         color: '#fff', borderRadius: '12px', 
         boxShadow: '0 8px 32px rgba(0,0,0,0.6)', display: 'none', 
         flexDirection: 'column', 
@@ -1386,7 +1494,7 @@ function _init_ui_panels() {
     });
 
     const topSectionContainer = document.createElement('div');
-    topSectionContainer.className = 'd3-top-section-container'; // 🌟 補上這行，綁定 RWD 響應式 Class
+    topSectionContainer.className = 'd3-top-section-container';
     Object.assign(topSectionContainer.style, { 
         display: 'flex', flexDirection: 'row', width: '100%',
         flex: '1 1 auto',
@@ -1394,11 +1502,10 @@ function _init_ui_panels() {
     });
 
     // --- 左側：過濾區塊 ---
-    // --- 左側：過濾區塊 ---
     const filterSection = document.createElement('div');
     filterSection.className = 'd3-filter-section'; 
     Object.assign(filterSection.style, { 
-        padding: '12px', // 🌟 關鍵：改回四邊都是 12px，讓左右恢復完美對稱
+        padding: '12px',
         borderRight: '1px solid rgba(255,255,255,0.1)', 
         maxHeight: '320px', 
         display: 'flex', 
@@ -1466,7 +1573,7 @@ function _init_ui_panels() {
     const timetableToggleContainer = document.createElement('div');
     Object.assign(timetableToggleContainer.style, {
         display: 'flex', alignItems: 'center', marginBottom: '10px', 
-        fontSize: '13px', color: '#fbbc04', cursor: 'pointer',       // 🌟 關鍵：把顏色改回專屬的黃色
+        fontSize: '13px', color: '#fbbc04', cursor: 'pointer',
         padding: '6px 8px', background: 'rgba(255,255,255,0.05)', borderRadius: '6px'
     });
     const timetableToggleCb = document.createElement('input');
@@ -1491,18 +1598,18 @@ function _init_ui_panels() {
     const filterList = document.createElement('div');
     filterList.className = 'd3-custom-scrollbar'; 
     Object.assign(filterList.style, {
-        maxHeight: '200px',  // 🌟 關鍵：加上絕對高度限制，跟右邊的搜尋清單一樣
-        overflowY: 'auto',   // 🌟 啟動獨立上下捲動
+        maxHeight: '200px',
+        overflowY: 'auto',
         display: 'flex',
         flexDirection: 'column',
-        paddingRight: '6px', // 預留捲軸空間
-        marginTop: '4px'     // 和上面的 checkbox 保持一點距離
+        paddingRight: '6px',
+        marginTop: '4px'
     });
     
     window._renderFilterList = function() {
         filterList.innerHTML = '';
         
-        let activeCategories = [..._filterCategories]; // 🌟 改用展開語法複製，避免污染原始陣列
+        let activeCategories = [..._filterCategories];
         
         if (_currentLineKind === 'thsr') {
             activeCategories = [
@@ -1524,7 +1631,6 @@ function _init_ui_panels() {
             ];
         }
 
-        // 🌟 動態偵測：今天是否有海風或山嵐號？
         let hasHaifeng = false;
         let hasShanlan = false;
         if (_currentLineKind !== 'LINE_Alishan' && _currentLineKind !== 'thsr') {
@@ -1534,7 +1640,6 @@ function _init_ui_panels() {
             }
         }
 
-        // 🌟 若有，動態插入到「特殊列車」的下方 (呈現縮排子層級視覺)
         const specialIndex = activeCategories.findIndex(c => c.id === 'special');
         if (specialIndex !== -1) {
             if (hasShanlan) activeCategories.splice(specialIndex + 1, 0, { id: 'shanlan', name: '山嵐號</span>', styles: [] });
@@ -1547,8 +1652,6 @@ function _init_ui_panels() {
         let total = 0;
         for (const [pathId, data] of _trainDataMap) {
             if (data.train_no.endsWith('-End')) continue;
-            
-            // 🌟 這裡補上 data.train_kind 參數
             const catId = _getTrainCategoryId(data.style, data.train_no, data.train_kind);
             if (counts[catId] !== undefined) {
                 counts[catId]++;
@@ -1558,8 +1661,6 @@ function _init_ui_panels() {
             total++;
         }
         counts['all'] = total;
-
-        // ... (保留下方的 activeCategories.forEach 迴圈與原本邏輯)
 
         activeCategories.forEach(cat => {
             if (counts[cat.id] === 0 && cat.id !== 'all' && cat.id !== 'special') return;
@@ -1577,6 +1678,9 @@ function _init_ui_panels() {
             item.innerHTML = `<span class="d3-item-text">${cat.name}</span> <span class="d3-item-badge" style="background: rgba(0,0,0,0.3); border-radius:10px; color:#cbd5e1">${counts[cat.id]}</span>`;
             
             item.addEventListener('click', () => { 
+                if (_isMobileView() && document.activeElement === searchInput) {
+                    searchInput.blur();
+                }
                 if (isAllCat) {
                     _activeFilters.clear(); 
                 } else {
@@ -1619,18 +1723,46 @@ function _init_ui_panels() {
     searchInput.id = 'd3-search-input';
     searchInput.className = 'd3-search-input-field';
     searchInput.type = 'text';
+    searchInput.enterKeyHint = 'search';
+    searchInput.autocomplete = 'off';
     searchInput.placeholder = '輸入車次號碼...';
     Object.assign(searchInput.style, {
         width: '100%', borderRadius: '6px', border: '1px solid rgba(255,255,255,0.2)', 
         background: 'rgba(0,0,0,0.3)', color: '#fff', boxSizing: 'border-box', outline: 'none', padding: '6px 8px'
     });
-    searchInput.addEventListener('focus', () => searchInput.style.borderColor = '#38bdf8');
-    searchInput.addEventListener('blur', () => searchInput.style.borderColor = 'rgba(255,255,255,0.2)');
+
+    const scheduleMobilePosSync = () => {
+        if (typeof window._d3UpdateControlPos !== 'function') return;
+        window._d3UpdateControlPos();
+        [80, 200, 400, 700].forEach(ms => setTimeout(window._d3UpdateControlPos, ms));
+    };
+
+    searchInput.addEventListener('focus', () => {
+        searchInput.style.borderColor = '#38bdf8';
+        if (_isMobileView()) {
+            const ts = document.getElementById('d3-timetable-section');
+            if (ts && ts.style.display === 'flex') ts.style.display = 'none';
+            scheduleMobilePosSync();
+        }
+    });
+    searchInput.addEventListener('blur', () => {
+        searchInput.style.borderColor = 'rgba(255,255,255,0.2)';
+        if (_isMobileView()) {
+            scheduleMobilePosSync();
+        }
+    });
 
     const searchResults = document.createElement('div');
     searchResults.id = 'd3-search-results';
     searchResults.className = 'd3-custom-scrollbar';
     Object.assign(searchResults.style, { maxHeight: '230px', overflowY: 'auto', display: 'flex', flexDirection: 'column', marginTop: '4px' });
+
+    // 手機點擊任一搜尋結果前，優先收起鍵盤
+    searchResults.addEventListener('click', () => {
+        if (_isMobileView() && document.activeElement === searchInput) {
+            searchInput.blur();
+        }
+    }, true);
 
     searchSection.appendChild(searchTitle);
     searchSection.appendChild(searchInput);
@@ -1639,7 +1771,6 @@ function _init_ui_panels() {
     topSectionContainer.appendChild(filterSection);
     topSectionContainer.appendChild(searchSection);
 
-    // 🌟 核心修改：移除 12px 底部留白，並強制加入「透明底色」、「底部圓角」與「溢出裁切」
     const timetableSection = document.createElement('div');
     timetableSection.id = 'd3-timetable-section';
     timetableSection.className = 'd3-custom-scrollbar';
@@ -1659,23 +1790,23 @@ function _init_ui_panels() {
     panelBody.appendChild(topSectionContainer);
     panelBody.appendChild(timetableSection);
 
-    // 🌟🌟🌟 終極高度監視器：全平台通用版 (負責貼標籤)
     const timetableObserver = new MutationObserver(() => {
-        // 確保先清除之前可能殘留的強制行內高度，把排版權還給 CSS
-        topSectionContainer.style.removeProperty('height'); 
-        
         if (timetableSection.style.display === 'flex') {
-            // 時刻表打開時，加上通用標籤
             topSectionContainer.classList.add('timetable-open');
         } else {
-            // 時刻表關閉時，移除標籤
             topSectionContainer.classList.remove('timetable-open');
+        }
+        if (container.classList.contains('d3-mobile-kb-open')) {
+            if (typeof window._d3UpdateControlPos === 'function') window._d3UpdateControlPos();
+        } else {
+            topSectionContainer.style.removeProperty('height');
         }
     });
     timetableObserver.observe(timetableSection, { attributes: true, attributeFilter: ['style'] });
 
     // --- 觸發按鈕 ---
     const toggleBtn = document.createElement('button');
+    toggleBtn.id = 'd3-toggle-btn';
     toggleBtn.textContent = '🔍';
     Object.assign(toggleBtn.style, {
         width: '50px', height: '50px', borderRadius: '50%', border: 'none', background: '#1a73e8', color: '#fff',
@@ -1695,25 +1826,50 @@ function _init_ui_panels() {
             _renderFilterList(); 
             panelBody.style.display = 'flex';
             requestAnimationFrame(() => { 
-                // 🌟 把原本的 panelBody.style.opacity = '1'; 改成下面這行：
                 panelBody.style.setProperty('opacity', '1', 'important'); 
                 panelBody.style.transform = 'translateY(0)'; 
             });
             toggleBtn.textContent = '✕';
             toggleBtn.style.background = '#c5221f';
-            _renderSearchResults(searchInput.value.trim(), searchResults); // 👈 原本是 ''，改為讀取目前輸入值
+            _renderSearchResults(searchInput.value.trim(), searchResults);
+            if (typeof window._d3UpdateControlPos === 'function') window._d3UpdateControlPos();
         } else {
+            if (_isMobileView() && document.activeElement === searchInput) {
+                searchInput.blur();
+            }
             panelBody.style.opacity = '0'; 
             panelBody.style.transform = 'translateY(12px)';
             setTimeout(() => { panelBody.style.display = 'none'; }, 200);
             toggleBtn.textContent = '🔍';
             toggleBtn.style.background = '#1a73e8';
+            if (typeof window._d3UpdateControlPos === 'function') window._d3UpdateControlPos();
         }
         _updateAllPathVisuals();
     });
 
     searchInput.addEventListener('input', () => _renderSearchResults(searchInput.value.trim(), searchResults));
-    searchInput.addEventListener('keydown', (e) => { if (e.key === 'Escape' && _isPanelOpen) toggleBtn.click(); });
+    searchInput.addEventListener('keydown', (e) => {
+        if (e.key === 'Escape' && _isPanelOpen) toggleBtn.click();
+        if (e.key === 'Enter' && _isMobileView()) {
+            e.preventDefault();
+            searchInput.blur();
+        }
+    });
+
+    // 手機版滑動搜尋結果或車種清單（超過 8px）自動收起鍵盤
+    [searchResults, filterList].forEach(el => {
+        let touchStartY = 0;
+        el.addEventListener('touchstart', (e) => {
+            if (e.touches && e.touches.length > 0) touchStartY = e.touches[0].clientY;
+        }, { passive: true });
+        el.addEventListener('touchmove', (e) => {
+            if (_isMobileView() && document.activeElement === searchInput && e.touches && e.touches.length > 0) {
+                if (Math.abs(e.touches[0].clientY - touchStartY) > 8) {
+                    searchInput.blur();
+                }
+            }
+        }, { passive: true });
+    });
 
     container.appendChild(panelBody);
     container.appendChild(toggleBtn);
@@ -1726,8 +1882,37 @@ function _init_ui_panels() {
         const vv = window.visualViewport;
         let basePageX = 0;
         let basePageY = 0;
+        let mobileFullViewportH = Math.round(vv.height * (vv.scale || 1));
+        let _wasKbOpen = false;
+
+        const applyMobileKbLayout = (isKbOpen, availPanelH) => {
+            if (isKbOpen) {
+                container.classList.add('d3-mobile-kb-open');
+                panelBody.style.setProperty('max-height', `${availPanelH}px`, 'important');
+                panelBody.style.setProperty('height', `${availPanelH}px`, 'important');
+                topSectionContainer.style.setProperty('height', `${availPanelH}px`, 'important');
+                topSectionContainer.style.setProperty('max-height', `${availPanelH}px`, 'important');
+                toggleBtn.style.setProperty('width', '36px', 'important');
+                toggleBtn.style.setProperty('height', '36px', 'important');
+                toggleBtn.style.setProperty('font-size', '16px', 'important');
+                toggleBtn.style.setProperty('margin-top', '4px', 'important');
+                _wasKbOpen = true;
+            } else if (_wasKbOpen) {
+                container.classList.remove('d3-mobile-kb-open');
+                panelBody.style.removeProperty('height');
+                panelBody.style.maxHeight = 'calc(100vh - 90px)';
+                topSectionContainer.style.removeProperty('height');
+                topSectionContainer.style.removeProperty('max-height');
+                toggleBtn.style.width = '50px';
+                toggleBtn.style.height = '50px';
+                toggleBtn.style.fontSize = '22px';
+                toggleBtn.style.marginTop = '8px';
+                _wasKbOpen = false;
+            }
+        };
 
         const updateBasePos = () => {
+            if (_isMobileView() && document.activeElement === searchInput) return;
             wrapper.style.transform = 'none';
             const rect = wrapper.getBoundingClientRect();
             basePageX = rect.left + window.scrollX;
@@ -1735,18 +1920,47 @@ function _init_ui_panels() {
         };
 
         const updatePos = () => {
-            const scale = vv.scale;
-            const margin = 12; 
-            
+            const scale = vv.scale || 1;
+            const isMobile = _isMobileView();
+            const visualH = Math.floor(vv.height * scale);
+
+            let margin = 12;
+
+            if (isMobile) {
+                const isSearchFocused = (document.activeElement === searchInput);
+                if (!isSearchFocused && visualH > mobileFullViewportH) {
+                    mobileFullViewportH = visualH;
+                }
+
+                const isKbOpen = _isPanelOpen && (
+                    isSearchFocused || (mobileFullViewportH - visualH > 120)
+                );
+
+                if (isKbOpen) {
+                    margin = 6;
+                    const btnSpace = 40;   // 36px 按鈕 + 4px 間距
+                    const topSafeGap = 8;  // 預留網址列下方呼吸空間，防止頂部裁切
+                    const availPanelH = Math.max(150, Math.min(340, visualH - btnSpace - margin * 2 - topSafeGap));
+                    applyMobileKbLayout(true, availPanelH);
+                } else {
+                    applyMobileKbLayout(false, 340);
+                }
+            } else {
+                // 電腦版保持原樣，完全不介入
+                applyMobileKbLayout(false, 340);
+            }
+
             const targetX = vv.pageLeft + vv.width - (margin / scale);
             const targetY = vv.pageTop + vv.height - (margin / scale);
-            
+
             const dx = targetX - basePageX;
             const dy = targetY - basePageY;
-            
+
             wrapper.style.transform = `translate(${dx}px, ${dy}px)`;
             container.style.transform = `scale(${1 / scale})`;
         };
+
+        window._d3UpdateControlPos = updatePos;
 
         updateBasePos();
         updatePos();
@@ -1754,6 +1968,15 @@ function _init_ui_panels() {
         vv.addEventListener('scroll', updatePos);
         vv.addEventListener('resize', () => { updateBasePos(); updatePos(); });
         window.addEventListener('scroll', updatePos);
+        window.addEventListener('resize', () => { updateBasePos(); updatePos(); });
+        window.addEventListener('orientationchange', () => {
+            mobileFullViewportH = 0;
+            setTimeout(() => {
+                mobileFullViewportH = Math.round(vv.height * (vv.scale || 1));
+                updateBasePos();
+                updatePos();
+            }, 300);
+        });
         setTimeout(() => { updateBasePos(); updatePos(); }, 300);
     }
 }
@@ -2136,7 +2359,6 @@ function draw_diagram_background(line_kind, date) {
 
     Object.entries(OperationLines).forEach(([key, value]) => {
         if (key !== line_kind) return;
-        // ... (以下維持原樣)
 
         const totalWidth = 1200 * (DiagramHours.length - 1) + 100;
         const totalHeight = value['MAX_X_AXIS'];
@@ -2685,8 +2907,6 @@ function add_text(g, text_string, x, y, style) {
     if (style) el.attr('class', style);
 }
 
-// ── D3 繪圖輔助函式 ──
-
 function add_path(g, lk, train_id, path_string, text_position, style) {
     const pathId = lk + train_id;
 
@@ -2820,6 +3040,7 @@ function find_diagram_need_to_stop(lk) {
         .filter(item => item['TERMINAL'] === 'Y')
         .map(item => item['ID']);
 }
+
 // ── 內部渲染函式 ──
 function find_uncontinuous_index(value) {
     let order_next = value[0][5];
