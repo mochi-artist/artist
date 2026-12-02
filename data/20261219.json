@@ -265441,6 +265441,92 @@
           "Order": "3"
         }
       ]
+    },
+    {
+      "Train": "6625",
+      "CarClass": "1104",
+      "Line": "1",
+      "LineDir": "1",
+      "TimeInfos": [
+        {
+          "Station": "7030",
+          "ARRTime": "12:56:00",
+          "DEPTime": "13:09:00",
+          "Order": "1"
+        },
+        {
+          "Station": "7150",
+          "ARRTime": "13:58:00",
+          "DEPTime": "14:28:00",
+          "Order": "2"
+        },
+        {
+          "Station": "7290",
+          "ARRTime": "15:11:00",
+          "DEPTime": "16:17:00",
+          "Order": "3"
+        },
+        {
+          "Station": "0930",
+          "ARRTime": "16:48:00",
+          "DEPTime": "16:50:00",
+          "Order": "4"
+        },
+        {
+          "Station": "0990",
+          "ARRTime": "17:06:00",
+          "DEPTime": "17:07:00",
+          "Order": "5"
+        },
+        {
+          "Station": "1000",
+          "ARRTime": "17:15:00",
+          "DEPTime": "17:17:00",
+          "Order": "6"
+        },
+        {
+          "Station": "1080",
+          "ARRTime": "17:41:00",
+          "DEPTime": "17:42:00",
+          "Order": "7"
+        },
+        {
+          "Station": "1100",
+          "ARRTime": "17:50:00",
+          "DEPTime": "17:51:00",
+          "Order": "8"
+        },
+        {
+          "Station": "1250",
+          "ARRTime": "18:35:00",
+          "DEPTime": "18:36:00",
+          "Order": "9"
+        },
+        {
+          "Station": "3230",
+          "ARRTime": "19:06:00",
+          "DEPTime": "19:07:00",
+          "Order": "10"
+        },
+        {
+          "Station": "3280",
+          "ARRTime": "19:14:00",
+          "DEPTime": "19:15:00",
+          "Order": "11"
+        },
+        {
+          "Station": "3300",
+          "ARRTime": "19:19:00",
+          "DEPTime": "19:22:00",
+          "Order": "12"
+        },
+        {
+          "Station": "3340",
+          "ARRTime": "19:28:00",
+          "DEPTime": "19:33:00",
+          "Order": "13"
+        }
+      ]
     }
   ]
 }

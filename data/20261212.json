@@ -265765,6 +265765,32 @@
           "Order": "9"
         }
       ]
+    },
+    {
+      "Train": "6016",
+      "CarClass": "1106",
+      "Line": "0",
+      "LineDir": "0",
+      "TimeInfos": [
+        {
+          "Station": "0980",
+          "ARRTime": "10:02:00",
+          "DEPTime": "10:02:00",
+          "Order": "1"
+        },
+        {
+          "Station": "7030",
+          "ARRTime": "12:45:00",
+          "DEPTime": "12:52:00",
+          "Order": "2"
+        },
+        {
+          "Station": "7000",
+          "ARRTime": "13:09:00",
+          "DEPTime": "13:09:00",
+          "Order": "3"
+        }
+      ]
     }
   ]
 }

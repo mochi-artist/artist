@@ -269164,6 +269164,32 @@
           "Order": "6"
         }
       ]
+    },
+    {
+      "Train": "6623",
+      "CarClass": "1104",
+      "Line": "0",
+      "LineDir": "1",
+      "TimeInfos": [
+        {
+          "Station": "6000",
+          "ARRTime": "08:50:00",
+          "DEPTime": "08:50:00",
+          "Order": "1"
+        },
+        {
+          "Station": "6050",
+          "ARRTime": "09:11:00",
+          "DEPTime": "10:16:00",
+          "Order": "2"
+        },
+        {
+          "Station": "6130",
+          "ARRTime": "11:14:00",
+          "DEPTime": "11:31:00",
+          "Order": "3"
+        }
+      ]
     }
   ]
 }

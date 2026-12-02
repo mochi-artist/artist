@@ -269865,6 +269865,52 @@
           "Order": "2"
         }
       ]
+    },
+    {
+      "Train": "6041",
+      "CarClass": "1106",
+      "Line": "0",
+      "LineDir": "1",
+      "TimeInfos": [
+        {
+          "Station": "6160",
+          "ARRTime": "15:30:00",
+          "DEPTime": "15:30:00",
+          "Order": "1"
+        },
+        {
+          "Station": "7000",
+          "ARRTime": "16:12:00",
+          "DEPTime": "16:15:00",
+          "Order": "2"
+        },
+        {
+          "Station": "0980",
+          "ARRTime": "19:18:00",
+          "DEPTime": "19:48:00",
+          "Order": "3"
+        }
+      ]
+    },
+    {
+      "Train": "6046",
+      "CarClass": "1106",
+      "Line": "0",
+      "LineDir": "0",
+      "TimeInfos": [
+        {
+          "Station": "7000",
+          "ARRTime": "13:00:00",
+          "DEPTime": "13:00:00",
+          "Order": "1"
+        },
+        {
+          "Station": "6160",
+          "ARRTime": "13:50:00",
+          "DEPTime": "13:50:00",
+          "Order": "2"
+        }
+      ]
     }
   ]
 }
