@@ -269190,6 +269190,68 @@
           "Order": "3"
         }
       ]
+    },
+    {
+      "Train": "6672",
+      "CarClass": "1104",
+      "Line": "1",
+      "LineDir": "0",
+      "TimeInfos": [
+        {
+          "Station": "6070",
+          "ARRTime": "13:08:00",
+          "DEPTime": "13:08:00",
+          "Order": "1"
+        },
+        {
+          "Station": "5220",
+          "ARRTime": "14:12:00",
+          "DEPTime": "15:12:00",
+          "Order": "2"
+        },
+        {
+          "Station": "5160",
+          "ARRTime": "16:10:00",
+          "DEPTime": "16:40:00",
+          "Order": "3"
+        },
+        {
+          "Station": "4400",
+          "ARRTime": "17:34:00",
+          "DEPTime": "17:52:00",
+          "Order": "4"
+        },
+        {
+          "Station": "4340",
+          "ARRTime": "17:59:00",
+          "DEPTime": "18:00:00",
+          "Order": "5"
+        },
+        {
+          "Station": "4220",
+          "ARRTime": "18:25:00",
+          "DEPTime": "18:27:00",
+          "Order": "6"
+        },
+        {
+          "Station": "3360",
+          "ARRTime": "20:00:00",
+          "DEPTime": "20:02:00",
+          "Order": "7"
+        },
+        {
+          "Station": "3340",
+          "ARRTime": "20:10:00",
+          "DEPTime": "20:11:00",
+          "Order": "8"
+        },
+        {
+          "Station": "3300",
+          "ARRTime": "20:18:00",
+          "DEPTime": "20:18:00",
+          "Order": "9"
+        }
+      ]
     }
   ]
 }

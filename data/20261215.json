@@ -258796,6 +258796,44 @@
           "DEPTime": "09:02:00"
         }
       ]
+    },
+    {
+      "Train": "6556",
+      "CarClass": "1104",
+      "Line": "0",
+      "LineDir": "0",
+      "TimeInfos": [
+        {
+          "Station": "0980",
+          "ARRTime": "09:18:00",
+          "DEPTime": "09:21:00",
+          "Order": "1"
+        },
+        {
+          "Station": "7150",
+          "ARRTime": "10:37:00",
+          "DEPTime": "13:06:00",
+          "Order": "2"
+        },
+        {
+          "Station": "7130",
+          "ARRTime": "13:12:00",
+          "DEPTime": "13:42:00",
+          "Order": "3"
+        },
+        {
+          "Station": "7060",
+          "ARRTime": "14:05:00",
+          "DEPTime": "15:05:00",
+          "Order": "4"
+        },
+        {
+          "Station": "7000",
+          "ARRTime": "15:35:00",
+          "DEPTime": "15:35:00",
+          "Order": "5"
+        }
+      ]
     }
   ]
 }

@@ -259060,6 +259060,38 @@
           "Order": "8"
         }
       ]
+    },
+    {
+      "Train": "6590",
+      "CarClass": "1104",
+      "Line": "0",
+      "LineDir": "0",
+      "TimeInfos": [
+        {
+          "Station": "6160",
+          "ARRTime": "13:18:00",
+          "DEPTime": "13:30:00",
+          "Order": "1"
+        },
+        {
+          "Station": "6100",
+          "ARRTime": "14:06:00",
+          "DEPTime": "14:36:00",
+          "Order": "2"
+        },
+        {
+          "Station": "6010",
+          "ARRTime": "15:13:00",
+          "DEPTime": "15:43:00",
+          "Order": "3"
+        },
+        {
+          "Station": "6000",
+          "ARRTime": "15:51:00",
+          "DEPTime": "15:51:00",
+          "Order": "4"
+        }
+      ]
     }
   ]
 }
