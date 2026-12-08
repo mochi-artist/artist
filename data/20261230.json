@@ -258418,6 +258418,26 @@
           "DEPTime": "09:02:00"
         }
       ]
+    },
+    {
+      "Train": "6509",
+      "CarClass": "1130",
+      "Line": "2",
+      "LineDir": "1",
+      "TimeInfos": [
+        {
+          "Station": "1000",
+          "ARRTime": "07:23:00",
+          "DEPTime": "07:32:00",
+          "Order": "1"
+        },
+        {
+          "Station": "2150",
+          "ARRTime": "09:07:00",
+          "DEPTime": "09:07:00",
+          "Order": "2"
+        }
+      ]
     }
   ]
 }
