@@ -2352,7 +2352,7 @@ const _carKindLabel = {
 function draw_diagram_background(line_kind, date) {
     _currentLineKind = line_kind;
 
-    // 🌟 新增這段：如果 LinesStationsForBackground 找不到該路線，自動從 LinesStations 同步過去！
+    // 🌟 如果 LinesStationsForBackground 找不到該路線，自動從 LinesStations 同步過去
     if (typeof LinesStationsForBackground !== 'undefined' && !LinesStationsForBackground[line_kind] && typeof LinesStations !== 'undefined' && LinesStations[line_kind]) {
         LinesStationsForBackground[line_kind] = LinesStations[line_kind];
     }
@@ -2367,8 +2367,6 @@ function draw_diagram_background(line_kind, date) {
         const now_time_x_axis = get_now_time_x_axis(0);
         const vw = window.innerWidth;
         const vh = window.innerHeight;
-
-        _init_ui_panels(); 
 
         const svg = d3.select('body')
             .append('svg')
@@ -2463,9 +2461,18 @@ function draw_diagram_background(line_kind, date) {
 }
 
 // ==========================================
-// 🌟 統籌畫圖與圖層排序 (全自動基準總表過濾版)
+// 🌟 統籌畫圖與圖層排序 (全自動基準總表過濾版 + 線條繪製完成才顯示按鈕)
 // ==========================================
 function draw_train_path(all_trains_data, realtime_trains) {
+    // 若先前已建立過按鈕，重新繪製期間先隱藏並停用點擊
+    const existingWrapper = document.getElementById('d3-ui-wrapper');
+    const existingBtn = document.getElementById('d3-toggle-btn');
+    if (existingWrapper) existingWrapper.style.visibility = 'hidden';
+    if (existingBtn) {
+        existingBtn.style.pointerEvents = 'none';
+        existingBtn.style.opacity = '0';
+    }
+
     const urlParams = new URLSearchParams(window.location.search);
     const revisedJson = urlParams.get('revisedJson');
     const dateParam = urlParams.get('date') || urlParams.get('formattedDate');
@@ -2528,15 +2535,13 @@ function draw_train_path(all_trains_data, realtime_trains) {
                         const base_no = train_no.replace(/-End\d*/g, '');
                         if (base_no === '452' && (lk === 'LINE_WS' || lk === 'LINE_S')) {
                             if (window._currentRenderDate) {
-                                // 將字串 "20261009" 解析為真實日期物件
                                 const y = parseInt(window._currentRenderDate.substring(0, 4));
-                                const m = parseInt(window._currentRenderDate.substring(4, 6)) - 1; // 月份從 0 開始
+                                const m = parseInt(window._currentRenderDate.substring(4, 6)) - 1;
                                 const d = parseInt(window._currentRenderDate.substring(6, 8));
                                 const dateObj = new Date(y, m, d);
                                 
-                                // getDay() === 5 代表星期五
                                 if (dateObj.getDay() === 5) {
-                                    continue; // 觸發隱藏：直接跳過不處理，連搜尋清單都不會加入！
+                                    continue;
                                 }
                             }
                         }
@@ -2622,13 +2627,34 @@ function draw_train_path(all_trains_data, realtime_trains) {
                     _d3G.selectAll('.op-stop-marker').raise();  
                     _d3G.selectAll('[class$="_mark"]').raise(); 
                 }
-
-                // 🌟 重新計算 UI 分類並顯示
-                if (typeof window._renderFilterList === 'function') {
-                    window._renderFilterList();
-                }
             } catch (e) {
                 console.error("🔥 畫線模組發生嚴重錯誤:", e);
+            } finally {
+                // 🌟 等瀏覽器將所有車次線實際渲染上畫面後，再顯示可點擊的按鈕
+                requestAnimationFrame(() => {
+                    requestAnimationFrame(() => {
+                        _init_ui_panels();
+
+                        const wrapperEl = document.getElementById('d3-ui-wrapper');
+                        const btnEl = document.getElementById('d3-toggle-btn');
+                        if (wrapperEl) wrapperEl.style.visibility = 'visible';
+                        if (btnEl) {
+                            btnEl.style.pointerEvents = 'all';
+                            btnEl.style.opacity = '0';
+                            btnEl.style.transition = 'opacity 0.25s ease, background 0.2s';
+                            requestAnimationFrame(() => {
+                                btnEl.style.opacity = '1';
+                            });
+                        }
+
+                        if (typeof window._renderFilterList === 'function') {
+                            window._renderFilterList();
+                        }
+                        if (typeof window._d3UpdateControlPos === 'function') {
+                            window._d3UpdateControlPos();
+                        }
+                    });
+                });
             }
         };
 
