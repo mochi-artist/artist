@@ -279170,6 +279170,26 @@
           "Order": "4"
         }
       ]
+    },
+    {
+      "Train": "6053",
+      "CarClass": "1106",
+      "Line": "0",
+      "LineDir": "1",
+      "TimeInfos": [
+        {
+          "Station": "7000",
+          "ARRTime": "15:00:00",
+          "DEPTime": "15:00:00",
+          "Order": "1"
+        },
+        {
+          "Station": "0980",
+          "ARRTime": "17:59:00",
+          "DEPTime": "18:19:00",
+          "Order": "2"
+        }
+      ]
     }
   ]
 }

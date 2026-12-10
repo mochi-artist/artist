@@ -276420,6 +276420,44 @@
           "Order": "2"
         }
       ]
+    },
+    {
+      "Train": "6002",
+      "CarClass": "1106",
+      "Line": "0",
+      "LineDir": "0",
+      "TimeInfos": [
+        {
+          "Station": "0980",
+          "ARRTime": "08:24:00",
+          "DEPTime": "08:24:00",
+          "Order": "1"
+        },
+        {
+          "Station": "7000",
+          "ARRTime": "11:25:00",
+          "DEPTime": "11:30:00",
+          "Order": "2"
+        },
+        {
+          "Station": "6100",
+          "ARRTime": "13:28:00",
+          "DEPTime": "13:48:00",
+          "Order": "3"
+        },
+        {
+          "Station": "6020",
+          "ARRTime": "14:57:00",
+          "DEPTime": "15:00:00",
+          "Order": "4"
+        },
+        {
+          "Station": "6000",
+          "ARRTime": "15:15:00",
+          "DEPTime": "15:15:00",
+          "Order": "5"
+        }
+      ]
     }
   ]
 }
