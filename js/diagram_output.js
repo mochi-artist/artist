@@ -58,6 +58,9 @@ const staticSchedules = {
         },
         { 
             file: "data/林鐵_20261101~20261231.json" 
+        },
+        { 
+            file: "data/林鐵_20270101~20270131.json" 
         }
     ],
     
