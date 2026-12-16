@@ -1192,7 +1192,7 @@ async function _showTimetable(pathId, display_train_no, clickY, targetContainerI
             seenInMerged.add(cleanId);
 
             const finalId = isLoopStation ? `${cleanId}_LOOP` : cleanId;
-            if (isLoopStation) {
+            if (isLoopStation && _currentLineKind !== 'LINE_Alishan') {
                 stationName = stationName + '(環島)';
             }
 
@@ -2146,7 +2146,7 @@ async function _fetchAndShowTimetable(pathId, display_train_no) {
             seenMergedCleanSt.add(cleanId);
 
             const finalId = isTrueLoopStation ? `${cleanId}_LOOP` : cleanId;
-            if (isTrueLoopStation) {
+            if (isTrueLoopStation && _currentLineKind !== 'LINE_Alishan') {
                 stationName = stationName + '(環島)';
             }
 

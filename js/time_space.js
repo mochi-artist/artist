@@ -52,33 +52,46 @@ function calculate_space_time(train, line_kind) {
     const line_dir = train['LineDir'];              
     const timetable = train['TimeInfos'];
 
-    let timetable_dict = {};                        
-    let _trains_data = [];                          
+    let _trains_data = [];
 
-    // 🌟 全自動環島/環線修正：支援「八堵繞一圈回基隆」與「竹南成追環線回竹南」
-    // 只要任何車站在時刻表中出現第二次，自動加上 '_LOOP' 避免字典覆蓋
-    const seen_timetable_st = new Set();
-    for (let i = 0; i < timetable.length; i++) {
-        let raw_st = String(timetable[i].Station).replace('_LOOP', '');
-        if (seen_timetable_st.has(raw_st)) {
-            timetable[i].Station = raw_st + '_LOOP';
-        } else {
-            timetable[i].Station = raw_st;
-            seen_timetable_st.add(raw_st);
+    if (!Array.isArray(timetable) || timetable.length === 0) {
+        return _trains_data;
+    }
+
+    let estimate_time_space;
+
+    // 🌟 林鐵專屬通道：逐段雙向最短路徑 + 依停靠順序直接綁定時刻
+    // 支援任意先上再下 / 先下再上 / 多次折返 / 去回程停靠不同 / 過分岔站不停
+    if (is_alishan_train(timetable, line, line_kind)) {
+        estimate_time_space = build_alishan_time_space(timetable);
+    } else {
+        let timetable_dict = {};
+
+        // 🌟 全自動環島/環線修正：支援「八堵繞一圈回基隆」與「竹南成追環線回竹南」
+        // 只要任何車站在時刻表中出現第二次，自動加上 '_LOOP' 避免字典覆蓋
+        const seen_timetable_st = new Set();
+        for (let i = 0; i < timetable.length; i++) {
+            let raw_st = String(timetable[i].Station).replace('_LOOP', '');
+            if (seen_timetable_st.has(raw_st)) {
+                timetable[i].Station = raw_st + '_LOOP';
+            } else {
+                timetable[i].Station = raw_st;
+                seen_timetable_st.add(raw_st);
+            }
         }
+
+        // 建立時刻表字典
+        for (let TimeInfos of timetable) {
+            timetable_dict[TimeInfos.Station] = [TimeInfos.ARRTime, TimeInfos.DEPTime, TimeInfos.Station, TimeInfos.Order];
+        }
+
+        // 找出車次「停靠與通過」的所有車站 (拓撲推算)
+        const passing_stations = find_passing_stations(timetable, line, line_dir);
+
+        // 整理車次通過的所有車站到站與離站時間
+        estimate_time_space = estimate_timeSpace(timetable_dict, passing_stations);
     }
 
-    // 建立時刻表字典
-    for (let TimeInfos of timetable) {
-        timetable_dict[TimeInfos.Station] = [TimeInfos.ARRTime, TimeInfos.DEPTime, TimeInfos.Station, TimeInfos.Order];
-    }
-
-    // 找出車次「停靠與通過」的所有車站 (拓撲推算)
-    const passing_stations = find_passing_stations(timetable, line, line_dir);
-    
-    // 整理車次通過的所有車站到站與離站時間
-    const estimate_time_space = estimate_timeSpace(timetable_dict, passing_stations);
-    
     // 將車次的通過車站、到離站時間轉入各營運路線
     const operation_lines = time_space_to_operation_lines(estimate_time_space, line_kind);
 
@@ -87,6 +100,160 @@ function calculate_space_time(train, line_kind) {
     });
 
     return _trains_data;
+}
+
+// ==========================================
+// 🌲 林鐵專屬折返與逐段路徑模組（不影響台鐵與高鐵）
+// ==========================================
+function is_alishan_train(timetable, line, line_kind) {
+    if (line === 'LINE_Alishan') return true;
+    const stationDict = (typeof LinesStations !== 'undefined' && LinesStations['LINE_Alishan'])
+        ? LinesStations['LINE_Alishan']
+        : (typeof LinesStationsForBackground !== 'undefined' ? LinesStationsForBackground['LINE_Alishan'] : null);
+
+    const has9xxx = timetable.some(item => /^9\d{3}$/.test(String(item['Station'] || '').replace('_LOOP', '')));
+    if (has9xxx) return true;
+
+    if (line_kind === 'LINE_Alishan' && stationDict) {
+        return timetable.every(item => String(item['Station'] || '').replace('_LOOP', '') in stationDict);
+    }
+    return false;
+}
+
+let _routeNeighborsCache = null;
+let _routeNeighborsSource = null;
+
+function get_bidirectional_neighbors(stationId) {
+    if (typeof Route === 'undefined' || !Route) return [];
+    if (!_routeNeighborsCache || _routeNeighborsSource !== Route) {
+        _routeNeighborsCache = {};
+        _routeNeighborsSource = Route;
+        const addEdge = (from, to, km) => {
+            if (!from || !to || from === to || !Route[to]) return;
+            if (!_routeNeighborsCache[from]) _routeNeighborsCache[from] = [];
+            if (!_routeNeighborsCache[from].some(e => e.st === to)) {
+                _routeNeighborsCache[from].push({ st: to, km: parseFloat(km || 0) });
+            }
+        };
+        Object.entries(Route).forEach(([node, r]) => {
+            if (!r) return;
+            if (r.CW) { addEdge(node, r.CW, r.CW_KM); addEdge(r.CW, node, r.CW_KM); }
+            if (r.CW_BRANCH) { addEdge(node, r.CW_BRANCH, r.CW_BRANCH_KM); addEdge(r.CW_BRANCH, node, r.CW_BRANCH_KM); }
+            if (r.CCW) { addEdge(node, r.CCW, r.CCW_KM); addEdge(r.CCW, node, r.CCW_KM); }
+            if (r.CCW_BRANCH) { addEdge(node, r.CCW_BRANCH, r.CCW_BRANCH_KM); addEdge(r.CCW_BRANCH, node, r.CCW_BRANCH_KM); }
+        });
+    }
+    return _routeNeighborsCache[stationId] || [];
+}
+
+function find_alishan_segment_path(fromSt, toSt) {
+    if (fromSt === toSt) return [];
+    if (typeof Route === 'undefined' || !Route[fromSt] || !Route[toSt]) {
+        return [{ st: toSt, km: 0 }];
+    }
+
+    const queue = [[fromSt, []]];
+    const visited = new Set([fromSt]);
+
+    while (queue.length > 0) {
+        const [curr, path] = queue.shift();
+        const neighbors = get_bidirectional_neighbors(curr);
+        for (const next of neighbors) {
+            if (visited.has(next.st)) continue;
+            const nextPath = path.concat(next);
+            if (next.st === toSt) return nextPath;
+            visited.add(next.st);
+            queue.push([next.st, nextPath]);
+        }
+    }
+    return [{ st: toSt, km: 0 }];
+}
+
+function build_alishan_time_space(timetable) {
+    let _estimate_time_space = {};
+    let index = 0;
+    let km = 0.0;
+    const visitedRaw = new Set();
+
+    const getPushedId = (rawSt) => {
+        const id = visitedRaw.has(rawSt) ? `${rawSt}_LOOP` : rawSt;
+        visitedRaw.add(rawSt);
+        return id;
+    };
+
+    const pushStopEntry = (ti, rawSt, stopIdx) => {
+        const pushedId = getPushedId(rawSt);
+        const dsc = (typeof Route !== 'undefined' && Route[rawSt]?.DSC) ? Route[rawSt].DSC : rawSt;
+        let arrVal = parseFloat(SVG_X_Axis[ti.ARRTime]?.ax1 ?? NaN);
+        let depVal = parseFloat(SVG_X_Axis[ti.DEPTime]?.ax1 ?? NaN);
+        if (isNaN(arrVal)) arrVal = depVal;
+        if (isNaN(depVal)) depVal = arrVal;
+        const order = parseInt(ti.Order ?? (stopIdx + 1), 10);
+
+        _estimate_time_space[index]     = [pushedId, dsc, km, arrVal, order];
+        _estimate_time_space[index + 1] = [pushedId, dsc, km, depVal, order];
+        index += 2;
+    };
+
+    // 1. 寫入起站
+    const firstRaw = String(timetable[0].Station || '').replace('_LOOP', '');
+    pushStopEntry(timetable[0], firstRaw, 0);
+
+    // 2. 逐段推算每一對相鄰停靠站（timetable[i-1] -> timetable[i]）
+    for (let i = 1; i < timetable.length; i++) {
+        const prevRaw = String(timetable[i - 1].Station || '').replace('_LOOP', '');
+        const currRaw = String(timetable[i].Station || '').replace('_LOOP', '');
+        const segment = find_alishan_segment_path(prevRaw, currRaw);
+
+        if (segment.length === 0) {
+            pushStopEntry(timetable[i], currRaw, i);
+            continue;
+        }
+
+        // 中間所有通過站（Order = -1，時刻留 NaN 待插補，不干擾回程停靠時刻）
+        for (let j = 0; j < segment.length - 1; j++) {
+            const passStep = segment[j];
+            km += passStep.km;
+            const passId = getPushedId(passStep.st);
+            const passDsc = (typeof Route !== 'undefined' && Route[passStep.st]?.DSC) ? Route[passStep.st].DSC : passStep.st;
+            _estimate_time_space[index] = [passId, passDsc, km, NaN, -1];
+            index += 1;
+        }
+
+        // 本段終點站（直接綁定該筆停靠時刻）
+        const lastStep = segment[segment.length - 1];
+        km += lastStep.km;
+        pushStopEntry(timetable[i], currRaw, i);
+    }
+
+    // 3. 跨午夜處理
+    let after_midnight_row_index = -1;
+    let last_time_value = -1;
+    Object.entries(_estimate_time_space).forEach(([key, value]) => {
+        if (!isNaN(value[3])) {
+            if (value[3] < last_time_value) {
+                after_midnight_row_index = parseInt(key, 10);
+            }
+            last_time_value = value[3];
+        }
+    });
+    if (after_midnight_row_index !== -1) {
+        Object.entries(_estimate_time_space).forEach(([key, value]) => {
+            if (parseInt(key, 10) >= after_midnight_row_index) {
+                value[3] += 2880;
+            }
+        });
+    }
+
+    // 4. 線性插補中間通過站時間
+    let interpolate = [];
+    Object.entries(_estimate_time_space).forEach(([, value]) => interpolate.push(value[3]));
+    const interpolatedArray = linearInterpolation(interpolate);
+    Object.entries(_estimate_time_space).forEach(([key, value]) => {
+        value[3] = interpolatedArray[key];
+    });
+
+    return _estimate_time_space;
 }
 
 
