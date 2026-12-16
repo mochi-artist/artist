@@ -259090,6 +259090,46 @@
           "DEPTime": "09:02:00"
         }
       ]
+    },
+    {
+      "Train": "6508",
+      "CarClass": "1112",
+      "Line": "0",
+      "LineDir": "0",
+      "TimeInfos": [
+        {
+          "Station": "1250",
+          "ARRTime": "07:27:00",
+          "DEPTime": "07:27:00",
+          "Order": "1"
+        },
+        {
+          "Station": "1000",
+          "ARRTime": "09:05:00",
+          "DEPTime": "09:10:00",
+          "Order": "2"
+        }
+      ]
+    },
+    {
+      "Train": "6511",
+      "CarClass": "1112",
+      "Line": "0",
+      "LineDir": "1",
+      "TimeInfos": [
+        {
+          "Station": "1000",
+          "ARRTime": "15:12:00",
+          "DEPTime": "15:15:00",
+          "Order": "1"
+        },
+        {
+          "Station": "1250",
+          "ARRTime": "16:45:00",
+          "DEPTime": "16:45:00",
+          "Order": "2"
+        }
+      ]
     }
   ]
 }

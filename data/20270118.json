@@ -262996,6 +262996,26 @@
           "DEPTime": "09:02:00"
         }
       ]
+    },
+    {
+      "Train": "6635",
+      "CarClass": "1130",
+      "Line": "0",
+      "LineDir": "1",
+      "TimeInfos": [
+        {
+          "Station": "7000",
+          "ARRTime": "07:20:00",
+          "DEPTime": "07:20:00",
+          "Order": "1"
+        },
+        {
+          "Station": "7290",
+          "ARRTime": "09:00:00",
+          "DEPTime": "09:00:00",
+          "Order": "2"
+        }
+      ]
     }
   ]
 }
