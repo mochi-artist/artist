@@ -613,6 +613,7 @@ function _getTrainCategoryId(style, train_no, train_kind = null) { // 🌟 增�
 
         if (carClass === '0003') return 'formosensis';  // 福森號
         if (carClass === '1107') return 'alishan';      // 阿里山號
+        if (carClass === '110G') return 'senli';        // 森里號
         if (carClass === '1131') return 'vivid';        // 栩悅號
         
         return 'special'; // 防呆
@@ -1623,6 +1624,7 @@ function _init_ui_panels() {
             activeCategories = [
                 { id: 'all', name: '全部', styles: [] },
                 { id: 'alishan', name: '阿里山號', styles: ['alishan'] },
+                { id: 'senli', name: '森里號', styles: ['senli'] },
                 { id: 'vivid', name: '栩悅號', styles: ['vivid'] },
                 { id: 'formosensis', name: '福森號', styles: ['formosensis'] },
                 { id: 'chushan_zhaoping', name: '祝客列車(沼平線)', styles: ['chushan_zhaoping'] },
