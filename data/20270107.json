@@ -259468,6 +259468,26 @@
           "DEPTime": "09:02:00"
         }
       ]
+    },
+    {
+      "Train": "6600",
+      "CarClass": "1104",
+      "Line": "0",
+      "LineDir": "0",
+      "TimeInfos": [
+        {
+          "Station": "0990",
+          "ARRTime": "08:10:00",
+          "DEPTime": "08:13:00",
+          "Order": "1"
+        },
+        {
+          "Station": "7000",
+          "ARRTime": "10:23:00",
+          "DEPTime": "10:23:00",
+          "Order": "2"
+        }
+      ]
     }
   ]
 }
