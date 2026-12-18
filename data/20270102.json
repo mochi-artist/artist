@@ -265729,6 +265729,20 @@
           "Order": "6"
         }
       ]
+    },
+    {
+      "Train": "6691",
+      "CarClass": "1112",
+      "Line": "0",
+      "LineDir": "1",
+      "TimeInfos": [
+        {
+          "Station": "5220",
+          "ARRTime": "04:40:00",
+          "DEPTime": "04:55:00",
+          "Order": "7"
+        }
+      ]
     }
   ]
 }
