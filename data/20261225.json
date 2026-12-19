@@ -276458,6 +276458,98 @@
           "Order": "5"
         }
       ]
+    },
+    {
+      "Train": "6670",
+      "CarClass": "1104",
+      "Line": "0",
+      "LineDir": "0",
+      "TimeInfos": [
+        {
+          "Station": "6130",
+          "ARRTime": "11:54:00",
+          "DEPTime": "12:35:00",
+          "Order": "1"
+        },
+        {
+          "Station": "6110",
+          "ARRTime": "12:48:00",
+          "DEPTime": "13:00:00",
+          "Order": "2"
+        },
+        {
+          "Station": "6100",
+          "ARRTime": "13:06:00",
+          "DEPTime": "13:56:00",
+          "Order": "3"
+        },
+        {
+          "Station": "6070",
+          "ARRTime": "14:41:00",
+          "DEPTime": "15:05:00",
+          "Order": "4"
+        },
+        {
+          "Station": "6000",
+          "ARRTime": "15:33:00",
+          "DEPTime": "15:37:00",
+          "Order": "5"
+        },
+        {
+          "Station": "5220",
+          "ARRTime": "15:55:00",
+          "DEPTime": "16:45:00",
+          "Order": "6"
+        },
+        {
+          "Station": "5120",
+          "ARRTime": "17:45:00",
+          "DEPTime": "17:50:00",
+          "Order": "7"
+        },
+        {
+          "Station": "5050",
+          "ARRTime": "18:14:00",
+          "DEPTime": "18:17:00",
+          "Order": "8"
+        },
+        {
+          "Station": "5000",
+          "ARRTime": "18:29:00",
+          "DEPTime": "18:31:00",
+          "Order": "9"
+        },
+        {
+          "Station": "4440",
+          "ARRTime": "18:40:30",
+          "DEPTime": "18:41:30",
+          "Order": "10"
+        },
+        {
+          "Station": "4400",
+          "ARRTime": "18:46:30",
+          "DEPTime": "18:48:00",
+          "Order": "11"
+        },
+        {
+          "Station": "4340",
+          "ARRTime": "18:55:00",
+          "DEPTime": "19:01:00",
+          "Order": "12"
+        },
+        {
+          "Station": "4310",
+          "ARRTime": "19:10:00",
+          "DEPTime": "19:11:00",
+          "Order": "13"
+        },
+        {
+          "Station": "4220",
+          "ARRTime": "19:30:00",
+          "DEPTime": "19:30:00",
+          "Order": "14"
+        }
+      ]
     }
   ]
 }
