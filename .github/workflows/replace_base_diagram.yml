@@ -1,0 +1,65 @@
+name: 🔄 雙基準檔覆蓋修正指定日期
+
+on:
+  workflow_dispatch:
+    inputs:
+      target_dates:
+        description: '指定日期（例：20261229 或 20261229,20261230 或 20261229~20261231 或 >=20261229 或 202701）'
+        required: true
+        type: string
+      old_master_file:
+        description: '舊基準檔路徑（識別為要刪除的車次）'
+        required: true
+        default: 'data all/final_train_diagram_1151003.json'
+        type: string
+      new_master_file:
+        description: '新基準檔路徑（新增覆蓋的車次）'
+        required: true
+        default: 'data all/final_train_diagram_1151229.json'
+        type: string
+      dry_run:
+        description: '僅預覽不寫入檔案（勾選可先檢查筆數與保留清單）'
+        required: false
+        default: false
+        type: boolean
+
+permissions:
+  contents: write
+
+jobs:
+  replace-base-diagram:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: 📥 檢出程式碼
+        uses: actions/checkout@v4
+
+      - name: 🐍 設定 Python 環境
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+
+      - name: 🔄 執行雙基準檔車次覆蓋修正
+        env:
+          TARGET_DATES: ${{ github.event.inputs.target_dates }}
+          OLD_MASTER_FILE: ${{ github.event.inputs.old_master_file }}
+          NEW_MASTER_FILE: ${{ github.event.inputs.new_master_file }}
+          DRY_RUN: ${{ github.event.inputs.dry_run }}
+        run: python change/replace_base_diagram.py
+
+      - name: 💾 自動提交並推播 (Commit & Push)
+        if: ${{ github.event.inputs.dry_run != 'true' }}
+        run: |
+          git config --local user.email "actions@github.com"
+          git config --local user.name "GitHub Actions Bot"
+          git add data/
+          if git diff --staged --quiet; then
+            echo "⚪ data/ 無任何檔案變動，略過提交。"
+            exit 0
+          fi
+          git commit -m "🔄 依雙基準檔覆蓋修正指定日期車次 (${{ github.event.inputs.target_dates }}) [skip ci]"
+          for i in 1 2 3; do
+            git pull --rebase origin main && git push origin main && break
+            echo "⚠️ 推播碰撞，第 $i 次重試..."
+            sleep 5
+          done
