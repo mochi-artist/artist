@@ -265506,7 +265506,7 @@
     },
     {
       "Train": "6687",
-      "CarClass": "1104",
+      "CarClass": "1101",
       "Line": "0",
       "LineDir": "1",
       "TimeInfos": [
@@ -266115,7 +266115,7 @@
       "Dinning": "N",
       "FoodSrv": "N",
       "Cripple": "N",
-      "CarClass": "1280",
+      "CarClass": "1101",
       "Bike": "N",
       "ExtraTrain": "Y",
       "Everyday": "N",
