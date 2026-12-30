@@ -270249,6 +270249,62 @@
           "Order": "15"
         }
       ]
+    },
+    {
+      "Train": "6605",
+      "CarClass": "1104",
+      "Line": "0",
+      "LineDir": "1",
+      "TimeInfos": [
+        {
+          "Station": "7190",
+          "ARRTime": "15:39:00",
+          "DEPTime": "15:39:00",
+          "Order": "1"
+        },
+        {
+          "Station": "7290",
+          "ARRTime": "16:03:30",
+          "DEPTime": "16:04:30",
+          "Order": "2"
+        },
+        {
+          "Station": "7360",
+          "ARRTime": "16:24:00",
+          "DEPTime": "16:25:00",
+          "Order": "3"
+        },
+        {
+          "Station": "0920",
+          "ARRTime": "16:33:00",
+          "DEPTime": "16:34:00",
+          "Order": "4"
+        },
+        {
+          "Station": "0960",
+          "ARRTime": "16:45:00",
+          "DEPTime": "16:46:00",
+          "Order": "5"
+        },
+        {
+          "Station": "0980",
+          "ARRTime": "16:54:00",
+          "DEPTime": "16:55:00",
+          "Order": "6"
+        },
+        {
+          "Station": "0990",
+          "ARRTime": "16:59:00",
+          "DEPTime": "17:00:00",
+          "Order": "7"
+        },
+        {
+          "Station": "1000",
+          "ARRTime": "17:07:00",
+          "DEPTime": "17:09:00",
+          "Order": "8"
+        }
+      ]
     }
   ]
 }
