@@ -837,6 +837,888 @@
   ],
   "20270214": [
     {
+      "Type": "1",
+      "Train": "6610",
+      "BreastFeed": "N",
+      "Route": "",
+      "Package": "N",
+      "OverNightStn": "",
+      "LineDir": "1",
+      "Line": "0",
+      "Dinning": "N",
+      "FoodSrv": "N",
+      "Cripple": "N",
+      "CarClass": "1101",
+      "Bike": "N",
+      "ExtraTrain": "Y",
+      "Everyday": "N",
+      "Note": "116年2月14日加開【太魯閣專車】(宜蘭、北迴、臺東線)(池上=臺東間迴送)。",
+      "NoteEng": "",
+      "TimeInfos": [
+        {
+          "Route": "",
+          "Station": "1120",
+          "Order": "1",
+          "ARRTime": "07:30:00",
+          "DEPTime": "07:30:00"
+        },
+        {
+          "Route": "",
+          "Station": "1110",
+          "Order": "2",
+          "ARRTime": "07:34:00",
+          "DEPTime": "07:35:00"
+        },
+        {
+          "Route": "",
+          "Station": "1105",
+          "Order": "3",
+          "ARRTime": "07:38:00",
+          "DEPTime": "07:38:00"
+        },
+        {
+          "Route": "",
+          "Station": "1100",
+          "Order": "4",
+          "ARRTime": "07:41:00",
+          "DEPTime": "07:43:00"
+        },
+        {
+          "Route": "",
+          "Station": "1090",
+          "Order": "5",
+          "ARRTime": "07:47:00",
+          "DEPTime": "07:48:00"
+        },
+        {
+          "Route": "",
+          "Station": "1080",
+          "Order": "6",
+          "ARRTime": "07:54:00",
+          "DEPTime": "07:56:00"
+        },
+        {
+          "Route": "",
+          "Station": "1075",
+          "Order": "7",
+          "ARRTime": "08:00:00",
+          "DEPTime": "08:00:00"
+        },
+        {
+          "Route": "",
+          "Station": "1070",
+          "Order": "8",
+          "ARRTime": "08:04:30",
+          "DEPTime": "08:04:30"
+        },
+        {
+          "Route": "",
+          "Station": "1060",
+          "Order": "9",
+          "ARRTime": "08:07:30",
+          "DEPTime": "08:07:30"
+        },
+        {
+          "Route": "",
+          "Station": "1050",
+          "Order": "10",
+          "ARRTime": "08:08:30",
+          "DEPTime": "08:08:30"
+        },
+        {
+          "Route": "",
+          "Station": "1040",
+          "Order": "11",
+          "ARRTime": "08:10:00",
+          "DEPTime": "08:10:00"
+        },
+        {
+          "Route": "",
+          "Station": "1030",
+          "Order": "12",
+          "ARRTime": "08:12:30",
+          "DEPTime": "08:12:30"
+        },
+        {
+          "Route": "",
+          "Station": "1020",
+          "Order": "13",
+          "ARRTime": "08:15:00",
+          "DEPTime": "08:16:00"
+        },
+        {
+          "Route": "",
+          "Station": "1010",
+          "Order": "14",
+          "ARRTime": "08:20:00",
+          "DEPTime": "08:20:00"
+        },
+        {
+          "Route": "",
+          "Station": "1000",
+          "Order": "15",
+          "ARRTime": "08:24:00",
+          "DEPTime": "08:26:00"
+        },
+        {
+          "Route": "",
+          "Station": "0990",
+          "Order": "16",
+          "ARRTime": "08:31:30",
+          "DEPTime": "08:31:30"
+        },
+        {
+          "Route": "",
+          "Station": "0980",
+          "Order": "17",
+          "ARRTime": "08:33:30",
+          "DEPTime": "08:33:30"
+        },
+        {
+          "Route": "",
+          "Station": "0970",
+          "Order": "18",
+          "ARRTime": "08:36:00",
+          "DEPTime": "08:36:00"
+        },
+        {
+          "Route": "",
+          "Station": "0960",
+          "Order": "19",
+          "ARRTime": "08:37:00",
+          "DEPTime": "08:37:00"
+        },
+        {
+          "Route": "",
+          "Station": "0950",
+          "Order": "20",
+          "ARRTime": "08:38:00",
+          "DEPTime": "08:38:00"
+        },
+        {
+          "Route": "",
+          "Station": "0940",
+          "Order": "21",
+          "ARRTime": "08:40:00",
+          "DEPTime": "08:40:00"
+        },
+        {
+          "Route": "",
+          "Station": "0930",
+          "Order": "22",
+          "ARRTime": "08:43:00",
+          "DEPTime": "08:44:00"
+        },
+        {
+          "Route": "",
+          "Station": "0920",
+          "Order": "23",
+          "ARRTime": "08:47:00",
+          "DEPTime": "08:47:00"
+        },
+        {
+          "Route": "",
+          "Station": "7390",
+          "Order": "24",
+          "ARRTime": "08:48:30",
+          "DEPTime": "08:48:30"
+        },
+        {
+          "Route": "",
+          "Station": "7380",
+          "Order": "25",
+          "ARRTime": "08:50:00",
+          "DEPTime": "08:50:00"
+        },
+        {
+          "Route": "",
+          "Station": "7360",
+          "Order": "26",
+          "ARRTime": "08:55:00",
+          "DEPTime": "13:17:00"
+        },
+        {
+          "Route": "",
+          "Station": "7350",
+          "Order": "27",
+          "ARRTime": "13:22:00",
+          "DEPTime": "13:22:00"
+        },
+        {
+          "Route": "",
+          "Station": "7330",
+          "Order": "28",
+          "ARRTime": "13:24:30",
+          "DEPTime": "13:24:30"
+        },
+        {
+          "Route": "",
+          "Station": "7320",
+          "Order": "29",
+          "ARRTime": "13:27:30",
+          "DEPTime": "13:27:30"
+        },
+        {
+          "Route": "",
+          "Station": "7310",
+          "Order": "30",
+          "ARRTime": "13:31:00",
+          "DEPTime": "13:31:00"
+        },
+        {
+          "Route": "",
+          "Station": "7300",
+          "Order": "31",
+          "ARRTime": "13:34:30",
+          "DEPTime": "13:34:30"
+        },
+        {
+          "Route": "",
+          "Station": "7290",
+          "Order": "32",
+          "ARRTime": "13:37:00",
+          "DEPTime": "13:37:00"
+        },
+        {
+          "Route": "",
+          "Station": "7280",
+          "Order": "33",
+          "ARRTime": "13:40:00",
+          "DEPTime": "13:40:00"
+        },
+        {
+          "Route": "",
+          "Station": "7270",
+          "Order": "34",
+          "ARRTime": "13:41:30",
+          "DEPTime": "13:41:30"
+        },
+        {
+          "Route": "",
+          "Station": "7260",
+          "Order": "35",
+          "ARRTime": "13:45:00",
+          "DEPTime": "13:45:00"
+        },
+        {
+          "Route": "",
+          "Station": "7250",
+          "Order": "36",
+          "ARRTime": "13:48:00",
+          "DEPTime": "13:48:00"
+        },
+        {
+          "Route": "",
+          "Station": "7240",
+          "Order": "37",
+          "ARRTime": "13:50:30",
+          "DEPTime": "13:50:30"
+        },
+        {
+          "Route": "",
+          "Station": "7230",
+          "Order": "38",
+          "ARRTime": "13:53:00",
+          "DEPTime": "13:53:00"
+        },
+        {
+          "Route": "",
+          "Station": "7220",
+          "Order": "39",
+          "ARRTime": "13:54:30",
+          "DEPTime": "13:54:30"
+        },
+        {
+          "Route": "",
+          "Station": "7210",
+          "Order": "40",
+          "ARRTime": "13:57:00",
+          "DEPTime": "13:57:00"
+        },
+        {
+          "Route": "",
+          "Station": "7200",
+          "Order": "41",
+          "ARRTime": "14:00:00",
+          "DEPTime": "14:00:00"
+        },
+        {
+          "Route": "",
+          "Station": "7190",
+          "Order": "42",
+          "ARRTime": "14:04:00",
+          "DEPTime": "14:05:00"
+        },
+        {
+          "Route": "",
+          "Station": "7180",
+          "Order": "43",
+          "ARRTime": "14:09:00",
+          "DEPTime": "14:09:00"
+        },
+        {
+          "Route": "",
+          "Station": "7170",
+          "Order": "44",
+          "ARRTime": "14:10:00",
+          "DEPTime": "14:10:00"
+        },
+        {
+          "Route": "",
+          "Station": "7160",
+          "Order": "45",
+          "ARRTime": "14:11:30",
+          "DEPTime": "14:11:30"
+        },
+        {
+          "Route": "",
+          "Station": "7150",
+          "Order": "46",
+          "ARRTime": "14:14:30",
+          "DEPTime": "14:14:30"
+        },
+        {
+          "Route": "",
+          "Station": "7140",
+          "Order": "47",
+          "ARRTime": "14:17:00",
+          "DEPTime": "14:17:00"
+        },
+        {
+          "Route": "",
+          "Station": "7130",
+          "Order": "48",
+          "ARRTime": "14:18:00",
+          "DEPTime": "14:18:00"
+        },
+        {
+          "Route": "",
+          "Station": "7110",
+          "Order": "49",
+          "ARRTime": "14:21:00",
+          "DEPTime": "14:21:00"
+        },
+        {
+          "Route": "",
+          "Station": "7100",
+          "Order": "50",
+          "ARRTime": "14:24:00",
+          "DEPTime": "14:24:00"
+        },
+        {
+          "Route": "",
+          "Station": "7090",
+          "Order": "51",
+          "ARRTime": "14:28:00",
+          "DEPTime": "14:28:00"
+        },
+        {
+          "Route": "",
+          "Station": "7080",
+          "Order": "52",
+          "ARRTime": "14:30:00",
+          "DEPTime": "14:30:00"
+        },
+        {
+          "Route": "",
+          "Station": "7070",
+          "Order": "53",
+          "ARRTime": "14:36:30",
+          "DEPTime": "14:36:30"
+        },
+        {
+          "Route": "",
+          "Station": "7060",
+          "Order": "54",
+          "ARRTime": "14:38:30",
+          "DEPTime": "14:38:30"
+        },
+        {
+          "Route": "",
+          "Station": "7050",
+          "Order": "55",
+          "ARRTime": "14:43:00",
+          "DEPTime": "14:43:00"
+        },
+        {
+          "Route": "",
+          "Station": "7040",
+          "Order": "56",
+          "ARRTime": "14:54:00",
+          "DEPTime": "14:54:00"
+        },
+        {
+          "Route": "",
+          "Station": "7030",
+          "Order": "57",
+          "ARRTime": "14:57:00",
+          "DEPTime": "14:57:00"
+        },
+        {
+          "Route": "",
+          "Station": "7020",
+          "Order": "58",
+          "ARRTime": "14:59:30",
+          "DEPTime": "14:59:30"
+        },
+        {
+          "Route": "",
+          "Station": "7010",
+          "Order": "59",
+          "ARRTime": "15:03:00",
+          "DEPTime": "15:03:00"
+        },
+        {
+          "Route": "",
+          "Station": "7000",
+          "Order": "60",
+          "ARRTime": "15:07:00",
+          "DEPTime": "15:11:00"
+        },
+        {
+          "Route": "",
+          "Station": "6250",
+          "Order": "61",
+          "ARRTime": "15:16:00",
+          "DEPTime": "15:16:00"
+        },
+        {
+          "Route": "",
+          "Station": "6240",
+          "Order": "62",
+          "ARRTime": "15:21:00",
+          "DEPTime": "15:21:00"
+        },
+        {
+          "Route": "",
+          "Station": "6230",
+          "Order": "63",
+          "ARRTime": "15:22:30",
+          "DEPTime": "15:22:30"
+        },
+        {
+          "Route": "",
+          "Station": "6220",
+          "Order": "64",
+          "ARRTime": "15:24:00",
+          "DEPTime": "15:24:00"
+        },
+        {
+          "Route": "",
+          "Station": "6210",
+          "Order": "65",
+          "ARRTime": "15:25:30",
+          "DEPTime": "15:25:30"
+        },
+        {
+          "Route": "",
+          "Station": "6200",
+          "Order": "66",
+          "ARRTime": "15:28:30",
+          "DEPTime": "15:28:30"
+        },
+        {
+          "Route": "",
+          "Station": "6190",
+          "Order": "67",
+          "ARRTime": "15:29:30",
+          "DEPTime": "15:29:30"
+        },
+        {
+          "Route": "",
+          "Station": "6180",
+          "Order": "68",
+          "ARRTime": "15:31:30",
+          "DEPTime": "15:31:30"
+        },
+        {
+          "Route": "",
+          "Station": "6170",
+          "Order": "69",
+          "ARRTime": "15:34:00",
+          "DEPTime": "15:34:00"
+        },
+        {
+          "Route": "",
+          "Station": "6160",
+          "Order": "70",
+          "ARRTime": "15:37:30",
+          "DEPTime": "15:37:30"
+        },
+        {
+          "Route": "",
+          "Station": "6150",
+          "Order": "71",
+          "ARRTime": "15:42:00",
+          "DEPTime": "15:42:00"
+        },
+        {
+          "Route": "",
+          "Station": "6140",
+          "Order": "72",
+          "ARRTime": "15:45:00",
+          "DEPTime": "15:50:00"
+        },
+        {
+          "Route": "",
+          "Station": "6130",
+          "Order": "73",
+          "ARRTime": "15:57:00",
+          "DEPTime": "15:57:00"
+        },
+        {
+          "Route": "",
+          "Station": "6120",
+          "Order": "74",
+          "ARRTime": "16:04:00",
+          "DEPTime": "16:20:30"
+        },
+        {
+          "Route": "",
+          "Station": "6110",
+          "Order": "75",
+          "ARRTime": "16:28:00",
+          "DEPTime": "16:28:00"
+        },
+        {
+          "Route": "",
+          "Station": "6100",
+          "Order": "76",
+          "ARRTime": "16:32:00",
+          "DEPTime": "16:32:00"
+        },
+        {
+          "Route": "",
+          "Station": "6090",
+          "Order": "77",
+          "ARRTime": "16:35:00",
+          "DEPTime": "16:35:00"
+        },
+        {
+          "Route": "",
+          "Station": "6080",
+          "Order": "78",
+          "ARRTime": "16:38:00",
+          "DEPTime": "16:38:00"
+        },
+        {
+          "Route": "",
+          "Station": "6070",
+          "Order": "79",
+          "ARRTime": "16:43:00",
+          "DEPTime": "17:00:00"
+        },
+        {
+          "Route": "",
+          "Station": "6060",
+          "Order": "80",
+          "ARRTime": "17:05:00",
+          "DEPTime": "17:05:00"
+        },
+        {
+          "Route": "",
+          "Station": "6050",
+          "Order": "81",
+          "ARRTime": "17:10:00",
+          "DEPTime": "17:19:00"
+        },
+        {
+          "Route": "",
+          "Station": "6040",
+          "Order": "82",
+          "ARRTime": "17:25:00",
+          "DEPTime": "17:25:00"
+        },
+        {
+          "Route": "",
+          "Station": "6030",
+          "Order": "83",
+          "ARRTime": "17:26:30",
+          "DEPTime": "17:26:30"
+        },
+        {
+          "Route": "",
+          "Station": "6020",
+          "Order": "84",
+          "ARRTime": "17:30:00",
+          "DEPTime": "17:30:00"
+        },
+        {
+          "Route": "",
+          "Station": "6010",
+          "Order": "85",
+          "ARRTime": "17:35:00",
+          "DEPTime": "17:35:00"
+        },
+        {
+          "Route": "",
+          "Station": "6000",
+          "Order": "86",
+          "ARRTime": "17:42:00",
+          "DEPTime": "17:42:00"
+        }
+      ]
+    },
+    {
+      "Type": "1",
+      "Train": "6610A",
+      "BreastFeed": "N",
+      "Route": "",
+      "Package": "N",
+      "OverNightStn": "",
+      "LineDir": "2",
+      "Line": "0",
+      "Dinning": "N",
+      "FoodSrv": "N",
+      "Cripple": "N",
+      "CarClass": "1280",
+      "Bike": "N",
+      "ExtraTrain": "Y",
+      "Everyday": "N",
+      "Note": "116年2月14日加開(太魯閣迴送)。",
+      "NoteEng": "",
+      "TimeInfos": [
+        {
+          "Route": "",
+          "Station": "1998",
+          "Order": "1",
+          "ARRTime": "05:42:00",
+          "DEPTime": "05:42:00"
+        },
+        {
+          "Route": "",
+          "Station": "1040",
+          "Order": "2",
+          "ARRTime": "05:48:00",
+          "DEPTime": "06:07:00"
+        },
+        {
+          "Route": "",
+          "Station": "1050",
+          "Order": "3",
+          "ARRTime": "06:10:00",
+          "DEPTime": "06:10:00"
+        },
+        {
+          "Route": "",
+          "Station": "1060",
+          "Order": "4",
+          "ARRTime": "06:12:30",
+          "DEPTime": "06:18:00"
+        },
+        {
+          "Route": "",
+          "Station": "1070",
+          "Order": "5",
+          "ARRTime": "06:22:00",
+          "DEPTime": "06:22:00"
+        },
+        {
+          "Route": "",
+          "Station": "1075",
+          "Order": "6",
+          "ARRTime": "06:27:00",
+          "DEPTime": "06:27:00"
+        },
+        {
+          "Route": "",
+          "Station": "1080",
+          "Order": "7",
+          "ARRTime": "06:30:00",
+          "DEPTime": "06:30:00"
+        },
+        {
+          "Route": "",
+          "Station": "1090",
+          "Order": "8",
+          "ARRTime": "06:35:00",
+          "DEPTime": "06:35:00"
+        },
+        {
+          "Route": "",
+          "Station": "1100",
+          "Order": "9",
+          "ARRTime": "06:39:30",
+          "DEPTime": "06:39:30"
+        },
+        {
+          "Route": "",
+          "Station": "1105",
+          "Order": "10",
+          "ARRTime": "06:41:30",
+          "DEPTime": "06:41:30"
+        },
+        {
+          "Route": "",
+          "Station": "1110",
+          "Order": "11",
+          "ARRTime": "06:45:00",
+          "DEPTime": "06:45:00"
+        },
+        {
+          "Route": "",
+          "Station": "1120",
+          "Order": "12",
+          "ARRTime": "06:50:00",
+          "DEPTime": "06:50:00"
+        }
+      ]
+    },
+    {
+      "Type": "1",
+      "Train": "6610C",
+      "BreastFeed": "N",
+      "Route": "",
+      "Package": "N",
+      "OverNightStn": "",
+      "LineDir": "1",
+      "Line": "0",
+      "Dinning": "N",
+      "FoodSrv": "N",
+      "Cripple": "N",
+      "CarClass": "1280",
+      "Bike": "N",
+      "ExtraTrain": "Y",
+      "Everyday": "N",
+      "Note": "116年2月14日加開(太魯閣迴送)(宜蘭線)。",
+      "NoteEng": "",
+      "TimeInfos": [
+        {
+          "Route": "",
+          "Station": "7360",
+          "Order": "1",
+          "ARRTime": "09:00:00",
+          "DEPTime": "09:00:00"
+        },
+        {
+          "Route": "",
+          "Station": "7350",
+          "Order": "2",
+          "ARRTime": "09:06:00",
+          "DEPTime": "09:06:00"
+        }
+      ]
+    },
+    {
+      "Type": "1",
+      "Train": "6610N",
+      "BreastFeed": "N",
+      "Route": "",
+      "Package": "N",
+      "OverNightStn": "",
+      "LineDir": "2",
+      "Line": "0",
+      "Dinning": "N",
+      "FoodSrv": "N",
+      "Cripple": "N",
+      "CarClass": "1280",
+      "Bike": "N",
+      "ExtraTrain": "Y",
+      "Everyday": "N",
+      "Note": "116年2月14日加開(太魯閣迴送)(宜蘭線)。",
+      "NoteEng": "",
+      "TimeInfos": [
+        {
+          "Route": "",
+          "Station": "7350",
+          "Order": "1",
+          "ARRTime": "09:35:00",
+          "DEPTime": "09:35:00"
+        },
+        {
+          "Route": "",
+          "Station": "7360",
+          "Order": "2",
+          "ARRTime": "09:41:00",
+          "DEPTime": "09:41:00"
+        },
+        {
+          "Route": "",
+          "Station": "7380",
+          "Order": "3",
+          "ARRTime": "09:47:00",
+          "DEPTime": "09:55:00"
+        },
+        {
+          "Route": "",
+          "Station": "7390",
+          "Order": "4",
+          "ARRTime": "09:58:00",
+          "DEPTime": "09:58:00"
+        },
+        {
+          "Route": "",
+          "Station": "0920",
+          "Order": "5",
+          "ARRTime": "10:00:00",
+          "DEPTime": "10:00:00"
+        },
+        {
+          "Route": "",
+          "Station": "0930",
+          "Order": "6",
+          "ARRTime": "10:05:00",
+          "DEPTime": "10:05:00"
+        }
+      ]
+    },
+    {
+      "Type": "1",
+      "Train": "6610S",
+      "BreastFeed": "N",
+      "Route": "",
+      "Package": "N",
+      "OverNightStn": "",
+      "LineDir": "1",
+      "Line": "0",
+      "Dinning": "N",
+      "FoodSrv": "N",
+      "Cripple": "N",
+      "CarClass": "1280",
+      "Bike": "N",
+      "ExtraTrain": "Y",
+      "Everyday": "N",
+      "Note": "116年2月14日加開(太魯閣迴送)(宜蘭線)。",
+      "NoteEng": "",
+      "TimeInfos": [
+        {
+          "Route": "",
+          "Station": "0930",
+          "Order": "1",
+          "ARRTime": "12:45:00",
+          "DEPTime": "12:45:00"
+        },
+        {
+          "Route": "",
+          "Station": "0920",
+          "Order": "2",
+          "ARRTime": "12:49:00",
+          "DEPTime": "12:49:00"
+        },
+        {
+          "Route": "",
+          "Station": "7390",
+          "Order": "3",
+          "ARRTime": "12:50:30",
+          "DEPTime": "12:50:30"
+        },
+        {
+          "Route": "",
+          "Station": "7380",
+          "Order": "4",
+          "ARRTime": "12:52:00",
+          "DEPTime": "12:52:00"
+        },
+        {
+          "Route": "",
+          "Station": "7360",
+          "Order": "5",
+          "ARRTime": "12:58:00",
+          "DEPTime": "12:58:00"
+        }
+      ]
+    },
+    {
       "Train": "6616",
       "CarClass": "1104",
       "Line": "0",
@@ -1047,6 +1929,1305 @@
           "ARRTime": "18:12:00",
           "DEPTime": "18:12:00",
           "Order": "4"
+        }
+      ]
+    }
+  ],
+  "20270215": [
+    {
+      "Type": "1",
+      "Train": "6682",
+      "BreastFeed": "N",
+      "Route": "",
+      "Package": "N",
+      "OverNightStn": "",
+      "LineDir": "1",
+      "Line": "0",
+      "Dinning": "N",
+      "FoodSrv": "N",
+      "Cripple": "N",
+      "CarClass": "1101",
+      "Bike": "N",
+      "ExtraTrain": "Y",
+      "Everyday": "N",
+      "Note": "116年2月15日加開【太魯閣專車】(臺東、南迴線)(枋寮=潮州基地間迴送)。",
+      "NoteEng": "",
+      "TimeInfos": [
+        {
+          "Route": "",
+          "Station": "6070",
+          "Order": "1",
+          "ARRTime": "12:00:00",
+          "DEPTime": "12:00:00"
+        },
+        {
+          "Route": "",
+          "Station": "6060",
+          "Order": "2",
+          "ARRTime": "12:06:00",
+          "DEPTime": "12:20:00"
+        },
+        {
+          "Route": "",
+          "Station": "6050",
+          "Order": "3",
+          "ARRTime": "12:25:00",
+          "DEPTime": "12:25:00"
+        },
+        {
+          "Route": "",
+          "Station": "6040",
+          "Order": "4",
+          "ARRTime": "12:30:00",
+          "DEPTime": "12:30:00"
+        },
+        {
+          "Route": "",
+          "Station": "6030",
+          "Order": "5",
+          "ARRTime": "12:31:30",
+          "DEPTime": "12:31:30"
+        },
+        {
+          "Route": "",
+          "Station": "6020",
+          "Order": "6",
+          "ARRTime": "12:34:30",
+          "DEPTime": "12:34:30"
+        },
+        {
+          "Route": "",
+          "Station": "6010",
+          "Order": "7",
+          "ARRTime": "12:40:00",
+          "DEPTime": "13:10:00"
+        },
+        {
+          "Route": "",
+          "Station": "6000",
+          "Order": "8",
+          "ARRTime": "13:17:00",
+          "DEPTime": "13:19:00"
+        },
+        {
+          "Route": "",
+          "Station": "5240",
+          "Order": "9",
+          "ARRTime": "13:24:00",
+          "DEPTime": "13:32:00"
+        },
+        {
+          "Route": "",
+          "Station": "5230",
+          "Order": "10",
+          "ARRTime": "13:36:30",
+          "DEPTime": "13:36:30"
+        },
+        {
+          "Route": "",
+          "Station": "5220",
+          "Order": "11",
+          "ARRTime": "13:45:00",
+          "DEPTime": "14:15:00"
+        },
+        {
+          "Route": "",
+          "Station": "5210",
+          "Order": "12",
+          "ARRTime": "14:24:00",
+          "DEPTime": "14:36:00"
+        },
+        {
+          "Route": "",
+          "Station": "5200",
+          "Order": "13",
+          "ARRTime": "14:45:00",
+          "DEPTime": "14:45:00"
+        },
+        {
+          "Route": "",
+          "Station": "5190",
+          "Order": "14",
+          "ARRTime": "14:52:30",
+          "DEPTime": "14:52:30"
+        },
+        {
+          "Route": "",
+          "Station": "5180",
+          "Order": "15",
+          "ARRTime": "14:56:30",
+          "DEPTime": "14:56:30"
+        },
+        {
+          "Route": "",
+          "Station": "5175",
+          "Order": "16",
+          "ARRTime": "15:08:00",
+          "DEPTime": "15:08:00"
+        },
+        {
+          "Route": "",
+          "Station": "5170",
+          "Order": "17",
+          "ARRTime": "15:11:30",
+          "DEPTime": "15:11:30"
+        },
+        {
+          "Route": "",
+          "Station": "5160",
+          "Order": "18",
+          "ARRTime": "15:20:00",
+          "DEPTime": "15:35:00"
+        },
+        {
+          "Route": "",
+          "Station": "5140",
+          "Order": "19",
+          "ARRTime": "15:40:00",
+          "DEPTime": "15:40:00"
+        },
+        {
+          "Route": "",
+          "Station": "5130",
+          "Order": "20",
+          "ARRTime": "15:42:00",
+          "DEPTime": "15:42:00"
+        },
+        {
+          "Route": "",
+          "Station": "5120",
+          "Order": "21",
+          "ARRTime": "15:48:00",
+          "DEPTime": "16:07:00"
+        },
+        {
+          "Route": "",
+          "Station": "5110",
+          "Order": "22",
+          "ARRTime": "16:10:00",
+          "DEPTime": "16:10:00"
+        },
+        {
+          "Route": "",
+          "Station": "5100",
+          "Order": "23",
+          "ARRTime": "16:12:00",
+          "DEPTime": "16:12:00"
+        },
+        {
+          "Route": "",
+          "Station": "5090",
+          "Order": "24",
+          "ARRTime": "16:15:00",
+          "DEPTime": "16:15:00"
+        },
+        {
+          "Route": "",
+          "Station": "5080",
+          "Order": "25",
+          "ARRTime": "16:17:30",
+          "DEPTime": "16:17:30"
+        },
+        {
+          "Route": "",
+          "Station": "5070",
+          "Order": "26",
+          "ARRTime": "16:20:00",
+          "DEPTime": "16:20:00"
+        },
+        {
+          "Route": "",
+          "Station": "5060",
+          "Order": "27",
+          "ARRTime": "16:22:00",
+          "DEPTime": "16:22:00"
+        },
+        {
+          "Route": "",
+          "Station": "5050",
+          "Order": "28",
+          "ARRTime": "16:26:00",
+          "DEPTime": "16:46:00"
+        },
+        {
+          "Route": "",
+          "Station": "5999",
+          "Order": "29",
+          "ARRTime": "16:52:00",
+          "DEPTime": "16:52:00"
+        }
+      ]
+    },
+    {
+      "Type": "1",
+      "Train": "6682A",
+      "BreastFeed": "N",
+      "Route": "",
+      "Package": "N",
+      "OverNightStn": "",
+      "LineDir": "2",
+      "Line": "0",
+      "Dinning": "N",
+      "FoodSrv": "N",
+      "Cripple": "N",
+      "CarClass": "1280",
+      "Bike": "N",
+      "ExtraTrain": "Y",
+      "Everyday": "N",
+      "Note": "116年2月15日加開(太魯閣迴送)(臺東線)。",
+      "NoteEng": "",
+      "TimeInfos": [
+        {
+          "Route": "",
+          "Station": "6000",
+          "Order": "1",
+          "ARRTime": "11:00:00",
+          "DEPTime": "11:00:00"
+        },
+        {
+          "Route": "",
+          "Station": "6010",
+          "Order": "2",
+          "ARRTime": "11:06:00",
+          "DEPTime": "11:06:00"
+        },
+        {
+          "Route": "",
+          "Station": "6020",
+          "Order": "3",
+          "ARRTime": "11:09:00",
+          "DEPTime": "11:09:00"
+        },
+        {
+          "Route": "",
+          "Station": "6030",
+          "Order": "4",
+          "ARRTime": "11:12:00",
+          "DEPTime": "11:12:00"
+        },
+        {
+          "Route": "",
+          "Station": "6040",
+          "Order": "5",
+          "ARRTime": "11:13:30",
+          "DEPTime": "11:13:30"
+        },
+        {
+          "Route": "",
+          "Station": "6050",
+          "Order": "6",
+          "ARRTime": "11:18:00",
+          "DEPTime": "11:18:00"
+        },
+        {
+          "Route": "",
+          "Station": "6060",
+          "Order": "7",
+          "ARRTime": "11:21:00",
+          "DEPTime": "11:21:00"
+        },
+        {
+          "Route": "",
+          "Station": "6070",
+          "Order": "8",
+          "ARRTime": "11:26:00",
+          "DEPTime": "11:26:00"
+        }
+      ]
+    }
+  ],
+  "20270217": [
+    {
+      "Type": "1",
+      "Train": "6528",
+      "BreastFeed": "N",
+      "Route": "",
+      "Package": "N",
+      "OverNightStn": "",
+      "LineDir": "1",
+      "Line": "0",
+      "Dinning": "N",
+      "FoodSrv": "N",
+      "Cripple": "N",
+      "CarClass": "1101",
+      "Bike": "N",
+      "ExtraTrain": "Y",
+      "Everyday": "N",
+      "Note": "116年2月17日加開【太魯閣專車】(屏東、山線)(臺北=松山間迴送)。",
+      "NoteEng": "",
+      "TimeInfos": [
+        {
+          "Route": "",
+          "Station": "5120",
+          "Order": "1",
+          "ARRTime": "13:43:00",
+          "DEPTime": "13:43:00"
+        },
+        {
+          "Route": "",
+          "Station": "5110",
+          "Order": "2",
+          "ARRTime": "13:46:00",
+          "DEPTime": "13:46:00"
+        },
+        {
+          "Route": "",
+          "Station": "5100",
+          "Order": "3",
+          "ARRTime": "13:48:00",
+          "DEPTime": "13:48:00"
+        },
+        {
+          "Route": "",
+          "Station": "5090",
+          "Order": "4",
+          "ARRTime": "13:50:30",
+          "DEPTime": "13:50:30"
+        },
+        {
+          "Route": "",
+          "Station": "5080",
+          "Order": "5",
+          "ARRTime": "13:53:00",
+          "DEPTime": "13:53:00"
+        },
+        {
+          "Route": "",
+          "Station": "5070",
+          "Order": "6",
+          "ARRTime": "13:55:00",
+          "DEPTime": "13:55:00"
+        },
+        {
+          "Route": "",
+          "Station": "5060",
+          "Order": "7",
+          "ARRTime": "13:56:30",
+          "DEPTime": "13:56:30"
+        },
+        {
+          "Route": "",
+          "Station": "5050",
+          "Order": "8",
+          "ARRTime": "14:00:00",
+          "DEPTime": "14:02:00"
+        },
+        {
+          "Route": "",
+          "Station": "5040",
+          "Order": "9",
+          "ARRTime": "14:05:30",
+          "DEPTime": "14:05:30"
+        },
+        {
+          "Route": "",
+          "Station": "5030",
+          "Order": "10",
+          "ARRTime": "14:08:00",
+          "DEPTime": "14:08:00"
+        },
+        {
+          "Route": "",
+          "Station": "5020",
+          "Order": "11",
+          "ARRTime": "14:09:30",
+          "DEPTime": "14:09:30"
+        },
+        {
+          "Route": "",
+          "Station": "5010",
+          "Order": "12",
+          "ARRTime": "14:11:00",
+          "DEPTime": "14:11:00"
+        },
+        {
+          "Route": "",
+          "Station": "5000",
+          "Order": "13",
+          "ARRTime": "14:13:00",
+          "DEPTime": "14:13:00"
+        },
+        {
+          "Route": "",
+          "Station": "4470",
+          "Order": "14",
+          "ARRTime": "14:14:30",
+          "DEPTime": "14:14:30"
+        },
+        {
+          "Route": "",
+          "Station": "4460",
+          "Order": "15",
+          "ARRTime": "14:17:00",
+          "DEPTime": "14:17:00"
+        },
+        {
+          "Route": "",
+          "Station": "4450",
+          "Order": "16",
+          "ARRTime": "14:19:00",
+          "DEPTime": "14:19:00"
+        },
+        {
+          "Route": "",
+          "Station": "4440",
+          "Order": "17",
+          "ARRTime": "14:22:00",
+          "DEPTime": "14:22:00"
+        },
+        {
+          "Route": "",
+          "Station": "4430",
+          "Order": "18",
+          "ARRTime": "14:23:00",
+          "DEPTime": "14:23:00"
+        },
+        {
+          "Route": "",
+          "Station": "4420",
+          "Order": "19",
+          "ARRTime": "14:24:00",
+          "DEPTime": "14:24:00"
+        },
+        {
+          "Route": "",
+          "Station": "4410",
+          "Order": "20",
+          "ARRTime": "14:25:00",
+          "DEPTime": "14:25:00"
+        },
+        {
+          "Route": "",
+          "Station": "4400",
+          "Order": "21",
+          "ARRTime": "14:26:00",
+          "DEPTime": "14:26:00"
+        },
+        {
+          "Route": "",
+          "Station": "4390",
+          "Order": "22",
+          "ARRTime": "14:27:00",
+          "DEPTime": "14:27:00"
+        },
+        {
+          "Route": "",
+          "Station": "4380",
+          "Order": "23",
+          "ARRTime": "14:28:00",
+          "DEPTime": "14:28:00"
+        },
+        {
+          "Route": "",
+          "Station": "4370",
+          "Order": "24",
+          "ARRTime": "14:29:00",
+          "DEPTime": "14:29:00"
+        },
+        {
+          "Route": "",
+          "Station": "4360",
+          "Order": "25",
+          "ARRTime": "14:30:00",
+          "DEPTime": "14:30:00"
+        },
+        {
+          "Route": "",
+          "Station": "4350",
+          "Order": "26",
+          "ARRTime": "14:31:00",
+          "DEPTime": "14:31:00"
+        },
+        {
+          "Route": "",
+          "Station": "4340",
+          "Order": "27",
+          "ARRTime": "14:32:00",
+          "DEPTime": "14:32:00"
+        },
+        {
+          "Route": "",
+          "Station": "4330",
+          "Order": "28",
+          "ARRTime": "14:35:00",
+          "DEPTime": "14:35:00"
+        },
+        {
+          "Route": "",
+          "Station": "4320",
+          "Order": "29",
+          "ARRTime": "14:37:00",
+          "DEPTime": "14:37:00"
+        },
+        {
+          "Route": "",
+          "Station": "4310",
+          "Order": "30",
+          "ARRTime": "14:39:00",
+          "DEPTime": "14:39:00"
+        },
+        {
+          "Route": "",
+          "Station": "4300",
+          "Order": "31",
+          "ARRTime": "14:43:00",
+          "DEPTime": "14:43:00"
+        },
+        {
+          "Route": "",
+          "Station": "4290",
+          "Order": "32",
+          "ARRTime": "14:44:30",
+          "DEPTime": "14:44:30"
+        },
+        {
+          "Route": "",
+          "Station": "4270",
+          "Order": "33",
+          "ARRTime": "14:46:00",
+          "DEPTime": "14:46:00"
+        },
+        {
+          "Route": "",
+          "Station": "4260",
+          "Order": "34",
+          "ARRTime": "14:47:30",
+          "DEPTime": "14:47:30"
+        },
+        {
+          "Route": "",
+          "Station": "4250",
+          "Order": "35",
+          "ARRTime": "14:48:30",
+          "DEPTime": "14:48:30"
+        },
+        {
+          "Route": "",
+          "Station": "4240",
+          "Order": "36",
+          "ARRTime": "14:50:30",
+          "DEPTime": "14:50:30"
+        },
+        {
+          "Route": "",
+          "Station": "4220",
+          "Order": "37",
+          "ARRTime": "14:52:30",
+          "DEPTime": "14:52:30"
+        },
+        {
+          "Route": "",
+          "Station": "4210",
+          "Order": "38",
+          "ARRTime": "14:54:00",
+          "DEPTime": "14:54:00"
+        },
+        {
+          "Route": "",
+          "Station": "4200",
+          "Order": "39",
+          "ARRTime": "14:56:30",
+          "DEPTime": "14:56:30"
+        },
+        {
+          "Route": "",
+          "Station": "4190",
+          "Order": "40",
+          "ARRTime": "14:59:00",
+          "DEPTime": "14:59:00"
+        },
+        {
+          "Route": "",
+          "Station": "4180",
+          "Order": "41",
+          "ARRTime": "15:01:30",
+          "DEPTime": "15:01:30"
+        },
+        {
+          "Route": "",
+          "Station": "4170",
+          "Order": "42",
+          "ARRTime": "15:03:00",
+          "DEPTime": "15:03:00"
+        },
+        {
+          "Route": "",
+          "Station": "4160",
+          "Order": "43",
+          "ARRTime": "15:06:00",
+          "DEPTime": "15:06:00"
+        },
+        {
+          "Route": "",
+          "Station": "4150",
+          "Order": "44",
+          "ARRTime": "15:07:30",
+          "DEPTime": "15:07:30"
+        },
+        {
+          "Route": "",
+          "Station": "4140",
+          "Order": "45",
+          "ARRTime": "15:10:00",
+          "DEPTime": "15:10:00"
+        },
+        {
+          "Route": "",
+          "Station": "4130",
+          "Order": "46",
+          "ARRTime": "15:12:30",
+          "DEPTime": "15:12:30"
+        },
+        {
+          "Route": "",
+          "Station": "4120",
+          "Order": "47",
+          "ARRTime": "15:15:00",
+          "DEPTime": "15:15:00"
+        },
+        {
+          "Route": "",
+          "Station": "4110",
+          "Order": "48",
+          "ARRTime": "15:19:00",
+          "DEPTime": "15:19:00"
+        },
+        {
+          "Route": "",
+          "Station": "4100",
+          "Order": "49",
+          "ARRTime": "15:22:30",
+          "DEPTime": "15:22:30"
+        },
+        {
+          "Route": "",
+          "Station": "4090",
+          "Order": "50",
+          "ARRTime": "15:25:00",
+          "DEPTime": "15:25:00"
+        },
+        {
+          "Route": "",
+          "Station": "4080",
+          "Order": "51",
+          "ARRTime": "15:31:00",
+          "DEPTime": "15:34:00"
+        },
+        {
+          "Route": "",
+          "Station": "4070",
+          "Order": "52",
+          "ARRTime": "15:38:30",
+          "DEPTime": "15:38:30"
+        },
+        {
+          "Route": "",
+          "Station": "4060",
+          "Order": "53",
+          "ARRTime": "15:42:00",
+          "DEPTime": "15:42:00"
+        },
+        {
+          "Route": "",
+          "Station": "4050",
+          "Order": "54",
+          "ARRTime": "15:45:30",
+          "DEPTime": "15:45:30"
+        },
+        {
+          "Route": "",
+          "Station": "3490",
+          "Order": "55",
+          "ARRTime": "15:48:00",
+          "DEPTime": "15:48:00"
+        },
+        {
+          "Route": "",
+          "Station": "3480",
+          "Order": "56",
+          "ARRTime": "15:51:00",
+          "DEPTime": "15:51:00"
+        },
+        {
+          "Route": "",
+          "Station": "3470",
+          "Order": "57",
+          "ARRTime": "15:55:30",
+          "DEPTime": "15:55:30"
+        },
+        {
+          "Route": "",
+          "Station": "3460",
+          "Order": "58",
+          "ARRTime": "15:58:00",
+          "DEPTime": "15:58:00"
+        },
+        {
+          "Route": "",
+          "Station": "3450",
+          "Order": "59",
+          "ARRTime": "16:00:30",
+          "DEPTime": "16:00:30"
+        },
+        {
+          "Route": "",
+          "Station": "3430",
+          "Order": "60",
+          "ARRTime": "16:04:30",
+          "DEPTime": "16:04:30"
+        },
+        {
+          "Route": "",
+          "Station": "3420",
+          "Order": "61",
+          "ARRTime": "16:07:30",
+          "DEPTime": "16:07:30"
+        },
+        {
+          "Route": "",
+          "Station": "3410",
+          "Order": "62",
+          "ARRTime": "16:09:30",
+          "DEPTime": "16:09:30"
+        },
+        {
+          "Route": "",
+          "Station": "3400",
+          "Order": "63",
+          "ARRTime": "16:11:30",
+          "DEPTime": "16:11:30"
+        },
+        {
+          "Route": "",
+          "Station": "3390",
+          "Order": "64",
+          "ARRTime": "16:15:00",
+          "DEPTime": "16:40:00"
+        },
+        {
+          "Route": "",
+          "Station": "3380",
+          "Order": "65",
+          "ARRTime": "16:43:00",
+          "DEPTime": "16:43:00"
+        },
+        {
+          "Route": "",
+          "Station": "3370",
+          "Order": "66",
+          "ARRTime": "16:45:30",
+          "DEPTime": "16:45:30"
+        },
+        {
+          "Route": "",
+          "Station": "3360",
+          "Order": "67",
+          "ARRTime": "16:55:00",
+          "DEPTime": "16:58:00"
+        },
+        {
+          "Route": "",
+          "Station": "3355",
+          "Order": "68",
+          "ARRTime": "17:01:30",
+          "DEPTime": "17:01:30"
+        },
+        {
+          "Route": "",
+          "Station": "3350",
+          "Order": "69",
+          "ARRTime": "17:04:00",
+          "DEPTime": "17:04:00"
+        },
+        {
+          "Route": "",
+          "Station": "3340",
+          "Order": "70",
+          "ARRTime": "17:05:30",
+          "DEPTime": "17:05:30"
+        },
+        {
+          "Route": "",
+          "Station": "3330",
+          "Order": "71",
+          "ARRTime": "17:06:00",
+          "DEPTime": "17:06:00"
+        },
+        {
+          "Route": "",
+          "Station": "3320",
+          "Order": "72",
+          "ARRTime": "17:07:30",
+          "DEPTime": "17:07:30"
+        },
+        {
+          "Route": "",
+          "Station": "3310",
+          "Order": "73",
+          "ARRTime": "17:08:30",
+          "DEPTime": "17:08:30"
+        },
+        {
+          "Route": "",
+          "Station": "3300",
+          "Order": "74",
+          "ARRTime": "17:10:00",
+          "DEPTime": "17:10:00"
+        },
+        {
+          "Route": "",
+          "Station": "3290",
+          "Order": "75",
+          "ARRTime": "17:11:30",
+          "DEPTime": "17:11:30"
+        },
+        {
+          "Route": "",
+          "Station": "3280",
+          "Order": "76",
+          "ARRTime": "17:13:00",
+          "DEPTime": "17:13:00"
+        },
+        {
+          "Route": "",
+          "Station": "3270",
+          "Order": "77",
+          "ARRTime": "17:14:00",
+          "DEPTime": "17:14:00"
+        },
+        {
+          "Route": "",
+          "Station": "3260",
+          "Order": "78",
+          "ARRTime": "17:15:00",
+          "DEPTime": "17:15:00"
+        },
+        {
+          "Route": "",
+          "Station": "3250",
+          "Order": "79",
+          "ARRTime": "17:16:30",
+          "DEPTime": "17:16:30"
+        },
+        {
+          "Route": "",
+          "Station": "3240",
+          "Order": "80",
+          "ARRTime": "17:18:00",
+          "DEPTime": "17:18:00"
+        },
+        {
+          "Route": "",
+          "Station": "3230",
+          "Order": "81",
+          "ARRTime": "17:20:00",
+          "DEPTime": "17:20:00"
+        },
+        {
+          "Route": "",
+          "Station": "3220",
+          "Order": "82",
+          "ARRTime": "17:23:30",
+          "DEPTime": "17:23:30"
+        },
+        {
+          "Route": "",
+          "Station": "3210",
+          "Order": "83",
+          "ARRTime": "17:24:30",
+          "DEPTime": "17:24:30"
+        },
+        {
+          "Route": "",
+          "Station": "3190",
+          "Order": "84",
+          "ARRTime": "17:30:00",
+          "DEPTime": "17:30:00"
+        },
+        {
+          "Route": "",
+          "Station": "3180",
+          "Order": "85",
+          "ARRTime": "17:33:30",
+          "DEPTime": "17:33:30"
+        },
+        {
+          "Route": "",
+          "Station": "3170",
+          "Order": "86",
+          "ARRTime": "17:35:30",
+          "DEPTime": "17:35:30"
+        },
+        {
+          "Route": "",
+          "Station": "3160",
+          "Order": "87",
+          "ARRTime": "17:39:00",
+          "DEPTime": "17:39:00"
+        },
+        {
+          "Route": "",
+          "Station": "3150",
+          "Order": "88",
+          "ARRTime": "17:40:30",
+          "DEPTime": "17:40:30"
+        },
+        {
+          "Route": "",
+          "Station": "3140",
+          "Order": "89",
+          "ARRTime": "17:43:30",
+          "DEPTime": "17:43:30"
+        },
+        {
+          "Route": "",
+          "Station": "1250",
+          "Order": "90",
+          "ARRTime": "17:47:00",
+          "DEPTime": "17:47:00"
+        },
+        {
+          "Route": "",
+          "Station": "1240",
+          "Order": "91",
+          "ARRTime": "17:50:30",
+          "DEPTime": "17:50:30"
+        },
+        {
+          "Route": "",
+          "Station": "1230",
+          "Order": "92",
+          "ARRTime": "17:54:00",
+          "DEPTime": "17:54:00"
+        },
+        {
+          "Route": "",
+          "Station": "1220",
+          "Order": "93",
+          "ARRTime": "17:55:30",
+          "DEPTime": "17:55:30"
+        },
+        {
+          "Route": "",
+          "Station": "1210",
+          "Order": "94",
+          "ARRTime": "17:59:00",
+          "DEPTime": "18:00:00"
+        },
+        {
+          "Route": "",
+          "Station": "1190",
+          "Order": "95",
+          "ARRTime": "18:01:30",
+          "DEPTime": "18:01:30"
+        },
+        {
+          "Route": "",
+          "Station": "1180",
+          "Order": "96",
+          "ARRTime": "18:05:00",
+          "DEPTime": "18:06:00"
+        },
+        {
+          "Route": "",
+          "Station": "1170",
+          "Order": "97",
+          "ARRTime": "18:10:00",
+          "DEPTime": "18:10:00"
+        },
+        {
+          "Route": "",
+          "Station": "1160",
+          "Order": "98",
+          "ARRTime": "18:13:00",
+          "DEPTime": "18:13:00"
+        },
+        {
+          "Route": "",
+          "Station": "1150",
+          "Order": "99",
+          "ARRTime": "18:14:30",
+          "DEPTime": "18:14:30"
+        },
+        {
+          "Route": "",
+          "Station": "1140",
+          "Order": "100",
+          "ARRTime": "18:15:30",
+          "DEPTime": "18:15:30"
+        },
+        {
+          "Route": "",
+          "Station": "1130",
+          "Order": "101",
+          "ARRTime": "18:16:30",
+          "DEPTime": "18:16:30"
+        },
+        {
+          "Route": "",
+          "Station": "1120",
+          "Order": "102",
+          "ARRTime": "18:21:00",
+          "DEPTime": "18:26:00"
+        },
+        {
+          "Route": "",
+          "Station": "1110",
+          "Order": "103",
+          "ARRTime": "18:30:00",
+          "DEPTime": "18:31:00"
+        },
+        {
+          "Route": "",
+          "Station": "1105",
+          "Order": "104",
+          "ARRTime": "18:34:00",
+          "DEPTime": "18:34:00"
+        },
+        {
+          "Route": "",
+          "Station": "1100",
+          "Order": "105",
+          "ARRTime": "18:36:00",
+          "DEPTime": "18:38:00"
+        },
+        {
+          "Route": "",
+          "Station": "1090",
+          "Order": "106",
+          "ARRTime": "18:41:30",
+          "DEPTime": "18:42:30"
+        },
+        {
+          "Route": "",
+          "Station": "1080",
+          "Order": "107",
+          "ARRTime": "18:48:00",
+          "DEPTime": "18:50:00"
+        },
+        {
+          "Route": "",
+          "Station": "1075",
+          "Order": "108",
+          "ARRTime": "18:54:00",
+          "DEPTime": "18:54:00"
+        },
+        {
+          "Route": "",
+          "Station": "1070",
+          "Order": "109",
+          "ARRTime": "18:59:00",
+          "DEPTime": "18:59:00"
+        },
+        {
+          "Route": "",
+          "Station": "1060",
+          "Order": "110",
+          "ARRTime": "19:03:00",
+          "DEPTime": "19:03:00"
+        },
+        {
+          "Route": "",
+          "Station": "1050",
+          "Order": "111",
+          "ARRTime": "19:05:00",
+          "DEPTime": "19:05:00"
+        },
+        {
+          "Route": "",
+          "Station": "1040",
+          "Order": "112",
+          "ARRTime": "19:07:30",
+          "DEPTime": "19:07:30"
+        },
+        {
+          "Route": "",
+          "Station": "1030",
+          "Order": "113",
+          "ARRTime": "19:11:00",
+          "DEPTime": "19:11:00"
+        },
+        {
+          "Route": "",
+          "Station": "1020",
+          "Order": "114",
+          "ARRTime": "19:14:00",
+          "DEPTime": "19:15:00"
+        },
+        {
+          "Route": "",
+          "Station": "1010",
+          "Order": "115",
+          "ARRTime": "19:19:00",
+          "DEPTime": "19:19:00"
+        },
+        {
+          "Route": "",
+          "Station": "1000",
+          "Order": "116",
+          "ARRTime": "19:23:00",
+          "DEPTime": "19:28:00"
+        },
+        {
+          "Route": "",
+          "Station": "0990",
+          "Order": "117",
+          "ARRTime": "19:35:00",
+          "DEPTime": "19:35:00"
+        }
+      ]
+    },
+    {
+      "Type": "1",
+      "Train": "6528A",
+      "BreastFeed": "N",
+      "Route": "",
+      "Package": "N",
+      "OverNightStn": "",
+      "LineDir": "2",
+      "Line": "0",
+      "Dinning": "N",
+      "FoodSrv": "N",
+      "Cripple": "N",
+      "CarClass": "1280",
+      "Bike": "N",
+      "ExtraTrain": "Y",
+      "Everyday": "N",
+      "Note": "116年2月17日加開(太魯閣迴送)(屏東線)。",
+      "NoteEng": "",
+      "TimeInfos": [
+        {
+          "Route": "",
+          "Station": "5999",
+          "Order": "1",
+          "ARRTime": "12:27:00",
+          "DEPTime": "12:27:00"
+        },
+        {
+          "Route": "",
+          "Station": "5050",
+          "Order": "2",
+          "ARRTime": "12:33:00",
+          "DEPTime": "12:53:00"
+        },
+        {
+          "Route": "",
+          "Station": "5060",
+          "Order": "3",
+          "ARRTime": "12:58:00",
+          "DEPTime": "12:58:00"
+        },
+        {
+          "Route": "",
+          "Station": "5070",
+          "Order": "4",
+          "ARRTime": "13:00:00",
+          "DEPTime": "13:00:00"
+        },
+        {
+          "Route": "",
+          "Station": "5080",
+          "Order": "5",
+          "ARRTime": "13:02:30",
+          "DEPTime": "13:02:30"
+        },
+        {
+          "Route": "",
+          "Station": "5090",
+          "Order": "6",
+          "ARRTime": "13:05:30",
+          "DEPTime": "13:09:00"
+        },
+        {
+          "Route": "",
+          "Station": "5100",
+          "Order": "7",
+          "ARRTime": "13:12:00",
+          "DEPTime": "13:12:00"
+        },
+        {
+          "Route": "",
+          "Station": "5110",
+          "Order": "8",
+          "ARRTime": "13:14:00",
+          "DEPTime": "13:14:00"
+        },
+        {
+          "Route": "",
+          "Station": "5120",
+          "Order": "9",
+          "ARRTime": "13:18:00",
+          "DEPTime": "13:18:00"
+        }
+      ]
+    },
+    {
+      "Type": "1",
+      "Train": "6528B",
+      "BreastFeed": "N",
+      "Route": "",
+      "Package": "N",
+      "OverNightStn": "",
+      "LineDir": "2",
+      "Line": "0",
+      "Dinning": "N",
+      "FoodSrv": "N",
+      "Cripple": "N",
+      "CarClass": "1280",
+      "Bike": "N",
+      "ExtraTrain": "Y",
+      "Everyday": "N",
+      "Note": "116年2月17日加開(太魯閣迴送)。",
+      "NoteEng": "",
+      "TimeInfos": [
+        {
+          "Route": "",
+          "Station": "0990",
+          "Order": "1",
+          "ARRTime": "19:51:00",
+          "DEPTime": "19:51:00"
+        },
+        {
+          "Route": "",
+          "Station": "1000",
+          "Order": "2",
+          "ARRTime": "19:57:00",
+          "DEPTime": "19:57:00"
+        },
+        {
+          "Route": "",
+          "Station": "1010",
+          "Order": "3",
+          "ARRTime": "20:00:00",
+          "DEPTime": "20:00:00"
+        },
+        {
+          "Route": "",
+          "Station": "1020",
+          "Order": "4",
+          "ARRTime": "20:04:00",
+          "DEPTime": "20:04:00"
+        },
+        {
+          "Route": "",
+          "Station": "1030",
+          "Order": "5",
+          "ARRTime": "20:07:00",
+          "DEPTime": "20:07:00"
+        },
+        {
+          "Route": "",
+          "Station": "1040",
+          "Order": "6",
+          "ARRTime": "20:12:00",
+          "DEPTime": "20:17:00"
+        },
+        {
+          "Route": "",
+          "Station": "1998",
+          "Order": "7",
+          "ARRTime": "20:23:00",
+          "DEPTime": "20:23:00"
         }
       ]
     }
