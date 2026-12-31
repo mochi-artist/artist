@@ -2563,7 +2563,7 @@ function draw_train_path(all_trains_data, realtime_trains) {
 
                             if (orig_time !== null && !isNaN(orig_time)) {
                                 if (current_section.length > 0) {
-                                    let orig_prev_time = value[i-1][2];
+                                    let orig_prev_time = value[i - 1][2];
 
                                     if (orig_time < orig_prev_time - 1440) {
                                         is_disconnect = true;
@@ -2572,21 +2572,66 @@ function draw_train_path(all_trains_data, realtime_trains) {
                                         let curr_cycles = Math.floor((orig_time - start_time) / shift_amount);
 
                                         if (curr_cycles > prev_cycles) {
-                                            let pt_old = [...pt];
-                                            pt_old[2] -= prev_cycles * shift_amount;
-                                            current_section.push(pt_old);
-                                            sections.push(current_section);
+                                            // 🌟 總表模式一律接回左側；單日模式僅在未跨午夜 (curr_cycles === 0，如 6691) 時接回左側 04:00
+                                            const should_wrap = is_master_mode || curr_cycles === 0;
+                                            const boundary_time = start_time + curr_cycles * shift_amount;
 
-                                            if (is_master_mode) {
-                                                let prev_new = [...value[i-1]];
-                                                prev_new[2] -= curr_cycles * shift_amount;
-                                                pt[2] -= curr_cycles * shift_amount;
-                                                current_section = [prev_new, pt];
-                                                order_next = order + 1;
-                                                continue;
+                                            if (orig_time === boundary_time && parseInt(pt[4], 10) !== -1) {
+                                                let pt_old = [...pt];
+                                                pt_old[2] = boundary_time - prev_cycles * shift_amount;
+                                                current_section.push(pt_old);
+                                                sections.push(current_section);
+
+                                                if (should_wrap) {
+                                                    pt[2] = boundary_time - curr_cycles * shift_amount;
+                                                    current_section = [pt];
+                                                    order_next = order + 1;
+                                                    continue;
+                                                } else {
+                                                    current_section = [];
+                                                    break;
+                                                }
                                             } else {
-                                                current_section = []; 
-                                                break; 
+                                                // 找出跨過 04:00 前後最近的實際繪圖點，精準計算與 04:00 縱線的 Y 交點
+                                                let prev_draw_idx = i - 1;
+                                                while (prev_draw_idx > 0 && parseInt(value[prev_draw_idx][4], 10) === -1) {
+                                                    if (value[prev_draw_idx][5] !== value[prev_draw_idx - 1][5] + 1) break;
+                                                    prev_draw_idx--;
+                                                }
+                                                let next_draw_idx = i;
+                                                while (next_draw_idx < value.length - 1 && parseInt(value[next_draw_idx][4], 10) === -1) {
+                                                    if (value[next_draw_idx + 1][5] !== value[next_draw_idx][5] + 1) break;
+                                                    next_draw_idx++;
+                                                }
+
+                                                const t1 = value[prev_draw_idx][2];
+                                                const y1 = value[prev_draw_idx][3];
+                                                const t2 = value[next_draw_idx][2];
+                                                const y2 = value[next_draw_idx][3];
+
+                                                let mid_loc = pt[3];
+                                                if (!isNaN(t1) && !isNaN(t2) && !isNaN(y1) && !isNaN(y2) && t2 !== t1) {
+                                                    const ratio = (boundary_time - t1) / (t2 - t1);
+                                                    mid_loc = Math.round((y1 + (y2 - y1) * ratio + Number.EPSILON) * 100) / 100;
+                                                }
+
+                                                // 右側 04:00 邊界收尾點
+                                                let pt_old = [pt[0], '__BOUNDARY_R__', boundary_time - prev_cycles * shift_amount, mid_loc, -1, order];
+                                                current_section.push(pt_old);
+                                                sections.push(current_section);
+
+                                                if (should_wrap) {
+                                                    // 左側 04:00 邊界銜接點（站名取下一停靠站供搜尋清單顯示 -XX端）
+                                                    const next_label_name = value[next_draw_idx][0] || pt[0];
+                                                    let prev_new = [next_label_name, '__BOUNDARY_L__', boundary_time - curr_cycles * shift_amount, mid_loc, -1, order];
+                                                    pt[2] -= curr_cycles * shift_amount;
+                                                    current_section = [prev_new, pt];
+                                                    order_next = order + 1;
+                                                    continue;
+                                                } else {
+                                                    current_section = [];
+                                                    break;
+                                                }
                                             }
                                         }
                                         pt[2] -= curr_cycles * shift_amount;
