@@ -68,7 +68,7 @@ const staticSchedules = {
         "thsr": [
             {
                 // 改成我們剛剛抓下來的後綴！
-                fileSuffix: "20260202~20261231.json" 
+                fileSuffix: "20260202~20270314.json" 
             }
         ]
 };
