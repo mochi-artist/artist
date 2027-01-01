@@ -31,7 +31,7 @@ DATA_ALL_DIR = os.path.join(BASE_DIR, "data all")
 MASTER_FILE_PATH = os.path.join(BASE_DIR, "final_train_diagram.json")  # 僅作 data all/ 無對應版本時的備援
 PENDING_FILE = os.path.join(BASE_DIR, "pending_trains.json")
 CATCH_LOG_FILE = os.path.join(BASE_DIR, "catch_log.txt")               # 僅顯示：預備等著抓的暫存車次 (pending_trains.json)
-MERGED_HISTORY_FILE = os.path.join(BASE_DIR, "merged_history.txt")     # 🌟 專門顯示：已經抓進 data/ 檔案內的所有加班車
+MERGED_HISTORY_FILE = os.path.join(BASE_DIR, "merged_history.txt")     # 專門顯示：已經抓進 data/ 檔案內的所有加班車
 TRAIN_ID_KEY = "Train"
 
 # 自動取得台灣時間 (UTC+8)「今天」的 YYYYMMDD 數值
@@ -137,43 +137,149 @@ def remap_station_code(code):
     return STATION_CODE_REMAP.get(raw, raw)
 
 
+def parse_time_to_seconds(t_str):
+    """將 HH:MM 或 HH:MM:SS 轉為自 00:00:00 起算的秒數"""
+    s = str(t_str or "").strip()
+    m = re.match(r"^(\d{1,2}):(\d{2})(?::(\d{2}))?$", s)
+    if not m:
+        return None
+    h, mi, sec = int(m.group(1)), int(m.group(2)), int(m.group(3) or 0)
+    return h * 3600 + mi * 60 + sec
+
+
+def get_stop_primary_seconds(stop_info):
+    """取得單一站點的主要時間秒數（優先 ARRTime，缺漏時改看 DEPTime）"""
+    if not isinstance(stop_info, dict):
+        return None
+    arr_sec = parse_time_to_seconds(stop_info.get("ARRTime", ""))
+    if arr_sec is not None:
+        return arr_sec
+    return parse_time_to_seconds(stop_info.get("DEPTime", ""))
+
+
+def get_train_signature(t):
+    """建立車次識別簽章 (車次編號, 首站站碼, 首站時刻)，供同日不同時段切分併存與去重"""
+    tid = str(t.get(TRAIN_ID_KEY, t.get("TrainNo", ""))).strip()
+    tts = t.get("TimeInfos", t.get("Timetables", []))
+    if tts and isinstance(tts[0], dict):
+        first_st = remap_station_code(tts[0].get("Station", tts[0].get("StationID", "")))
+        first_time = str(tts[0].get("ARRTime") or tts[0].get("DEPTime") or "").strip()
+        return (tid, first_st, first_time)
+    return (tid, "", "")
+
+
+def trim_before_4am(train):
+    """
+    移除車次中 00:00~03:59 的站點，保留由 04:00 起算的區段並重編 Order；
+    若移掉後剩餘站點不足 2 站（無可繪製區間），回傳 None。
+    """
+    list_key = "TimeInfos" if "TimeInfos" in train else ("Timetables" if "Timetables" in train else None)
+    if not list_key:
+        return None
+
+    time_infos = train.get(list_key, [])
+    start_idx = -1
+    for i, info in enumerate(time_infos):
+        arr_sec = parse_time_to_seconds(info.get("ARRTime", ""))
+        dep_sec = parse_time_to_seconds(info.get("DEPTime", ""))
+        if (arr_sec is not None and arr_sec >= 4 * 3600) or (dep_sec is not None and dep_sec >= 4 * 3600):
+            start_idx = i
+            break
+
+    if start_idx == -1:
+        return None
+
+    after_4am = copy.deepcopy(time_infos[start_idx:])
+    if len(after_4am) <= 1:
+        return None
+
+    for idx, st in enumerate(after_4am, 1):
+        if "Order" in st:
+            st["Order"] = str(idx)
+
+    trimmed = copy.deepcopy(train)
+    trimmed[list_key] = after_4am
+    return trimmed
+
+
 def find_4am_cutoff_index(time_infos):
+    """僅針對『首站時間 >= 04:00』的車次，偵測跨過午夜 (00:00~03:59) 後進入 04:00+ 的切點"""
+    if not time_infos:
+        return -1
+
+    first_sec = get_stop_primary_seconds(time_infos[0])
+    if first_sec is None or first_sec < 4 * 3600:
+        return -1
+
     has_early_morning = False
     for i, info in enumerate(time_infos):
-        arr = info.get("ARRTime", "")
-        dep = info.get("DEPTime", "")
-        if arr.startswith(("00:", "01:", "02:", "03:")) or dep.startswith(("00:", "01:", "02:", "03:")):
+        arr_sec = parse_time_to_seconds(info.get("ARRTime", ""))
+        dep_sec = parse_time_to_seconds(info.get("DEPTime", ""))
+        is_early = (arr_sec is not None and 0 <= arr_sec < 4 * 3600) or (dep_sec is not None and 0 <= dep_sec < 4 * 3600)
+        is_at_or_after_4am = (arr_sec is not None and arr_sec >= 4 * 3600) or (dep_sec is not None and dep_sec >= 4 * 3600)
+
+        if has_early_morning and is_at_or_after_4am:
+            return i
+        if is_early:
             has_early_morning = True
-        if has_early_morning:
-            if arr.startswith(("04:", "05:", "06:", "07:")) or dep.startswith(("04:", "05:", "06:", "07:")):
-                return i
+
     return -1
 
 
 def split_cross_day_trains(train_list):
+    """
+    回傳 (prev_day_trains, current_day_trains, next_day_trains)：
+    1. 第一個車站時間在 00:00~03:59：完整車次移至前一日 (D-1)；當日 (D) 移掉 00:00~03:59，改由 04:00 開始輸出。
+    2. 前晚 (>= 04:00) 開出且跨過午夜進入 04:00+：04:00 前留當日 (D)，04:00 後切分至隔日 (D+1)。
+    """
+    prev_day_trains = []
     current_day_trains = []
     next_day_trains = []
+
     for train in train_list:
         time_infos = train.get("TimeInfos", train.get("Timetables", []))
         if not time_infos:
             current_day_trains.append(train)
             continue
 
+        # 已於前次執行從隔日移入暫存檔 (pending) 的車次，維持在當日不再重複往更前一天移
+        if train.get("_moved_from_next_day"):
+            current_day_trains.append(train)
+            continue
+
+        # 🌟 規則 1：第一個車站時間落在 00:00~03:59 -> 完整資料移至前一日，當日移除 00:00~03:59 由 04:00 起輸出
+        first_sec = get_stop_primary_seconds(time_infos[0])
+        if first_sec is not None and 0 <= first_sec < 4 * 3600:
+            full_for_prev = copy.deepcopy(train)
+            full_for_prev["_moved_from_next_day"] = True
+            prev_day_trains.append(full_for_prev)
+
+            trimmed_today = trim_before_4am(train)
+            if trimmed_today is not None:
+                current_day_trains.append(trimmed_today)
+            continue
+
+        # 🌟 規則 2：前晚開出且跨午夜跑進隔日 04:00+ 的夜車
         cutoff_idx = find_4am_cutoff_index(time_infos)
         if cutoff_idx != -1:
+            list_key = "TimeInfos" if "TimeInfos" in train else "Timetables"
             train_part1 = copy.deepcopy(train)
-            train_part2 = copy.deepcopy(train)
-            if "TimeInfos" in train_part1:
-                train_part1["TimeInfos"] = time_infos[:cutoff_idx]
-                train_part2["TimeInfos"] = time_infos[cutoff_idx:]
-            elif "Timetables" in train_part1:
-                train_part1["Timetables"] = time_infos[:cutoff_idx]
-                train_part2["Timetables"] = time_infos[cutoff_idx:]
-            current_day_trains.append(train_part1)
-            next_day_trains.append(train_part2)
+            train_part1[list_key] = time_infos[:cutoff_idx]
+            if len(train_part1[list_key]) > 0:
+                current_day_trains.append(train_part1)
+
+            part2_infos = copy.deepcopy(time_infos[cutoff_idx:])
+            if len(part2_infos) > 1:
+                for idx, st in enumerate(part2_infos, 1):
+                    if "Order" in st:
+                        st["Order"] = str(idx)
+                train_part2 = copy.deepcopy(train)
+                train_part2[list_key] = part2_infos
+                next_day_trains.append(train_part2)
         else:
             current_day_trains.append(train)
-    return current_day_trains, next_day_trains
+
+    return prev_day_trains, current_day_trains, next_day_trains
 
 
 def get_filename_date(filename):
@@ -336,7 +442,6 @@ def print_active_epoch_ranges(master_epochs, default_ids):
         print(f"📚 未於 data all/ 找到改點基準檔，改用備援 {os.path.basename(MASTER_FILE_PATH)}（{len(default_ids)} 筆正規車次）")
         return
 
-    # 找出今日 (START_DATE) 生效的那一份基準檔索引
     active_idx = -1
     for i, (epoch_date, _, _) in enumerate(master_epochs):
         if START_DATE >= epoch_date:
@@ -426,7 +531,7 @@ def format_train_log(t, s_map, c_map):
     return f"  ➜ [{tid}] {chi} {code} ({st_name} -> {end_name}){src_tag}"
 
 
-# 🌟 【一、外部來源連線與檔案偵測狀態】：只印在終端機 (GitHub Actions .yml 執行紀錄)，不寫入 TXT
+# 【一、外部來源連線與檔案偵測狀態】：只印在終端機 (GitHub Actions .yml 執行紀錄)，不寫入 TXT
 def print_source_detection_summary(source_reports):
     print("\n" + "=" * 60)
     print("📡 【外部來源連線與檔案偵測狀態 (僅顯示於 Action 終端機)】")
@@ -442,7 +547,7 @@ def print_source_detection_summary(source_reports):
     print("=" * 60 + "\n")
 
 
-# 🌟 【二、已經抓進 data/ 檔案內的加班車】：完整掃描 data/ 並寫入 merged_history.txt
+# 【二、已經抓進 data/ 檔案內的加班車】：完整掃描 data/ 並寫入 merged_history.txt
 def generate_merged_in_data_txt(master_epochs, default_master_ids, source_map_by_date, newly_patched_ids_by_date, s_map, c_map):
     now_str = (datetime.now(timezone.utc) + timedelta(hours=8)).strftime('%Y-%m-%d %H:%M:%S')
     merged_in_data = defaultdict(list)
@@ -452,9 +557,9 @@ def generate_merged_in_data_txt(master_epochs, default_master_ids, source_map_by
             if not fname.endswith(".json"):
                 continue
             fdate = get_filename_date(fname)
-            if fdate < START_DATE:
-                continue
             date_str = str(fdate)
+            if fdate < START_DATE and date_str not in newly_patched_ids_by_date:
+                continue
             _, date_master_ids = get_master_for_date(fdate, master_epochs, default_master_ids)
             fpath = os.path.join(TARGET_DIR, fname)
             local_trains = load_local_file(fpath) or []
@@ -497,7 +602,7 @@ def generate_merged_in_data_txt(master_epochs, default_master_ids, source_map_by
         print(f"❌ 寫入 {MERGED_HISTORY_FILE} 失敗: {e}")
 
 
-# 🌟 【三、暫存於 pending_trains.json 等待中的車次】：單獨保留在 catch_log.txt
+# 【三、暫存於 pending_trains.json 等待中的車次】：單獨保留在 catch_log.txt
 def generate_catch_log_txt(keep_in_pending, s_map, c_map):
     now_str = (datetime.now(timezone.utc) + timedelta(hours=8)).strftime('%Y-%m-%d %H:%M:%S')
     lines = []
@@ -522,7 +627,7 @@ def generate_catch_log_txt(keep_in_pending, s_map, c_map):
         print(f"❌ 寫入 {CATCH_LOG_FILE} 失敗: {e}")
 
 
-# 🌟 最終大檢查與強制覆寫功能
+# 最終大檢查與強制覆寫功能
 def run_post_processing_corrections():
     print("\n🔧 正在執行最終資料校正 (CarClass 自動替換與 110F 專車規則)...")
 
@@ -697,7 +802,7 @@ def main():
 
         source_reports.append(rep_info)
 
-    # 2. 合併本地舊有的 pending_trains.json（凡出現在該日期基準檔內的車次一律刪除）
+    # 2. 合併本地舊有的 pending_trains.json（凡出現在該日期基準檔內的非前移車次一律刪除）
     pruned_pending_total = 0
     pruned_pending_summary = []
     if os.path.exists(PENDING_FILE):
@@ -712,7 +817,8 @@ def main():
                         if not t:
                             continue
                         tid = str(t.get(TRAIN_ID_KEY, t.get("TrainNo", "")))
-                        if tid in date_master_ids:
+                        is_moved = bool(t.get("_moved_from_next_day"))
+                        if not is_moved and tid in date_master_ids:
                             pruned_this_date += 1
                             pruned_pending_total += 1
                             continue
@@ -720,11 +826,12 @@ def main():
                             any(tid.startswith(p) for p in EXCLUDE_PREFIXES) or
                             any(k in tid for k in EXCLUDE_KEYWORDS)):
                             continue
-                        if tid in seen_trains_by_date[date_str]:
+                        if not is_moved and tid in seen_trains_by_date[date_str]:
                             continue
                         t[TRAIN_ID_KEY] = tid
                         t["_source"] = t.get("_source", "本地暫存(pending)")
-                        seen_trains_by_date[date_str].add(tid)
+                        if not is_moved:
+                            seen_trains_by_date[date_str].add(tid)
                         all_data_pool[date_str].append(t)
                     if pruned_this_date > 0:
                         pruned_pending_summary.append(f"{date_str}: 刪除 {pruned_this_date} 筆 ({epoch_fname})")
@@ -736,32 +843,37 @@ def main():
         for msg in pruned_pending_summary:
             print(f"   - {msg}")
 
-    # 3. 處理跨午夜 04:00 切分車次
+    # 3. 處理 00:00~03:59 前移至前一日、當日改由 04:00 輸出，以及跨夜車次切分
     final_data_pool = defaultdict(list)
-    pending_next_day_trains = defaultdict(list)
 
     for date_str in sorted(all_data_pool.keys()):
-        train_list = all_data_pool[date_str]
-        if pending_next_day_trains[date_str]:
-            train_list.extend(pending_next_day_trains[date_str])
-
-        curr_trains, next_trains = split_cross_day_trains(train_list)
+        prev_trains, curr_trains, next_trains = split_cross_day_trains(all_data_pool[date_str])
         final_data_pool[date_str].extend(curr_trains)
 
-        if next_trains:
-            try:
-                curr_date_obj = datetime.strptime(date_str, "%Y%m%d")
-                next_date_str = (curr_date_obj + timedelta(days=1)).strftime("%Y%m%d")
-                for nt in next_trains:
-                    nt_id = str(nt.get(TRAIN_ID_KEY, ""))
-                    if nt_id and nt_id not in source_map_by_date[next_date_str]:
-                        source_map_by_date[next_date_str][nt_id] = nt.get("_source", "跨日切分")
-                pending_next_day_trains[next_date_str].extend(next_trains)
-            except ValueError:
-                pass
+        try:
+            curr_date_obj = datetime.strptime(date_str, "%Y%m%d")
+        except ValueError:
+            continue
 
-    for next_date_str, next_trains in pending_next_day_trains.items():
-        if next_date_str not in final_data_pool:
+        if prev_trains:
+            prev_date_str = (curr_date_obj - timedelta(days=1)).strftime("%Y%m%d")
+            moved_ids = []
+            for pt in prev_trains:
+                pt_id = str(pt.get(TRAIN_ID_KEY, ""))
+                if pt_id:
+                    moved_ids.append(pt_id)
+                    if pt_id not in source_map_by_date[prev_date_str]:
+                        base_src = pt.get("_source", "凌晨前移")
+                        source_map_by_date[prev_date_str][pt_id] = f"{base_src} (由 {date_str} 完整移入)"
+            final_data_pool[prev_date_str].extend(prev_trains)
+            print(f"   ⏪ [00:00~04:00 前移] {date_str} ➔ {prev_date_str} 完整移入 {len(prev_trains)} 筆：{', '.join(moved_ids)}")
+
+        if next_trains:
+            next_date_str = (curr_date_obj + timedelta(days=1)).strftime("%Y%m%d")
+            for nt in next_trains:
+                nt_id = str(nt.get(TRAIN_ID_KEY, ""))
+                if nt_id and nt_id not in source_map_by_date[next_date_str]:
+                    source_map_by_date[next_date_str][nt_id] = nt.get("_source", "跨日切分")
             final_data_pool[next_date_str].extend(next_trains)
 
     all_data_pool = final_data_pool
@@ -772,13 +884,18 @@ def main():
     os.makedirs(TARGET_DIR, exist_ok=True)
 
     for date_str, candidates in sorted(all_data_pool.items()):
-        # 依該日期對應的基準檔再次把關（避免跨日切分進新改點日的正規車次殘留）
+        # 依該日期對應的基準檔再次把關（保留由隔日合法移入的加班車）
         _, date_master_ids = get_master_for_date(date_str, master_epochs, default_master_ids)
         unique_dict = {}
         for t in candidates:
             tid = str(t.get(TRAIN_ID_KEY, ""))
-            if tid and tid not in date_master_ids and tid not in unique_dict:
-                unique_dict[tid] = t
+            if not tid:
+                continue
+            if not t.get("_moved_from_next_day") and tid in date_master_ids:
+                continue
+            sig = get_train_signature(t)
+            if sig not in unique_dict:
+                unique_dict[sig] = t
         unique = list(unique_dict.values())
 
         target_path = os.path.join(TARGET_DIR, f"{date_str}.json")
@@ -788,14 +905,14 @@ def main():
             if unique:
                 keep_in_pending[date_str] = unique
         else:
-            exist = set(str(t.get(TRAIN_ID_KEY, t.get("TrainNo", ""))) for t in local_trains)
-            new_stuff = [t for t in unique if str(t.get(TRAIN_ID_KEY)) not in exist]
+            exist_sigs = {get_train_signature(t) for t in local_trains}
+            new_stuff = [t for t in unique if get_train_signature(t) not in exist_sigs]
             if new_stuff:
                 ready_to_patch[date_str] = new_stuff
                 for nt in new_stuff:
                     newly_patched_ids_by_date[date_str].add(str(nt.get(TRAIN_ID_KEY)))
 
-    # 4. 先將新車次寫入 data/YYYYMMDD.json 並執行 CarClass 校正
+    # 4. 將新車次寫入 data/YYYYMMDD.json 並執行 CarClass 校正
     if ready_to_patch:
         for date_str, new_trains in ready_to_patch.items():
             target_path = os.path.join(TARGET_DIR, f"{date_str}.json")
@@ -806,6 +923,7 @@ def main():
                 for t in new_trains:
                     t_clean = copy.deepcopy(t)
                     t_clean.pop("_source", None)
+                    t_clean.pop("_moved_from_next_day", None)
                     clean_new_trains.append(t_clean)
                 data.extend(clean_new_trains)
                 final_output = {"TrainInfos": data}
@@ -831,7 +949,7 @@ def main():
     # 執行 110F 與 0001/0002 校正，讓輸出到 TXT 的車種也是校正後的最新狀態
     run_post_processing_corrections()
 
-    # 🌟 5. 輸出分流：
+    # 5. 輸出分流：
     # (1) 來源偵測狀態：只印在終端機 (Action 執行紀錄)
     print_source_detection_summary(source_reports)
 
