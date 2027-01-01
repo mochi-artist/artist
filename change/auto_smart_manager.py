@@ -168,38 +168,52 @@ def get_train_signature(t):
     return (tid, "", "")
 
 
-def trim_before_4am(train):
+def split_train_at_4am(train):
     """
-    移除車次中 00:00~03:59 的站點，保留由 04:00 起算的區段並重編 Order；
-    若移掉後剩餘站點不足 2 站（無可繪製區間），回傳 None。
+    將首站落在 00:00:00~03:59:59 的車次於 04:00:00 處剪開：
+    - before_train: 僅保留 00:00:00~03:59:59 區段（剪下移至前一日 D-1）
+    - after_train:  保留 04:00:00（含）以後區段（留在當日 D）
+    兩段皆重編 Order 由 "1" 開始。
     """
     list_key = "TimeInfos" if "TimeInfos" in train else ("Timetables" if "Timetables" in train else None)
     if not list_key:
-        return None
+        return None, train
 
     time_infos = train.get(list_key, [])
-    start_idx = -1
+    cut_idx = -1
     for i, info in enumerate(time_infos):
         arr_sec = parse_time_to_seconds(info.get("ARRTime", ""))
         dep_sec = parse_time_to_seconds(info.get("DEPTime", ""))
         if (arr_sec is not None and arr_sec >= 4 * 3600) or (dep_sec is not None and dep_sec >= 4 * 3600):
-            start_idx = i
+            cut_idx = i
             break
 
-    if start_idx == -1:
-        return None
+    if cut_idx == -1:
+        # 整班車都在 00:00:00~03:59:59 跑完 -> 全數剪到前一日，當日不留
+        before_infos = copy.deepcopy(time_infos)
+        after_infos = []
+    else:
+        before_infos = copy.deepcopy(time_infos[:cut_idx])
+        after_infos = copy.deepcopy(time_infos[cut_idx:])
 
-    after_4am = copy.deepcopy(time_infos[start_idx:])
-    if len(after_4am) <= 1:
-        return None
+    before_train = None
+    if len(before_infos) > 0:
+        for idx, st in enumerate(before_infos, 1):
+            if "Order" in st:
+                st["Order"] = str(idx)
+        before_train = copy.deepcopy(train)
+        before_train[list_key] = before_infos
+        before_train["_moved_from_next_day"] = True
 
-    for idx, st in enumerate(after_4am, 1):
-        if "Order" in st:
-            st["Order"] = str(idx)
+    after_train = None
+    if len(after_infos) > 1:
+        for idx, st in enumerate(after_infos, 1):
+            if "Order" in st:
+                st["Order"] = str(idx)
+        after_train = copy.deepcopy(train)
+        after_train[list_key] = after_infos
 
-    trimmed = copy.deepcopy(train)
-    trimmed[list_key] = after_4am
-    return trimmed
+    return before_train, after_train
 
 
 def find_4am_cutoff_index(time_infos):
@@ -229,7 +243,7 @@ def find_4am_cutoff_index(time_infos):
 def split_cross_day_trains(train_list):
     """
     回傳 (prev_day_trains, current_day_trains, next_day_trains)：
-    1. 第一個車站時間在 00:00~03:59：完整車次移至前一日 (D-1)；當日 (D) 移掉 00:00~03:59，改由 04:00 開始輸出。
+    1. 第一個車站時間在 00:00:00~03:59:59：將 00:00:00~03:59:59 區段剪下移至前一日 (D-1)；當日 (D) 改由 04:00 開始輸出。
     2. 前晚 (>= 04:00) 開出且跨過午夜進入 04:00+：04:00 前留當日 (D)，04:00 後切分至隔日 (D+1)。
     """
     prev_day_trains = []
@@ -247,19 +261,17 @@ def split_cross_day_trains(train_list):
             current_day_trains.append(train)
             continue
 
-        # 🌟 規則 1：第一個車站時間落在 00:00~03:59 -> 完整資料移至前一日，當日移除 00:00~03:59 由 04:00 起輸出
+        # 規則 1：第一個車站時間落在 00:00:00~03:59:59 -> 剪下 00:00:00~03:59:59 移至前一日，當日由 04:00 起輸出
         first_sec = get_stop_primary_seconds(time_infos[0])
         if first_sec is not None and 0 <= first_sec < 4 * 3600:
-            full_for_prev = copy.deepcopy(train)
-            full_for_prev["_moved_from_next_day"] = True
-            prev_day_trains.append(full_for_prev)
-
-            trimmed_today = trim_before_4am(train)
-            if trimmed_today is not None:
-                current_day_trains.append(trimmed_today)
+            before_4am, after_4am = split_train_at_4am(train)
+            if before_4am is not None:
+                prev_day_trains.append(before_4am)
+            if after_4am is not None:
+                current_day_trains.append(after_4am)
             continue
 
-        # 🌟 規則 2：前晚開出且跨午夜跑進隔日 04:00+ 的夜車
+        # 規則 2：前晚開出且跨午夜跑進隔日 04:00+ 的夜車
         cutoff_idx = find_4am_cutoff_index(time_infos)
         if cutoff_idx != -1:
             list_key = "TimeInfos" if "TimeInfos" in train else "Timetables"
@@ -843,7 +855,7 @@ def main():
         for msg in pruned_pending_summary:
             print(f"   - {msg}")
 
-    # 3. 處理 00:00~03:59 前移至前一日、當日改由 04:00 輸出，以及跨夜車次切分
+    # 3. 處理 00:00:00~03:59:59 剪下移至前一日、當日改由 04:00 輸出，以及跨夜車次切分
     final_data_pool = defaultdict(list)
 
     for date_str in sorted(all_data_pool.keys()):
@@ -864,9 +876,9 @@ def main():
                     moved_ids.append(pt_id)
                     if pt_id not in source_map_by_date[prev_date_str]:
                         base_src = pt.get("_source", "凌晨前移")
-                        source_map_by_date[prev_date_str][pt_id] = f"{base_src} (由 {date_str} 完整移入)"
+                        source_map_by_date[prev_date_str][pt_id] = f"{base_src} (由 {date_str} 剪下 00:00~03:59 移入)"
             final_data_pool[prev_date_str].extend(prev_trains)
-            print(f"   ⏪ [00:00~04:00 前移] {date_str} ➔ {prev_date_str} 完整移入 {len(prev_trains)} 筆：{', '.join(moved_ids)}")
+            print(f"   ✂️ [00:00~03:59 剪下前移] {date_str} ➔ {prev_date_str} 移入 {len(prev_trains)} 筆：{', '.join(moved_ids)}")
 
         if next_trains:
             next_date_str = (curr_date_obj + timedelta(days=1)).strftime("%Y%m%d")
