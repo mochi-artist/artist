@@ -270305,6 +270305,3376 @@
           "Order": "8"
         }
       ]
+    },
+    {
+      "Train": "1401",
+      "CarClass": "1131",
+      "Line": "0",
+      "LineDir": "1",
+      "TimeInfos": [
+        {
+          "Station": "0980",
+          "ARRTime": "00:30:00",
+          "DEPTime": "00:33:00",
+          "Order": "1"
+        },
+        {
+          "Station": "0990",
+          "ARRTime": "00:37:00",
+          "DEPTime": "00:38:00",
+          "Order": "2"
+        },
+        {
+          "Station": "1000",
+          "ARRTime": "00:45:00",
+          "DEPTime": "00:50:00",
+          "Order": "3"
+        },
+        {
+          "Station": "1010",
+          "ARRTime": "00:54:00",
+          "DEPTime": "00:54:30",
+          "Order": "4"
+        },
+        {
+          "Station": "1020",
+          "ARRTime": "00:59:00",
+          "DEPTime": "01:00:00",
+          "Order": "5"
+        },
+        {
+          "Station": "1030",
+          "ARRTime": "01:03:00",
+          "DEPTime": "01:03:30",
+          "Order": "6"
+        },
+        {
+          "Station": "1040",
+          "ARRTime": "01:06:30",
+          "DEPTime": "01:07:30",
+          "Order": "7"
+        },
+        {
+          "Station": "1050",
+          "ARRTime": "01:10:00",
+          "DEPTime": "01:10:30",
+          "Order": "8"
+        },
+        {
+          "Station": "1060",
+          "ARRTime": "01:13:00",
+          "DEPTime": "01:13:30",
+          "Order": "9"
+        },
+        {
+          "Station": "1070",
+          "ARRTime": "01:17:30",
+          "DEPTime": "01:18:30",
+          "Order": "10"
+        },
+        {
+          "Station": "1075",
+          "ARRTime": "01:23:30",
+          "DEPTime": "01:24:00",
+          "Order": "11"
+        },
+        {
+          "Station": "1080",
+          "ARRTime": "01:28:00",
+          "DEPTime": "01:29:00",
+          "Order": "12"
+        },
+        {
+          "Station": "1090",
+          "ARRTime": "01:34:00",
+          "DEPTime": "01:35:00",
+          "Order": "13"
+        },
+        {
+          "Station": "1100",
+          "ARRTime": "01:40:00",
+          "DEPTime": "01:40:00",
+          "Order": "14"
+        }
+      ]
+    },
+    {
+      "Train": "1402",
+      "CarClass": "1131",
+      "Line": "0",
+      "LineDir": "0",
+      "TimeInfos": [
+        {
+          "Station": "1000",
+          "ARRTime": "01:00:00",
+          "DEPTime": "01:00:00",
+          "Order": "1"
+        },
+        {
+          "Station": "0990",
+          "ARRTime": "01:06:00",
+          "DEPTime": "01:07:00",
+          "Order": "2"
+        },
+        {
+          "Station": "0980",
+          "ARRTime": "01:10:00",
+          "DEPTime": "01:10:30",
+          "Order": "3"
+        },
+        {
+          "Station": "0970",
+          "ARRTime": "01:15:30",
+          "DEPTime": "01:16:00",
+          "Order": "4"
+        },
+        {
+          "Station": "0960",
+          "ARRTime": "01:18:00",
+          "DEPTime": "01:19:00",
+          "Order": "5"
+        },
+        {
+          "Station": "0950",
+          "ARRTime": "01:21:00",
+          "DEPTime": "01:21:30",
+          "Order": "6"
+        },
+        {
+          "Station": "0940",
+          "ARRTime": "01:25:00",
+          "DEPTime": "01:25:30",
+          "Order": "7"
+        },
+        {
+          "Station": "0930",
+          "ARRTime": "01:29:00",
+          "DEPTime": "01:30:00",
+          "Order": "8"
+        },
+        {
+          "Station": "0920",
+          "ARRTime": "01:33:30",
+          "DEPTime": "01:34:00",
+          "Order": "9"
+        },
+        {
+          "Station": "0910",
+          "ARRTime": "01:37:00",
+          "DEPTime": "01:37:30",
+          "Order": "10"
+        },
+        {
+          "Station": "0900",
+          "ARRTime": "01:42:00",
+          "DEPTime": "01:42:00",
+          "Order": "11"
+        }
+      ]
+    },
+    {
+      "Train": "1406",
+      "CarClass": "1131",
+      "Line": "0",
+      "LineDir": "0",
+      "TimeInfos": [
+        {
+          "Station": "1000",
+          "ARRTime": "01:26:00",
+          "DEPTime": "01:30:00",
+          "Order": "1"
+        },
+        {
+          "Station": "0990",
+          "ARRTime": "01:36:00",
+          "DEPTime": "01:37:00",
+          "Order": "2"
+        },
+        {
+          "Station": "0980",
+          "ARRTime": "01:40:00",
+          "DEPTime": "01:40:30",
+          "Order": "3"
+        },
+        {
+          "Station": "0970",
+          "ARRTime": "01:45:30",
+          "DEPTime": "01:46:00",
+          "Order": "4"
+        },
+        {
+          "Station": "0960",
+          "ARRTime": "01:48:00",
+          "DEPTime": "01:49:00",
+          "Order": "5"
+        },
+        {
+          "Station": "0950",
+          "ARRTime": "01:51:00",
+          "DEPTime": "01:51:30",
+          "Order": "6"
+        },
+        {
+          "Station": "0940",
+          "ARRTime": "01:55:00",
+          "DEPTime": "01:55:30",
+          "Order": "7"
+        },
+        {
+          "Station": "0930",
+          "ARRTime": "01:59:00",
+          "DEPTime": "02:00:00",
+          "Order": "8"
+        },
+        {
+          "Station": "0920",
+          "ARRTime": "02:03:30",
+          "DEPTime": "02:04:00",
+          "Order": "9"
+        },
+        {
+          "Station": "0910",
+          "ARRTime": "02:07:00",
+          "DEPTime": "02:07:30",
+          "Order": "10"
+        },
+        {
+          "Station": "0900",
+          "ARRTime": "02:12:00",
+          "DEPTime": "02:12:00",
+          "Order": "11"
+        }
+      ]
+    },
+    {
+      "Train": "1407",
+      "CarClass": "1131",
+      "Line": "0",
+      "LineDir": "1",
+      "TimeInfos": [
+        {
+          "Station": "1000",
+          "ARRTime": "01:10:00",
+          "DEPTime": "01:10:00",
+          "Order": "1"
+        },
+        {
+          "Station": "1010",
+          "ARRTime": "01:14:00",
+          "DEPTime": "01:14:30",
+          "Order": "2"
+        },
+        {
+          "Station": "1020",
+          "ARRTime": "01:19:00",
+          "DEPTime": "01:20:00",
+          "Order": "3"
+        },
+        {
+          "Station": "1030",
+          "ARRTime": "01:23:00",
+          "DEPTime": "01:23:30",
+          "Order": "4"
+        },
+        {
+          "Station": "1040",
+          "ARRTime": "01:26:30",
+          "DEPTime": "01:27:30",
+          "Order": "5"
+        },
+        {
+          "Station": "1050",
+          "ARRTime": "01:30:00",
+          "DEPTime": "01:30:30",
+          "Order": "6"
+        },
+        {
+          "Station": "1060",
+          "ARRTime": "01:33:00",
+          "DEPTime": "01:33:30",
+          "Order": "7"
+        },
+        {
+          "Station": "1070",
+          "ARRTime": "01:37:30",
+          "DEPTime": "01:38:30",
+          "Order": "8"
+        },
+        {
+          "Station": "1075",
+          "ARRTime": "01:43:30",
+          "DEPTime": "01:44:00",
+          "Order": "9"
+        },
+        {
+          "Station": "1080",
+          "ARRTime": "01:48:00",
+          "DEPTime": "01:49:00",
+          "Order": "10"
+        },
+        {
+          "Station": "1090",
+          "ARRTime": "01:54:00",
+          "DEPTime": "01:54:30",
+          "Order": "11"
+        },
+        {
+          "Station": "1100",
+          "ARRTime": "01:58:30",
+          "DEPTime": "01:59:30",
+          "Order": "12"
+        },
+        {
+          "Station": "1105",
+          "ARRTime": "02:02:00",
+          "DEPTime": "02:02:30",
+          "Order": "13"
+        },
+        {
+          "Station": "1110",
+          "ARRTime": "02:06:30",
+          "DEPTime": "02:07:00",
+          "Order": "14"
+        },
+        {
+          "Station": "1120",
+          "ARRTime": "02:10:30",
+          "DEPTime": "02:11:30",
+          "Order": "15"
+        },
+        {
+          "Station": "1130",
+          "ARRTime": "02:17:00",
+          "DEPTime": "02:17:30",
+          "Order": "16"
+        },
+        {
+          "Station": "1140",
+          "ARRTime": "02:19:30",
+          "DEPTime": "02:20:30",
+          "Order": "17"
+        },
+        {
+          "Station": "1150",
+          "ARRTime": "02:22:30",
+          "DEPTime": "02:23:00",
+          "Order": "18"
+        },
+        {
+          "Station": "1160",
+          "ARRTime": "02:25:30",
+          "DEPTime": "02:26:00",
+          "Order": "19"
+        },
+        {
+          "Station": "1170",
+          "ARRTime": "02:31:00",
+          "DEPTime": "02:31:30",
+          "Order": "20"
+        },
+        {
+          "Station": "1180",
+          "ARRTime": "02:36:00",
+          "DEPTime": "02:37:00",
+          "Order": "21"
+        },
+        {
+          "Station": "1190",
+          "ARRTime": "02:41:00",
+          "DEPTime": "02:41:30",
+          "Order": "22"
+        },
+        {
+          "Station": "1210",
+          "ARRTime": "02:45:00",
+          "DEPTime": "02:45:00",
+          "Order": "23"
+        }
+      ]
+    },
+    {
+      "Train": "1412",
+      "CarClass": "1131",
+      "Line": "0",
+      "LineDir": "0",
+      "TimeInfos": [
+        {
+          "Station": "1210",
+          "ARRTime": "01:30:00",
+          "DEPTime": "01:30:00",
+          "Order": "1"
+        },
+        {
+          "Station": "1190",
+          "ARRTime": "01:33:30",
+          "DEPTime": "01:34:00",
+          "Order": "2"
+        },
+        {
+          "Station": "1180",
+          "ARRTime": "01:38:00",
+          "DEPTime": "01:38:30",
+          "Order": "3"
+        },
+        {
+          "Station": "1170",
+          "ARRTime": "01:43:00",
+          "DEPTime": "01:43:30",
+          "Order": "4"
+        },
+        {
+          "Station": "1160",
+          "ARRTime": "01:48:30",
+          "DEPTime": "01:49:30",
+          "Order": "5"
+        },
+        {
+          "Station": "1150",
+          "ARRTime": "01:52:00",
+          "DEPTime": "01:52:30",
+          "Order": "6"
+        },
+        {
+          "Station": "1140",
+          "ARRTime": "01:54:30",
+          "DEPTime": "01:55:30",
+          "Order": "7"
+        },
+        {
+          "Station": "1130",
+          "ARRTime": "01:57:30",
+          "DEPTime": "01:58:00",
+          "Order": "8"
+        },
+        {
+          "Station": "1120",
+          "ARRTime": "02:03:30",
+          "DEPTime": "02:04:00",
+          "Order": "9"
+        },
+        {
+          "Station": "1110",
+          "ARRTime": "02:07:30",
+          "DEPTime": "02:08:30",
+          "Order": "10"
+        },
+        {
+          "Station": "1105",
+          "ARRTime": "02:12:30",
+          "DEPTime": "02:13:00",
+          "Order": "11"
+        },
+        {
+          "Station": "1100",
+          "ARRTime": "02:16:00",
+          "DEPTime": "02:17:00",
+          "Order": "12"
+        },
+        {
+          "Station": "1090",
+          "ARRTime": "02:20:30",
+          "DEPTime": "02:21:30",
+          "Order": "13"
+        },
+        {
+          "Station": "1080",
+          "ARRTime": "02:27:00",
+          "DEPTime": "02:28:00",
+          "Order": "14"
+        },
+        {
+          "Station": "1075",
+          "ARRTime": "02:32:30",
+          "DEPTime": "02:33:00",
+          "Order": "15"
+        },
+        {
+          "Station": "1070",
+          "ARRTime": "02:38:00",
+          "DEPTime": "02:39:00",
+          "Order": "16"
+        },
+        {
+          "Station": "1060",
+          "ARRTime": "02:43:00",
+          "DEPTime": "02:43:30",
+          "Order": "17"
+        },
+        {
+          "Station": "1050",
+          "ARRTime": "02:46:00",
+          "DEPTime": "02:46:30",
+          "Order": "18"
+        },
+        {
+          "Station": "1040",
+          "ARRTime": "02:49:00",
+          "DEPTime": "02:50:00",
+          "Order": "19"
+        },
+        {
+          "Station": "1030",
+          "ARRTime": "02:53:00",
+          "DEPTime": "02:54:00",
+          "Order": "20"
+        },
+        {
+          "Station": "1020",
+          "ARRTime": "02:57:00",
+          "DEPTime": "02:59:00",
+          "Order": "21"
+        },
+        {
+          "Station": "1010",
+          "ARRTime": "03:03:30",
+          "DEPTime": "03:04:30",
+          "Order": "22"
+        },
+        {
+          "Station": "1000",
+          "ARRTime": "03:10:00",
+          "DEPTime": "03:10:00",
+          "Order": "23"
+        }
+      ]
+    },
+    {
+      "Train": "1415",
+      "CarClass": "1131",
+      "Line": "0",
+      "LineDir": "1",
+      "TimeInfos": [
+        {
+          "Station": "1000",
+          "ARRTime": "01:30:00",
+          "DEPTime": "01:30:00",
+          "Order": "1"
+        },
+        {
+          "Station": "1010",
+          "ARRTime": "01:34:00",
+          "DEPTime": "01:34:30",
+          "Order": "2"
+        },
+        {
+          "Station": "1020",
+          "ARRTime": "01:39:00",
+          "DEPTime": "01:40:00",
+          "Order": "3"
+        },
+        {
+          "Station": "1030",
+          "ARRTime": "01:43:00",
+          "DEPTime": "01:43:30",
+          "Order": "4"
+        },
+        {
+          "Station": "1040",
+          "ARRTime": "01:46:30",
+          "DEPTime": "01:47:30",
+          "Order": "5"
+        },
+        {
+          "Station": "1050",
+          "ARRTime": "01:50:00",
+          "DEPTime": "01:50:30",
+          "Order": "6"
+        },
+        {
+          "Station": "1060",
+          "ARRTime": "01:53:00",
+          "DEPTime": "01:53:30",
+          "Order": "7"
+        },
+        {
+          "Station": "1070",
+          "ARRTime": "01:57:30",
+          "DEPTime": "01:58:30",
+          "Order": "8"
+        },
+        {
+          "Station": "1075",
+          "ARRTime": "02:03:30",
+          "DEPTime": "02:04:00",
+          "Order": "9"
+        },
+        {
+          "Station": "1080",
+          "ARRTime": "02:08:00",
+          "DEPTime": "02:09:00",
+          "Order": "10"
+        },
+        {
+          "Station": "1090",
+          "ARRTime": "02:14:00",
+          "DEPTime": "02:14:30",
+          "Order": "11"
+        },
+        {
+          "Station": "1100",
+          "ARRTime": "02:18:30",
+          "DEPTime": "02:19:30",
+          "Order": "12"
+        },
+        {
+          "Station": "1105",
+          "ARRTime": "02:22:00",
+          "DEPTime": "02:22:30",
+          "Order": "13"
+        },
+        {
+          "Station": "1110",
+          "ARRTime": "02:26:30",
+          "DEPTime": "02:27:00",
+          "Order": "14"
+        },
+        {
+          "Station": "1120",
+          "ARRTime": "02:30:30",
+          "DEPTime": "02:31:30",
+          "Order": "15"
+        },
+        {
+          "Station": "1130",
+          "ARRTime": "02:37:00",
+          "DEPTime": "02:37:30",
+          "Order": "16"
+        },
+        {
+          "Station": "1140",
+          "ARRTime": "02:39:30",
+          "DEPTime": "02:40:30",
+          "Order": "17"
+        },
+        {
+          "Station": "1150",
+          "ARRTime": "02:42:30",
+          "DEPTime": "02:43:00",
+          "Order": "18"
+        },
+        {
+          "Station": "1160",
+          "ARRTime": "02:45:30",
+          "DEPTime": "02:46:00",
+          "Order": "19"
+        },
+        {
+          "Station": "1170",
+          "ARRTime": "02:51:00",
+          "DEPTime": "02:51:30",
+          "Order": "20"
+        },
+        {
+          "Station": "1180",
+          "ARRTime": "02:56:00",
+          "DEPTime": "02:57:00",
+          "Order": "21"
+        },
+        {
+          "Station": "1190",
+          "ARRTime": "03:01:00",
+          "DEPTime": "03:01:30",
+          "Order": "22"
+        },
+        {
+          "Station": "1210",
+          "ARRTime": "03:05:00",
+          "DEPTime": "03:05:00",
+          "Order": "23"
+        }
+      ]
+    },
+    {
+      "Train": "1416",
+      "CarClass": "1131",
+      "Line": "0",
+      "LineDir": "0",
+      "TimeInfos": [
+        {
+          "Station": "1100",
+          "ARRTime": "02:00:00",
+          "DEPTime": "02:00:00",
+          "Order": "1"
+        },
+        {
+          "Station": "1090",
+          "ARRTime": "02:04:00",
+          "DEPTime": "02:04:30",
+          "Order": "2"
+        },
+        {
+          "Station": "1080",
+          "ARRTime": "02:10:00",
+          "DEPTime": "02:11:00",
+          "Order": "3"
+        },
+        {
+          "Station": "1075",
+          "ARRTime": "02:15:30",
+          "DEPTime": "02:16:00",
+          "Order": "4"
+        },
+        {
+          "Station": "1070",
+          "ARRTime": "02:21:00",
+          "DEPTime": "02:22:00",
+          "Order": "5"
+        },
+        {
+          "Station": "1060",
+          "ARRTime": "02:26:00",
+          "DEPTime": "02:26:30",
+          "Order": "6"
+        },
+        {
+          "Station": "1050",
+          "ARRTime": "02:29:00",
+          "DEPTime": "02:29:30",
+          "Order": "7"
+        },
+        {
+          "Station": "1040",
+          "ARRTime": "02:32:00",
+          "DEPTime": "02:33:00",
+          "Order": "8"
+        },
+        {
+          "Station": "1030",
+          "ARRTime": "02:36:00",
+          "DEPTime": "02:37:00",
+          "Order": "9"
+        },
+        {
+          "Station": "1020",
+          "ARRTime": "02:40:00",
+          "DEPTime": "02:41:00",
+          "Order": "10"
+        },
+        {
+          "Station": "1010",
+          "ARRTime": "02:45:30",
+          "DEPTime": "02:46:30",
+          "Order": "11"
+        },
+        {
+          "Station": "1000",
+          "ARRTime": "02:51:00",
+          "DEPTime": "02:55:00",
+          "Order": "12"
+        },
+        {
+          "Station": "0990",
+          "ARRTime": "03:01:00",
+          "DEPTime": "03:02:00",
+          "Order": "13"
+        },
+        {
+          "Station": "0980",
+          "ARRTime": "03:05:00",
+          "DEPTime": "03:05:30",
+          "Order": "14"
+        },
+        {
+          "Station": "0970",
+          "ARRTime": "03:10:30",
+          "DEPTime": "03:11:00",
+          "Order": "15"
+        },
+        {
+          "Station": "0960",
+          "ARRTime": "03:13:00",
+          "DEPTime": "03:14:00",
+          "Order": "16"
+        },
+        {
+          "Station": "0950",
+          "ARRTime": "03:16:00",
+          "DEPTime": "03:16:30",
+          "Order": "17"
+        },
+        {
+          "Station": "0940",
+          "ARRTime": "03:20:00",
+          "DEPTime": "03:20:30",
+          "Order": "18"
+        },
+        {
+          "Station": "0930",
+          "ARRTime": "03:24:00",
+          "DEPTime": "03:25:00",
+          "Order": "19"
+        },
+        {
+          "Station": "0920",
+          "ARRTime": "03:28:30",
+          "DEPTime": "03:29:00",
+          "Order": "20"
+        },
+        {
+          "Station": "0910",
+          "ARRTime": "03:32:00",
+          "DEPTime": "03:32:30",
+          "Order": "21"
+        },
+        {
+          "Station": "0900",
+          "ARRTime": "03:37:00",
+          "DEPTime": "03:37:00",
+          "Order": "22"
+        }
+      ]
+    },
+    {
+      "Train": "1421",
+      "CarClass": "1131",
+      "Line": "0",
+      "LineDir": "1",
+      "TimeInfos": [
+        {
+          "Station": "0900",
+          "ARRTime": "01:00:00",
+          "DEPTime": "01:00:00",
+          "Order": "1"
+        },
+        {
+          "Station": "0910",
+          "ARRTime": "01:04:00",
+          "DEPTime": "01:04:30",
+          "Order": "2"
+        },
+        {
+          "Station": "0920",
+          "ARRTime": "01:07:30",
+          "DEPTime": "01:08:00",
+          "Order": "3"
+        },
+        {
+          "Station": "0930",
+          "ARRTime": "01:12:00",
+          "DEPTime": "01:14:00",
+          "Order": "4"
+        },
+        {
+          "Station": "0940",
+          "ARRTime": "01:17:30",
+          "DEPTime": "01:18:00",
+          "Order": "5"
+        },
+        {
+          "Station": "0950",
+          "ARRTime": "01:21:30",
+          "DEPTime": "01:22:00",
+          "Order": "6"
+        },
+        {
+          "Station": "0960",
+          "ARRTime": "01:24:00",
+          "DEPTime": "01:25:00",
+          "Order": "7"
+        },
+        {
+          "Station": "0970",
+          "ARRTime": "01:27:00",
+          "DEPTime": "01:27:30",
+          "Order": "8"
+        },
+        {
+          "Station": "0980",
+          "ARRTime": "01:32:00",
+          "DEPTime": "01:33:00",
+          "Order": "9"
+        },
+        {
+          "Station": "0990",
+          "ARRTime": "01:37:00",
+          "DEPTime": "01:39:00",
+          "Order": "10"
+        },
+        {
+          "Station": "1000",
+          "ARRTime": "01:46:00",
+          "DEPTime": "01:50:00",
+          "Order": "11"
+        },
+        {
+          "Station": "1010",
+          "ARRTime": "01:54:00",
+          "DEPTime": "01:54:30",
+          "Order": "12"
+        },
+        {
+          "Station": "1020",
+          "ARRTime": "01:59:00",
+          "DEPTime": "02:00:00",
+          "Order": "13"
+        },
+        {
+          "Station": "1030",
+          "ARRTime": "02:03:00",
+          "DEPTime": "02:03:30",
+          "Order": "14"
+        },
+        {
+          "Station": "1040",
+          "ARRTime": "02:06:30",
+          "DEPTime": "02:07:30",
+          "Order": "15"
+        },
+        {
+          "Station": "1050",
+          "ARRTime": "02:10:00",
+          "DEPTime": "02:10:30",
+          "Order": "16"
+        },
+        {
+          "Station": "1060",
+          "ARRTime": "02:13:00",
+          "DEPTime": "02:13:30",
+          "Order": "17"
+        },
+        {
+          "Station": "1070",
+          "ARRTime": "02:17:30",
+          "DEPTime": "02:18:30",
+          "Order": "18"
+        },
+        {
+          "Station": "1075",
+          "ARRTime": "02:23:30",
+          "DEPTime": "02:24:00",
+          "Order": "19"
+        },
+        {
+          "Station": "1080",
+          "ARRTime": "02:28:00",
+          "DEPTime": "02:29:00",
+          "Order": "20"
+        },
+        {
+          "Station": "1090",
+          "ARRTime": "02:34:00",
+          "DEPTime": "02:34:30",
+          "Order": "21"
+        },
+        {
+          "Station": "1100",
+          "ARRTime": "02:38:30",
+          "DEPTime": "02:39:30",
+          "Order": "22"
+        },
+        {
+          "Station": "1105",
+          "ARRTime": "02:42:00",
+          "DEPTime": "02:42:30",
+          "Order": "23"
+        },
+        {
+          "Station": "1110",
+          "ARRTime": "02:46:30",
+          "DEPTime": "02:47:00",
+          "Order": "24"
+        },
+        {
+          "Station": "1120",
+          "ARRTime": "02:50:30",
+          "DEPTime": "02:51:30",
+          "Order": "25"
+        },
+        {
+          "Station": "1130",
+          "ARRTime": "02:57:00",
+          "DEPTime": "02:57:30",
+          "Order": "26"
+        },
+        {
+          "Station": "1140",
+          "ARRTime": "02:59:30",
+          "DEPTime": "03:00:30",
+          "Order": "27"
+        },
+        {
+          "Station": "1150",
+          "ARRTime": "03:02:30",
+          "DEPTime": "03:03:00",
+          "Order": "28"
+        },
+        {
+          "Station": "1160",
+          "ARRTime": "03:05:30",
+          "DEPTime": "03:06:00",
+          "Order": "29"
+        },
+        {
+          "Station": "1170",
+          "ARRTime": "03:11:00",
+          "DEPTime": "03:11:30",
+          "Order": "30"
+        },
+        {
+          "Station": "1180",
+          "ARRTime": "03:16:00",
+          "DEPTime": "03:17:00",
+          "Order": "31"
+        },
+        {
+          "Station": "1190",
+          "ARRTime": "03:21:00",
+          "DEPTime": "03:21:30",
+          "Order": "32"
+        },
+        {
+          "Station": "1210",
+          "ARRTime": "03:25:00",
+          "DEPTime": "03:25:00",
+          "Order": "33"
+        }
+      ]
+    },
+    {
+      "Train": "1427",
+      "CarClass": "1131",
+      "Line": "0",
+      "LineDir": "1",
+      "TimeInfos": [
+        {
+          "Station": "0980",
+          "ARRTime": "01:53:00",
+          "DEPTime": "01:53:00",
+          "Order": "1"
+        },
+        {
+          "Station": "0990",
+          "ARRTime": "01:57:00",
+          "DEPTime": "01:59:00",
+          "Order": "2"
+        },
+        {
+          "Station": "1000",
+          "ARRTime": "02:06:00",
+          "DEPTime": "02:10:00",
+          "Order": "3"
+        },
+        {
+          "Station": "1010",
+          "ARRTime": "02:14:00",
+          "DEPTime": "02:14:30",
+          "Order": "4"
+        },
+        {
+          "Station": "1020",
+          "ARRTime": "02:19:00",
+          "DEPTime": "02:20:00",
+          "Order": "5"
+        },
+        {
+          "Station": "1030",
+          "ARRTime": "02:23:00",
+          "DEPTime": "02:23:30",
+          "Order": "6"
+        },
+        {
+          "Station": "1040",
+          "ARRTime": "02:26:30",
+          "DEPTime": "02:27:30",
+          "Order": "7"
+        },
+        {
+          "Station": "1050",
+          "ARRTime": "02:30:00",
+          "DEPTime": "02:30:30",
+          "Order": "8"
+        },
+        {
+          "Station": "1060",
+          "ARRTime": "02:33:00",
+          "DEPTime": "02:33:30",
+          "Order": "9"
+        },
+        {
+          "Station": "1070",
+          "ARRTime": "02:37:30",
+          "DEPTime": "02:38:30",
+          "Order": "10"
+        },
+        {
+          "Station": "1075",
+          "ARRTime": "02:43:30",
+          "DEPTime": "02:44:00",
+          "Order": "11"
+        },
+        {
+          "Station": "1080",
+          "ARRTime": "02:48:00",
+          "DEPTime": "02:49:00",
+          "Order": "12"
+        },
+        {
+          "Station": "1090",
+          "ARRTime": "02:54:00",
+          "DEPTime": "02:54:30",
+          "Order": "13"
+        },
+        {
+          "Station": "1100",
+          "ARRTime": "02:58:30",
+          "DEPTime": "02:59:30",
+          "Order": "14"
+        },
+        {
+          "Station": "1105",
+          "ARRTime": "03:02:00",
+          "DEPTime": "03:02:30",
+          "Order": "15"
+        },
+        {
+          "Station": "1110",
+          "ARRTime": "03:06:30",
+          "DEPTime": "03:07:00",
+          "Order": "16"
+        },
+        {
+          "Station": "1120",
+          "ARRTime": "03:10:30",
+          "DEPTime": "03:11:30",
+          "Order": "17"
+        },
+        {
+          "Station": "1130",
+          "ARRTime": "03:17:00",
+          "DEPTime": "03:17:30",
+          "Order": "18"
+        },
+        {
+          "Station": "1140",
+          "ARRTime": "03:19:30",
+          "DEPTime": "03:20:30",
+          "Order": "19"
+        },
+        {
+          "Station": "1150",
+          "ARRTime": "03:22:30",
+          "DEPTime": "03:23:00",
+          "Order": "20"
+        },
+        {
+          "Station": "1160",
+          "ARRTime": "03:25:30",
+          "DEPTime": "03:26:00",
+          "Order": "21"
+        },
+        {
+          "Station": "1170",
+          "ARRTime": "03:31:00",
+          "DEPTime": "03:31:30",
+          "Order": "22"
+        },
+        {
+          "Station": "1180",
+          "ARRTime": "03:36:00",
+          "DEPTime": "03:37:00",
+          "Order": "23"
+        },
+        {
+          "Station": "1190",
+          "ARRTime": "03:41:00",
+          "DEPTime": "03:41:30",
+          "Order": "24"
+        },
+        {
+          "Station": "1210",
+          "ARRTime": "03:45:00",
+          "DEPTime": "03:45:00",
+          "Order": "25"
+        }
+      ]
+    },
+    {
+      "Train": "1431",
+      "CarClass": "1131",
+      "Line": "0",
+      "LineDir": "1",
+      "TimeInfos": [
+        {
+          "Station": "0980",
+          "ARRTime": "02:11:00",
+          "DEPTime": "02:15:00",
+          "Order": "1"
+        },
+        {
+          "Station": "0990",
+          "ARRTime": "02:19:00",
+          "DEPTime": "02:20:00",
+          "Order": "2"
+        },
+        {
+          "Station": "1000",
+          "ARRTime": "02:27:00",
+          "DEPTime": "02:30:00",
+          "Order": "3"
+        },
+        {
+          "Station": "1010",
+          "ARRTime": "02:34:00",
+          "DEPTime": "02:34:30",
+          "Order": "4"
+        },
+        {
+          "Station": "1020",
+          "ARRTime": "02:39:00",
+          "DEPTime": "02:40:00",
+          "Order": "5"
+        },
+        {
+          "Station": "1030",
+          "ARRTime": "02:43:00",
+          "DEPTime": "02:43:30",
+          "Order": "6"
+        },
+        {
+          "Station": "1040",
+          "ARRTime": "02:46:30",
+          "DEPTime": "02:47:30",
+          "Order": "7"
+        },
+        {
+          "Station": "1050",
+          "ARRTime": "02:50:00",
+          "DEPTime": "02:50:30",
+          "Order": "8"
+        },
+        {
+          "Station": "1060",
+          "ARRTime": "02:53:00",
+          "DEPTime": "02:53:30",
+          "Order": "9"
+        },
+        {
+          "Station": "1070",
+          "ARRTime": "02:57:30",
+          "DEPTime": "02:58:30",
+          "Order": "10"
+        },
+        {
+          "Station": "1075",
+          "ARRTime": "03:03:30",
+          "DEPTime": "03:04:00",
+          "Order": "11"
+        },
+        {
+          "Station": "1080",
+          "ARRTime": "03:08:00",
+          "DEPTime": "03:09:00",
+          "Order": "12"
+        },
+        {
+          "Station": "1090",
+          "ARRTime": "03:14:00",
+          "DEPTime": "03:14:30",
+          "Order": "13"
+        },
+        {
+          "Station": "1100",
+          "ARRTime": "03:18:30",
+          "DEPTime": "03:19:30",
+          "Order": "14"
+        },
+        {
+          "Station": "1105",
+          "ARRTime": "03:22:00",
+          "DEPTime": "03:22:30",
+          "Order": "15"
+        },
+        {
+          "Station": "1110",
+          "ARRTime": "03:26:30",
+          "DEPTime": "03:27:00",
+          "Order": "16"
+        },
+        {
+          "Station": "1120",
+          "ARRTime": "03:30:30",
+          "DEPTime": "03:31:30",
+          "Order": "17"
+        },
+        {
+          "Station": "1130",
+          "ARRTime": "03:37:00",
+          "DEPTime": "03:37:30",
+          "Order": "18"
+        },
+        {
+          "Station": "1140",
+          "ARRTime": "03:39:30",
+          "DEPTime": "03:40:30",
+          "Order": "19"
+        },
+        {
+          "Station": "1150",
+          "ARRTime": "03:42:30",
+          "DEPTime": "03:43:00",
+          "Order": "20"
+        },
+        {
+          "Station": "1160",
+          "ARRTime": "03:45:30",
+          "DEPTime": "03:46:00",
+          "Order": "21"
+        },
+        {
+          "Station": "1170",
+          "ARRTime": "03:51:00",
+          "DEPTime": "03:51:30",
+          "Order": "22"
+        },
+        {
+          "Station": "1180",
+          "ARRTime": "03:56:00",
+          "DEPTime": "03:57:00",
+          "Order": "23"
+        },
+        {
+          "Station": "1190",
+          "ARRTime": "04:01:00",
+          "DEPTime": "04:01:30",
+          "Order": "24"
+        },
+        {
+          "Station": "1210",
+          "ARRTime": "04:05:00",
+          "DEPTime": "04:05:00",
+          "Order": "25"
+        }
+      ]
+    },
+    {
+      "Train": "1435",
+      "CarClass": "1131",
+      "Line": "0",
+      "LineDir": "1",
+      "TimeInfos": [
+        {
+          "Station": "0980",
+          "ARRTime": "02:46:00",
+          "DEPTime": "02:49:00",
+          "Order": "1"
+        },
+        {
+          "Station": "0990",
+          "ARRTime": "02:53:00",
+          "DEPTime": "02:54:00",
+          "Order": "2"
+        },
+        {
+          "Station": "1000",
+          "ARRTime": "03:01:00",
+          "DEPTime": "03:05:00",
+          "Order": "3"
+        },
+        {
+          "Station": "1010",
+          "ARRTime": "03:09:00",
+          "DEPTime": "03:09:30",
+          "Order": "4"
+        },
+        {
+          "Station": "1020",
+          "ARRTime": "03:14:00",
+          "DEPTime": "03:15:00",
+          "Order": "5"
+        },
+        {
+          "Station": "1030",
+          "ARRTime": "03:18:00",
+          "DEPTime": "03:18:30",
+          "Order": "6"
+        },
+        {
+          "Station": "1040",
+          "ARRTime": "03:21:30",
+          "DEPTime": "03:22:30",
+          "Order": "7"
+        },
+        {
+          "Station": "1050",
+          "ARRTime": "03:25:00",
+          "DEPTime": "03:25:30",
+          "Order": "8"
+        },
+        {
+          "Station": "1060",
+          "ARRTime": "03:28:00",
+          "DEPTime": "03:28:30",
+          "Order": "9"
+        },
+        {
+          "Station": "1070",
+          "ARRTime": "03:32:30",
+          "DEPTime": "03:33:30",
+          "Order": "10"
+        },
+        {
+          "Station": "1075",
+          "ARRTime": "03:38:30",
+          "DEPTime": "03:39:00",
+          "Order": "11"
+        },
+        {
+          "Station": "1080",
+          "ARRTime": "03:43:00",
+          "DEPTime": "03:44:00",
+          "Order": "12"
+        },
+        {
+          "Station": "1090",
+          "ARRTime": "03:49:00",
+          "DEPTime": "03:49:30",
+          "Order": "13"
+        },
+        {
+          "Station": "1100",
+          "ARRTime": "03:55:00",
+          "DEPTime": "03:55:00",
+          "Order": "14"
+        }
+      ]
+    },
+    {
+      "Train": "1439",
+      "CarClass": "1131",
+      "Line": "0",
+      "LineDir": "1",
+      "TimeInfos": [
+        {
+          "Station": "1000",
+          "ARRTime": "03:30:00",
+          "DEPTime": "03:30:00",
+          "Order": "1"
+        },
+        {
+          "Station": "1010",
+          "ARRTime": "03:34:00",
+          "DEPTime": "03:34:30",
+          "Order": "2"
+        },
+        {
+          "Station": "1020",
+          "ARRTime": "03:39:00",
+          "DEPTime": "03:40:00",
+          "Order": "3"
+        },
+        {
+          "Station": "1030",
+          "ARRTime": "03:43:00",
+          "DEPTime": "03:43:30",
+          "Order": "4"
+        },
+        {
+          "Station": "1040",
+          "ARRTime": "03:46:30",
+          "DEPTime": "03:47:30",
+          "Order": "5"
+        },
+        {
+          "Station": "1050",
+          "ARRTime": "03:50:00",
+          "DEPTime": "03:50:30",
+          "Order": "6"
+        },
+        {
+          "Station": "1060",
+          "ARRTime": "03:53:00",
+          "DEPTime": "03:53:30",
+          "Order": "7"
+        },
+        {
+          "Station": "1070",
+          "ARRTime": "03:57:30",
+          "DEPTime": "03:58:30",
+          "Order": "8"
+        },
+        {
+          "Station": "1075",
+          "ARRTime": "04:03:30",
+          "DEPTime": "04:04:00",
+          "Order": "9"
+        },
+        {
+          "Station": "1080",
+          "ARRTime": "04:08:00",
+          "DEPTime": "04:09:00",
+          "Order": "10"
+        },
+        {
+          "Station": "1090",
+          "ARRTime": "04:14:00",
+          "DEPTime": "04:14:30",
+          "Order": "11"
+        },
+        {
+          "Station": "1100",
+          "ARRTime": "04:18:30",
+          "DEPTime": "04:19:30",
+          "Order": "12"
+        },
+        {
+          "Station": "1105",
+          "ARRTime": "04:22:00",
+          "DEPTime": "04:22:30",
+          "Order": "13"
+        },
+        {
+          "Station": "1110",
+          "ARRTime": "04:26:30",
+          "DEPTime": "04:27:00",
+          "Order": "14"
+        },
+        {
+          "Station": "1120",
+          "ARRTime": "04:30:30",
+          "DEPTime": "04:31:30",
+          "Order": "15"
+        },
+        {
+          "Station": "1130",
+          "ARRTime": "04:37:00",
+          "DEPTime": "04:37:30",
+          "Order": "16"
+        },
+        {
+          "Station": "1140",
+          "ARRTime": "04:39:30",
+          "DEPTime": "04:40:30",
+          "Order": "17"
+        },
+        {
+          "Station": "1150",
+          "ARRTime": "04:42:30",
+          "DEPTime": "04:43:00",
+          "Order": "18"
+        },
+        {
+          "Station": "1160",
+          "ARRTime": "04:45:30",
+          "DEPTime": "04:46:00",
+          "Order": "19"
+        },
+        {
+          "Station": "1170",
+          "ARRTime": "04:51:00",
+          "DEPTime": "04:51:30",
+          "Order": "20"
+        },
+        {
+          "Station": "1180",
+          "ARRTime": "04:56:00",
+          "DEPTime": "04:57:00",
+          "Order": "21"
+        },
+        {
+          "Station": "1190",
+          "ARRTime": "05:01:00",
+          "DEPTime": "05:01:30",
+          "Order": "22"
+        },
+        {
+          "Station": "1210",
+          "ARRTime": "05:05:00",
+          "DEPTime": "05:05:00",
+          "Order": "23"
+        }
+      ]
+    },
+    {
+      "Train": "1492",
+      "CarClass": "1131",
+      "Line": "0",
+      "LineDir": "0",
+      "TimeInfos": [
+        {
+          "Station": "1210",
+          "ARRTime": "01:33:00",
+          "DEPTime": "01:33:00",
+          "Order": "1"
+        },
+        {
+          "Station": "1190",
+          "ARRTime": "01:36:30",
+          "DEPTime": "01:37:00",
+          "Order": "2"
+        },
+        {
+          "Station": "1191",
+          "ARRTime": "01:40:00",
+          "DEPTime": "01:40:30",
+          "Order": "3"
+        },
+        {
+          "Station": "1192",
+          "ARRTime": "01:44:00",
+          "DEPTime": "01:44:30",
+          "Order": "4"
+        },
+        {
+          "Station": "1193",
+          "ARRTime": "01:47:00",
+          "DEPTime": "01:48:00",
+          "Order": "5"
+        },
+        {
+          "Station": "1194",
+          "ARRTime": "01:53:00",
+          "DEPTime": "01:53:00",
+          "Order": "6"
+        }
+      ]
+    },
+    {
+      "Train": "2407",
+      "CarClass": "1131",
+      "Line": "1",
+      "LineDir": "1",
+      "TimeInfos": [
+        {
+          "Station": "1210",
+          "ARRTime": "01:30:00",
+          "DEPTime": "01:35:00",
+          "Order": "1"
+        },
+        {
+          "Station": "1220",
+          "ARRTime": "01:40:00",
+          "DEPTime": "01:40:30",
+          "Order": "2"
+        },
+        {
+          "Station": "1230",
+          "ARRTime": "01:43:30",
+          "DEPTime": "01:44:00",
+          "Order": "3"
+        },
+        {
+          "Station": "1240",
+          "ARRTime": "01:49:00",
+          "DEPTime": "01:49:30",
+          "Order": "4"
+        },
+        {
+          "Station": "1250",
+          "ARRTime": "01:54:00",
+          "DEPTime": "01:55:00",
+          "Order": "5"
+        },
+        {
+          "Station": "3140",
+          "ARRTime": "01:59:30",
+          "DEPTime": "02:00:00",
+          "Order": "6"
+        },
+        {
+          "Station": "3150",
+          "ARRTime": "02:04:30",
+          "DEPTime": "02:05:00",
+          "Order": "7"
+        },
+        {
+          "Station": "3160",
+          "ARRTime": "02:09:00",
+          "DEPTime": "02:10:00",
+          "Order": "8"
+        },
+        {
+          "Station": "3170",
+          "ARRTime": "02:16:30",
+          "DEPTime": "02:17:00",
+          "Order": "9"
+        },
+        {
+          "Station": "3180",
+          "ARRTime": "02:21:30",
+          "DEPTime": "02:22:00",
+          "Order": "10"
+        },
+        {
+          "Station": "3190",
+          "ARRTime": "02:28:30",
+          "DEPTime": "02:29:00",
+          "Order": "11"
+        },
+        {
+          "Station": "3210",
+          "ARRTime": "02:37:00",
+          "DEPTime": "02:37:30",
+          "Order": "12"
+        },
+        {
+          "Station": "3220",
+          "ARRTime": "02:40:00",
+          "DEPTime": "02:41:00",
+          "Order": "13"
+        },
+        {
+          "Station": "3230",
+          "ARRTime": "02:46:00",
+          "DEPTime": "02:47:00",
+          "Order": "14"
+        },
+        {
+          "Station": "3240",
+          "ARRTime": "02:50:00",
+          "DEPTime": "02:50:30",
+          "Order": "15"
+        },
+        {
+          "Station": "3250",
+          "ARRTime": "02:53:00",
+          "DEPTime": "02:54:00",
+          "Order": "16"
+        },
+        {
+          "Station": "3260",
+          "ARRTime": "02:56:30",
+          "DEPTime": "02:57:00",
+          "Order": "17"
+        },
+        {
+          "Station": "3270",
+          "ARRTime": "02:59:00",
+          "DEPTime": "02:59:30",
+          "Order": "18"
+        },
+        {
+          "Station": "3280",
+          "ARRTime": "03:01:30",
+          "DEPTime": "03:02:30",
+          "Order": "19"
+        },
+        {
+          "Station": "3290",
+          "ARRTime": "03:05:00",
+          "DEPTime": "03:05:30",
+          "Order": "20"
+        },
+        {
+          "Station": "3300",
+          "ARRTime": "03:08:00",
+          "DEPTime": "03:10:00",
+          "Order": "21"
+        },
+        {
+          "Station": "3310",
+          "ARRTime": "03:13:30",
+          "DEPTime": "03:14:00",
+          "Order": "22"
+        },
+        {
+          "Station": "3320",
+          "ARRTime": "03:16:30",
+          "DEPTime": "03:17:30",
+          "Order": "23"
+        },
+        {
+          "Station": "3330",
+          "ARRTime": "03:20:30",
+          "DEPTime": "03:21:00",
+          "Order": "24"
+        },
+        {
+          "Station": "3340",
+          "ARRTime": "03:23:00",
+          "DEPTime": "03:24:00",
+          "Order": "25"
+        },
+        {
+          "Station": "3350",
+          "ARRTime": "03:27:30",
+          "DEPTime": "03:28:00",
+          "Order": "26"
+        },
+        {
+          "Station": "3360",
+          "ARRTime": "03:35:00",
+          "DEPTime": "03:35:00",
+          "Order": "27"
+        }
+      ]
+    },
+    {
+      "Train": "2422",
+      "CarClass": "1131",
+      "Line": "1",
+      "LineDir": "0",
+      "TimeInfos": [
+        {
+          "Station": "3300",
+          "ARRTime": "01:56:00",
+          "DEPTime": "02:05:00",
+          "Order": "1"
+        },
+        {
+          "Station": "3290",
+          "ARRTime": "02:08:30",
+          "DEPTime": "02:09:00",
+          "Order": "2"
+        },
+        {
+          "Station": "3280",
+          "ARRTime": "02:11:30",
+          "DEPTime": "02:12:30",
+          "Order": "3"
+        },
+        {
+          "Station": "3270",
+          "ARRTime": "02:15:30",
+          "DEPTime": "02:16:00",
+          "Order": "4"
+        },
+        {
+          "Station": "3260",
+          "ARRTime": "02:18:00",
+          "DEPTime": "02:18:30",
+          "Order": "5"
+        },
+        {
+          "Station": "3250",
+          "ARRTime": "02:21:00",
+          "DEPTime": "02:22:00",
+          "Order": "6"
+        },
+        {
+          "Station": "3240",
+          "ARRTime": "02:24:30",
+          "DEPTime": "02:25:00",
+          "Order": "7"
+        },
+        {
+          "Station": "3230",
+          "ARRTime": "02:28:00",
+          "DEPTime": "02:30:00",
+          "Order": "8"
+        },
+        {
+          "Station": "3220",
+          "ARRTime": "02:35:00",
+          "DEPTime": "02:36:00",
+          "Order": "9"
+        },
+        {
+          "Station": "3210",
+          "ARRTime": "02:38:30",
+          "DEPTime": "02:39:00",
+          "Order": "10"
+        },
+        {
+          "Station": "3190",
+          "ARRTime": "02:46:00",
+          "DEPTime": "02:46:30",
+          "Order": "11"
+        },
+        {
+          "Station": "3180",
+          "ARRTime": "02:52:00",
+          "DEPTime": "02:53:00",
+          "Order": "12"
+        },
+        {
+          "Station": "3170",
+          "ARRTime": "02:56:30",
+          "DEPTime": "02:57:00",
+          "Order": "13"
+        },
+        {
+          "Station": "3160",
+          "ARRTime": "03:03:00",
+          "DEPTime": "03:03:00",
+          "Order": "14"
+        }
+      ]
+    },
+    {
+      "Train": "2425",
+      "CarClass": "1131",
+      "Line": "1",
+      "LineDir": "1",
+      "TimeInfos": [
+        {
+          "Station": "3220",
+          "ARRTime": "01:30:00",
+          "DEPTime": "01:30:00",
+          "Order": "1"
+        },
+        {
+          "Station": "3230",
+          "ARRTime": "01:35:00",
+          "DEPTime": "01:36:00",
+          "Order": "2"
+        },
+        {
+          "Station": "3240",
+          "ARRTime": "01:39:00",
+          "DEPTime": "01:39:30",
+          "Order": "3"
+        },
+        {
+          "Station": "3250",
+          "ARRTime": "01:42:00",
+          "DEPTime": "01:43:00",
+          "Order": "4"
+        },
+        {
+          "Station": "3260",
+          "ARRTime": "01:45:30",
+          "DEPTime": "01:46:00",
+          "Order": "5"
+        },
+        {
+          "Station": "3270",
+          "ARRTime": "01:48:00",
+          "DEPTime": "01:48:30",
+          "Order": "6"
+        },
+        {
+          "Station": "3280",
+          "ARRTime": "01:50:30",
+          "DEPTime": "01:51:30",
+          "Order": "7"
+        },
+        {
+          "Station": "3290",
+          "ARRTime": "01:54:00",
+          "DEPTime": "01:54:30",
+          "Order": "8"
+        },
+        {
+          "Station": "3300",
+          "ARRTime": "01:57:00",
+          "DEPTime": "02:00:00",
+          "Order": "9"
+        },
+        {
+          "Station": "3310",
+          "ARRTime": "02:03:30",
+          "DEPTime": "02:04:00",
+          "Order": "10"
+        },
+        {
+          "Station": "3320",
+          "ARRTime": "02:06:30",
+          "DEPTime": "02:07:30",
+          "Order": "11"
+        },
+        {
+          "Station": "3330",
+          "ARRTime": "02:10:30",
+          "DEPTime": "02:11:00",
+          "Order": "12"
+        },
+        {
+          "Station": "3340",
+          "ARRTime": "02:12:30",
+          "DEPTime": "02:13:30",
+          "Order": "13"
+        },
+        {
+          "Station": "3350",
+          "ARRTime": "02:16:30",
+          "DEPTime": "02:17:30",
+          "Order": "14"
+        },
+        {
+          "Station": "3360",
+          "ARRTime": "02:24:00",
+          "DEPTime": "02:26:00",
+          "Order": "15"
+        },
+        {
+          "Station": "3370",
+          "ARRTime": "02:34:00",
+          "DEPTime": "02:35:00",
+          "Order": "16"
+        },
+        {
+          "Station": "3380",
+          "ARRTime": "02:39:00",
+          "DEPTime": "02:39:30",
+          "Order": "17"
+        },
+        {
+          "Station": "3390",
+          "ARRTime": "02:44:00",
+          "DEPTime": "02:45:00",
+          "Order": "18"
+        },
+        {
+          "Station": "3400",
+          "ARRTime": "02:48:30",
+          "DEPTime": "02:49:00",
+          "Order": "19"
+        },
+        {
+          "Station": "3410",
+          "ARRTime": "02:52:30",
+          "DEPTime": "02:53:00",
+          "Order": "20"
+        },
+        {
+          "Station": "3420",
+          "ARRTime": "02:57:00",
+          "DEPTime": "02:58:00",
+          "Order": "21"
+        },
+        {
+          "Station": "3430",
+          "ARRTime": "03:03:00",
+          "DEPTime": "03:04:00",
+          "Order": "22"
+        },
+        {
+          "Station": "3450",
+          "ARRTime": "03:10:30",
+          "DEPTime": "03:11:30",
+          "Order": "23"
+        },
+        {
+          "Station": "3460",
+          "ARRTime": "03:15:30",
+          "DEPTime": "03:16:00",
+          "Order": "24"
+        },
+        {
+          "Station": "3470",
+          "ARRTime": "03:22:00",
+          "DEPTime": "03:22:00",
+          "Order": "25"
+        }
+      ]
+    },
+    {
+      "Train": "3602",
+      "CarClass": "1131",
+      "Line": "0",
+      "LineDir": "0",
+      "TimeInfos": [
+        {
+          "Station": "3470",
+          "ARRTime": "00:50:00",
+          "DEPTime": "00:50:00",
+          "Order": "1"
+        },
+        {
+          "Station": "3460",
+          "ARRTime": "00:55:00",
+          "DEPTime": "00:55:30",
+          "Order": "2"
+        },
+        {
+          "Station": "3450",
+          "ARRTime": "00:59:30",
+          "DEPTime": "01:00:00",
+          "Order": "3"
+        },
+        {
+          "Station": "3430",
+          "ARRTime": "01:06:00",
+          "DEPTime": "01:07:00",
+          "Order": "4"
+        },
+        {
+          "Station": "3420",
+          "ARRTime": "01:12:00",
+          "DEPTime": "01:13:00",
+          "Order": "5"
+        },
+        {
+          "Station": "3410",
+          "ARRTime": "01:17:00",
+          "DEPTime": "01:17:30",
+          "Order": "6"
+        },
+        {
+          "Station": "3400",
+          "ARRTime": "01:21:00",
+          "DEPTime": "01:21:30",
+          "Order": "7"
+        },
+        {
+          "Station": "3390",
+          "ARRTime": "01:25:00",
+          "DEPTime": "01:27:00",
+          "Order": "8"
+        },
+        {
+          "Station": "3380",
+          "ARRTime": "01:30:30",
+          "DEPTime": "01:31:00",
+          "Order": "9"
+        },
+        {
+          "Station": "3370",
+          "ARRTime": "01:35:00",
+          "DEPTime": "01:36:00",
+          "Order": "10"
+        },
+        {
+          "Station": "3360",
+          "ARRTime": "01:45:00",
+          "DEPTime": "01:45:00",
+          "Order": "11"
+        }
+      ]
+    },
+    {
+      "Train": "3603",
+      "CarClass": "1131",
+      "Line": "0",
+      "LineDir": "1",
+      "TimeInfos": [
+        {
+          "Station": "3470",
+          "ARRTime": "00:55:00",
+          "DEPTime": "00:55:00",
+          "Order": "1"
+        },
+        {
+          "Station": "3480",
+          "ARRTime": "01:01:00",
+          "DEPTime": "01:02:00",
+          "Order": "2"
+        },
+        {
+          "Station": "3490",
+          "ARRTime": "01:05:30",
+          "DEPTime": "01:06:00",
+          "Order": "3"
+        },
+        {
+          "Station": "4050",
+          "ARRTime": "01:10:00",
+          "DEPTime": "01:11:00",
+          "Order": "4"
+        },
+        {
+          "Station": "4060",
+          "ARRTime": "01:15:30",
+          "DEPTime": "01:16:30",
+          "Order": "5"
+        },
+        {
+          "Station": "4070",
+          "ARRTime": "01:21:30",
+          "DEPTime": "01:22:00",
+          "Order": "6"
+        },
+        {
+          "Station": "4080",
+          "ARRTime": "01:25:00",
+          "DEPTime": "01:28:00",
+          "Order": "7"
+        },
+        {
+          "Station": "4090",
+          "ARRTime": "01:33:00",
+          "DEPTime": "01:33:30",
+          "Order": "8"
+        },
+        {
+          "Station": "4100",
+          "ARRTime": "01:36:00",
+          "DEPTime": "01:36:30",
+          "Order": "9"
+        },
+        {
+          "Station": "4110",
+          "ARRTime": "01:41:30",
+          "DEPTime": "01:42:00",
+          "Order": "10"
+        },
+        {
+          "Station": "4120",
+          "ARRTime": "01:48:00",
+          "DEPTime": "01:50:00",
+          "Order": "11"
+        },
+        {
+          "Station": "4130",
+          "ARRTime": "01:53:00",
+          "DEPTime": "01:53:30",
+          "Order": "12"
+        },
+        {
+          "Station": "4140",
+          "ARRTime": "01:57:00",
+          "DEPTime": "01:57:30",
+          "Order": "13"
+        },
+        {
+          "Station": "4150",
+          "ARRTime": "02:02:00",
+          "DEPTime": "02:04:00",
+          "Order": "14"
+        },
+        {
+          "Station": "4160",
+          "ARRTime": "02:06:30",
+          "DEPTime": "02:07:00",
+          "Order": "15"
+        },
+        {
+          "Station": "4170",
+          "ARRTime": "02:11:00",
+          "DEPTime": "02:12:00",
+          "Order": "16"
+        },
+        {
+          "Station": "4180",
+          "ARRTime": "02:15:00",
+          "DEPTime": "02:15:30",
+          "Order": "17"
+        },
+        {
+          "Station": "4190",
+          "ARRTime": "02:19:30",
+          "DEPTime": "02:20:30",
+          "Order": "18"
+        },
+        {
+          "Station": "4200",
+          "ARRTime": "02:25:00",
+          "DEPTime": "02:26:00",
+          "Order": "19"
+        },
+        {
+          "Station": "4210",
+          "ARRTime": "02:29:30",
+          "DEPTime": "02:30:00",
+          "Order": "20"
+        },
+        {
+          "Station": "4220",
+          "ARRTime": "02:35:00",
+          "DEPTime": "02:35:00",
+          "Order": "21"
+        }
+      ]
+    },
+    {
+      "Train": "3610",
+      "CarClass": "1131",
+      "Line": "0",
+      "LineDir": "0",
+      "TimeInfos": [
+        {
+          "Station": "4080",
+          "ARRTime": "02:30:00",
+          "DEPTime": "02:30:00",
+          "Order": "1"
+        },
+        {
+          "Station": "4070",
+          "ARRTime": "02:34:00",
+          "DEPTime": "02:34:30",
+          "Order": "2"
+        },
+        {
+          "Station": "4060",
+          "ARRTime": "02:39:30",
+          "DEPTime": "02:40:00",
+          "Order": "3"
+        },
+        {
+          "Station": "4050",
+          "ARRTime": "02:44:30",
+          "DEPTime": "02:45:00",
+          "Order": "4"
+        },
+        {
+          "Station": "3490",
+          "ARRTime": "02:49:00",
+          "DEPTime": "02:49:30",
+          "Order": "5"
+        },
+        {
+          "Station": "3480",
+          "ARRTime": "02:53:00",
+          "DEPTime": "02:54:00",
+          "Order": "6"
+        },
+        {
+          "Station": "3470",
+          "ARRTime": "03:00:00",
+          "DEPTime": "03:00:00",
+          "Order": "7"
+        }
+      ]
+    },
+    {
+      "Train": "3611",
+      "CarClass": "1131",
+      "Line": "0",
+      "LineDir": "1",
+      "TimeInfos": [
+        {
+          "Station": "4080",
+          "ARRTime": "02:35:00",
+          "DEPTime": "02:35:00",
+          "Order": "1"
+        },
+        {
+          "Station": "4090",
+          "ARRTime": "02:41:00",
+          "DEPTime": "02:41:30",
+          "Order": "2"
+        },
+        {
+          "Station": "4100",
+          "ARRTime": "02:44:00",
+          "DEPTime": "02:44:30",
+          "Order": "3"
+        },
+        {
+          "Station": "4110",
+          "ARRTime": "02:49:30",
+          "DEPTime": "02:50:00",
+          "Order": "4"
+        },
+        {
+          "Station": "4120",
+          "ARRTime": "02:56:00",
+          "DEPTime": "02:58:00",
+          "Order": "5"
+        },
+        {
+          "Station": "4130",
+          "ARRTime": "03:01:00",
+          "DEPTime": "03:01:30",
+          "Order": "6"
+        },
+        {
+          "Station": "4140",
+          "ARRTime": "03:05:00",
+          "DEPTime": "03:05:30",
+          "Order": "7"
+        },
+        {
+          "Station": "4150",
+          "ARRTime": "03:10:00",
+          "DEPTime": "03:11:00",
+          "Order": "8"
+        },
+        {
+          "Station": "4160",
+          "ARRTime": "03:13:30",
+          "DEPTime": "03:14:00",
+          "Order": "9"
+        },
+        {
+          "Station": "4170",
+          "ARRTime": "03:18:00",
+          "DEPTime": "03:19:00",
+          "Order": "10"
+        },
+        {
+          "Station": "4180",
+          "ARRTime": "03:22:00",
+          "DEPTime": "03:22:30",
+          "Order": "11"
+        },
+        {
+          "Station": "4190",
+          "ARRTime": "03:26:30",
+          "DEPTime": "03:27:30",
+          "Order": "12"
+        },
+        {
+          "Station": "4200",
+          "ARRTime": "03:32:00",
+          "DEPTime": "03:33:00",
+          "Order": "13"
+        },
+        {
+          "Station": "4210",
+          "ARRTime": "03:36:30",
+          "DEPTime": "03:37:00",
+          "Order": "14"
+        },
+        {
+          "Station": "4220",
+          "ARRTime": "03:40:00",
+          "DEPTime": "03:40:00",
+          "Order": "15"
+        }
+      ]
+    },
+    {
+      "Train": "3617",
+      "CarClass": "1131",
+      "Line": "0",
+      "LineDir": "1",
+      "TimeInfos": [
+        {
+          "Station": "4220",
+          "ARRTime": "01:36:00",
+          "DEPTime": "01:40:00",
+          "Order": "1"
+        },
+        {
+          "Station": "4250",
+          "ARRTime": "01:46:00",
+          "DEPTime": "01:46:30",
+          "Order": "2"
+        },
+        {
+          "Station": "4260",
+          "ARRTime": "01:48:30",
+          "DEPTime": "01:49:00",
+          "Order": "3"
+        },
+        {
+          "Station": "4270",
+          "ARRTime": "01:52:00",
+          "DEPTime": "01:52:30",
+          "Order": "4"
+        },
+        {
+          "Station": "4290",
+          "ARRTime": "01:55:30",
+          "DEPTime": "01:56:30",
+          "Order": "5"
+        },
+        {
+          "Station": "4300",
+          "ARRTime": "02:00:00",
+          "DEPTime": "02:00:30",
+          "Order": "6"
+        },
+        {
+          "Station": "4310",
+          "ARRTime": "02:07:00",
+          "DEPTime": "02:08:00",
+          "Order": "7"
+        },
+        {
+          "Station": "4320",
+          "ARRTime": "02:11:30",
+          "DEPTime": "02:12:00",
+          "Order": "8"
+        },
+        {
+          "Station": "4330",
+          "ARRTime": "02:15:30",
+          "DEPTime": "02:16:30",
+          "Order": "9"
+        },
+        {
+          "Station": "4340",
+          "ARRTime": "02:21:00",
+          "DEPTime": "02:22:00",
+          "Order": "10"
+        },
+        {
+          "Station": "4350",
+          "ARRTime": "02:24:30",
+          "DEPTime": "02:25:00",
+          "Order": "11"
+        },
+        {
+          "Station": "4360",
+          "ARRTime": "02:26:30",
+          "DEPTime": "02:27:00",
+          "Order": "12"
+        },
+        {
+          "Station": "4370",
+          "ARRTime": "02:29:00",
+          "DEPTime": "02:30:00",
+          "Order": "13"
+        },
+        {
+          "Station": "4380",
+          "ARRTime": "02:32:00",
+          "DEPTime": "02:32:30",
+          "Order": "14"
+        },
+        {
+          "Station": "4390",
+          "ARRTime": "02:35:00",
+          "DEPTime": "02:35:30",
+          "Order": "15"
+        },
+        {
+          "Station": "4400",
+          "ARRTime": "02:37:00",
+          "DEPTime": "02:40:00",
+          "Order": "16"
+        }
+      ]
+    },
+    {
+      "Train": "3618",
+      "CarClass": "1131",
+      "Line": "0",
+      "LineDir": "0",
+      "TimeInfos": [
+        {
+          "Station": "4220",
+          "ARRTime": "01:30:00",
+          "DEPTime": "01:30:00",
+          "Order": "1"
+        },
+        {
+          "Station": "4210",
+          "ARRTime": "01:34:00",
+          "DEPTime": "01:34:30",
+          "Order": "2"
+        },
+        {
+          "Station": "4200",
+          "ARRTime": "01:38:00",
+          "DEPTime": "01:39:00",
+          "Order": "3"
+        },
+        {
+          "Station": "4190",
+          "ARRTime": "01:44:00",
+          "DEPTime": "01:45:00",
+          "Order": "4"
+        },
+        {
+          "Station": "4180",
+          "ARRTime": "01:49:30",
+          "DEPTime": "01:50:00",
+          "Order": "5"
+        },
+        {
+          "Station": "4170",
+          "ARRTime": "01:53:00",
+          "DEPTime": "01:54:00",
+          "Order": "6"
+        },
+        {
+          "Station": "4160",
+          "ARRTime": "01:58:00",
+          "DEPTime": "01:58:30",
+          "Order": "7"
+        },
+        {
+          "Station": "4150",
+          "ARRTime": "02:01:00",
+          "DEPTime": "02:02:00",
+          "Order": "8"
+        },
+        {
+          "Station": "4140",
+          "ARRTime": "02:06:30",
+          "DEPTime": "02:07:00",
+          "Order": "9"
+        },
+        {
+          "Station": "4130",
+          "ARRTime": "02:10:30",
+          "DEPTime": "02:11:00",
+          "Order": "10"
+        },
+        {
+          "Station": "4120",
+          "ARRTime": "02:14:00",
+          "DEPTime": "02:15:00",
+          "Order": "11"
+        },
+        {
+          "Station": "4110",
+          "ARRTime": "02:21:00",
+          "DEPTime": "02:21:30",
+          "Order": "12"
+        },
+        {
+          "Station": "4100",
+          "ARRTime": "02:26:30",
+          "DEPTime": "02:27:00",
+          "Order": "13"
+        },
+        {
+          "Station": "4090",
+          "ARRTime": "02:29:30",
+          "DEPTime": "02:30:00",
+          "Order": "14"
+        },
+        {
+          "Station": "4080",
+          "ARRTime": "02:38:00",
+          "DEPTime": "02:38:00",
+          "Order": "15"
+        }
+      ]
+    },
+    {
+      "Train": "3623",
+      "CarClass": "1131",
+      "Line": "0",
+      "LineDir": "1",
+      "TimeInfos": [
+        {
+          "Station": "4340",
+          "ARRTime": "01:00:00",
+          "DEPTime": "01:00:00",
+          "Order": "1"
+        },
+        {
+          "Station": "4350",
+          "ARRTime": "01:02:30",
+          "DEPTime": "01:03:00",
+          "Order": "2"
+        },
+        {
+          "Station": "4360",
+          "ARRTime": "01:04:30",
+          "DEPTime": "01:05:00",
+          "Order": "3"
+        },
+        {
+          "Station": "4370",
+          "ARRTime": "01:07:00",
+          "DEPTime": "01:08:00",
+          "Order": "4"
+        },
+        {
+          "Station": "4380",
+          "ARRTime": "01:10:00",
+          "DEPTime": "01:10:30",
+          "Order": "5"
+        },
+        {
+          "Station": "4390",
+          "ARRTime": "01:13:00",
+          "DEPTime": "01:13:30",
+          "Order": "6"
+        },
+        {
+          "Station": "4400",
+          "ARRTime": "01:15:00",
+          "DEPTime": "01:20:00",
+          "Order": "7"
+        },
+        {
+          "Station": "4410",
+          "ARRTime": "01:22:00",
+          "DEPTime": "01:22:30",
+          "Order": "8"
+        },
+        {
+          "Station": "4420",
+          "ARRTime": "01:24:00",
+          "DEPTime": "01:25:00",
+          "Order": "9"
+        },
+        {
+          "Station": "4430",
+          "ARRTime": "01:27:30",
+          "DEPTime": "01:28:00",
+          "Order": "10"
+        },
+        {
+          "Station": "4440",
+          "ARRTime": "01:30:00",
+          "DEPTime": "01:31:00",
+          "Order": "11"
+        },
+        {
+          "Station": "4450",
+          "ARRTime": "01:34:30",
+          "DEPTime": "01:35:00",
+          "Order": "12"
+        },
+        {
+          "Station": "4460",
+          "ARRTime": "01:38:30",
+          "DEPTime": "01:39:30",
+          "Order": "13"
+        },
+        {
+          "Station": "4470",
+          "ARRTime": "01:43:30",
+          "DEPTime": "01:44:00",
+          "Order": "14"
+        },
+        {
+          "Station": "5000",
+          "ARRTime": "01:47:00",
+          "DEPTime": "01:48:00",
+          "Order": "15"
+        },
+        {
+          "Station": "5010",
+          "ARRTime": "01:51:00",
+          "DEPTime": "01:51:30",
+          "Order": "16"
+        },
+        {
+          "Station": "5020",
+          "ARRTime": "01:54:00",
+          "DEPTime": "01:54:30",
+          "Order": "17"
+        },
+        {
+          "Station": "5030",
+          "ARRTime": "01:57:00",
+          "DEPTime": "01:58:00",
+          "Order": "18"
+        },
+        {
+          "Station": "5040",
+          "ARRTime": "02:01:30",
+          "DEPTime": "02:02:00",
+          "Order": "19"
+        },
+        {
+          "Station": "5050",
+          "ARRTime": "02:07:00",
+          "DEPTime": "02:07:00",
+          "Order": "20"
+        }
+      ]
+    },
+    {
+      "Train": "3628",
+      "CarClass": "1131",
+      "Line": "0",
+      "LineDir": "0",
+      "TimeInfos": [
+        {
+          "Station": "4400",
+          "ARRTime": "01:00:00",
+          "DEPTime": "01:00:00",
+          "Order": "1"
+        },
+        {
+          "Station": "4390",
+          "ARRTime": "01:02:30",
+          "DEPTime": "01:03:00",
+          "Order": "2"
+        },
+        {
+          "Station": "4380",
+          "ARRTime": "01:05:30",
+          "DEPTime": "01:06:00",
+          "Order": "3"
+        },
+        {
+          "Station": "4370",
+          "ARRTime": "01:08:00",
+          "DEPTime": "01:09:00",
+          "Order": "4"
+        },
+        {
+          "Station": "4360",
+          "ARRTime": "01:11:00",
+          "DEPTime": "01:11:30",
+          "Order": "5"
+        },
+        {
+          "Station": "4350",
+          "ARRTime": "01:13:00",
+          "DEPTime": "01:13:30",
+          "Order": "6"
+        },
+        {
+          "Station": "4340",
+          "ARRTime": "01:16:00",
+          "DEPTime": "01:17:00",
+          "Order": "7"
+        },
+        {
+          "Station": "4330",
+          "ARRTime": "01:21:30",
+          "DEPTime": "01:22:30",
+          "Order": "8"
+        },
+        {
+          "Station": "4320",
+          "ARRTime": "01:26:00",
+          "DEPTime": "01:26:30",
+          "Order": "9"
+        },
+        {
+          "Station": "4310",
+          "ARRTime": "01:30:00",
+          "DEPTime": "01:31:00",
+          "Order": "10"
+        },
+        {
+          "Station": "4300",
+          "ARRTime": "01:37:00",
+          "DEPTime": "01:37:30",
+          "Order": "11"
+        },
+        {
+          "Station": "4290",
+          "ARRTime": "01:41:00",
+          "DEPTime": "01:41:30",
+          "Order": "12"
+        },
+        {
+          "Station": "4270",
+          "ARRTime": "01:44:30",
+          "DEPTime": "01:45:00",
+          "Order": "13"
+        },
+        {
+          "Station": "4260",
+          "ARRTime": "01:48:00",
+          "DEPTime": "01:48:30",
+          "Order": "14"
+        },
+        {
+          "Station": "4250",
+          "ARRTime": "01:50:30",
+          "DEPTime": "01:51:00",
+          "Order": "15"
+        },
+        {
+          "Station": "4220",
+          "ARRTime": "01:57:00",
+          "DEPTime": "02:00:00",
+          "Order": "16"
+        },
+        {
+          "Station": "4210",
+          "ARRTime": "02:03:00",
+          "DEPTime": "02:03:30",
+          "Order": "17"
+        },
+        {
+          "Station": "4200",
+          "ARRTime": "02:07:00",
+          "DEPTime": "02:08:00",
+          "Order": "18"
+        },
+        {
+          "Station": "4190",
+          "ARRTime": "02:13:00",
+          "DEPTime": "02:14:00",
+          "Order": "19"
+        },
+        {
+          "Station": "4180",
+          "ARRTime": "02:18:30",
+          "DEPTime": "02:19:00",
+          "Order": "20"
+        },
+        {
+          "Station": "4170",
+          "ARRTime": "02:22:00",
+          "DEPTime": "02:23:00",
+          "Order": "21"
+        },
+        {
+          "Station": "4160",
+          "ARRTime": "02:27:00",
+          "DEPTime": "02:27:30",
+          "Order": "22"
+        },
+        {
+          "Station": "4150",
+          "ARRTime": "02:30:00",
+          "DEPTime": "02:31:00",
+          "Order": "23"
+        },
+        {
+          "Station": "4140",
+          "ARRTime": "02:35:30",
+          "DEPTime": "02:36:00",
+          "Order": "24"
+        },
+        {
+          "Station": "4130",
+          "ARRTime": "02:39:30",
+          "DEPTime": "02:40:00",
+          "Order": "25"
+        },
+        {
+          "Station": "4120",
+          "ARRTime": "02:43:00",
+          "DEPTime": "02:44:00",
+          "Order": "26"
+        },
+        {
+          "Station": "4110",
+          "ARRTime": "02:50:00",
+          "DEPTime": "02:50:30",
+          "Order": "27"
+        },
+        {
+          "Station": "4100",
+          "ARRTime": "02:55:30",
+          "DEPTime": "02:56:00",
+          "Order": "28"
+        },
+        {
+          "Station": "4090",
+          "ARRTime": "02:58:30",
+          "DEPTime": "02:59:00",
+          "Order": "29"
+        },
+        {
+          "Station": "4080",
+          "ARRTime": "03:05:00",
+          "DEPTime": "03:05:00",
+          "Order": "30"
+        }
+      ]
+    },
+    {
+      "Train": "3629",
+      "CarClass": "1131",
+      "Line": "0",
+      "LineDir": "1",
+      "TimeInfos": [
+        {
+          "Station": "4340",
+          "ARRTime": "01:30:00",
+          "DEPTime": "01:30:00",
+          "Order": "1"
+        },
+        {
+          "Station": "4350",
+          "ARRTime": "01:32:30",
+          "DEPTime": "01:33:00",
+          "Order": "2"
+        },
+        {
+          "Station": "4360",
+          "ARRTime": "01:34:30",
+          "DEPTime": "01:35:00",
+          "Order": "3"
+        },
+        {
+          "Station": "4370",
+          "ARRTime": "01:37:00",
+          "DEPTime": "01:38:00",
+          "Order": "4"
+        },
+        {
+          "Station": "4380",
+          "ARRTime": "01:40:00",
+          "DEPTime": "01:40:30",
+          "Order": "5"
+        },
+        {
+          "Station": "4390",
+          "ARRTime": "01:43:00",
+          "DEPTime": "01:43:30",
+          "Order": "6"
+        },
+        {
+          "Station": "4400",
+          "ARRTime": "01:45:00",
+          "DEPTime": "01:50:00",
+          "Order": "7"
+        },
+        {
+          "Station": "4410",
+          "ARRTime": "01:52:00",
+          "DEPTime": "01:52:30",
+          "Order": "8"
+        },
+        {
+          "Station": "4420",
+          "ARRTime": "01:54:00",
+          "DEPTime": "01:55:00",
+          "Order": "9"
+        },
+        {
+          "Station": "4430",
+          "ARRTime": "01:57:30",
+          "DEPTime": "01:58:00",
+          "Order": "10"
+        },
+        {
+          "Station": "4440",
+          "ARRTime": "02:00:00",
+          "DEPTime": "02:01:00",
+          "Order": "11"
+        },
+        {
+          "Station": "4450",
+          "ARRTime": "02:04:30",
+          "DEPTime": "02:05:00",
+          "Order": "12"
+        },
+        {
+          "Station": "4460",
+          "ARRTime": "02:08:30",
+          "DEPTime": "02:09:30",
+          "Order": "13"
+        },
+        {
+          "Station": "4470",
+          "ARRTime": "02:13:30",
+          "DEPTime": "02:14:00",
+          "Order": "14"
+        },
+        {
+          "Station": "5000",
+          "ARRTime": "02:17:00",
+          "DEPTime": "02:18:00",
+          "Order": "15"
+        },
+        {
+          "Station": "5010",
+          "ARRTime": "02:21:00",
+          "DEPTime": "02:21:30",
+          "Order": "16"
+        },
+        {
+          "Station": "5020",
+          "ARRTime": "02:24:00",
+          "DEPTime": "02:24:30",
+          "Order": "17"
+        },
+        {
+          "Station": "5030",
+          "ARRTime": "02:27:00",
+          "DEPTime": "02:28:00",
+          "Order": "18"
+        },
+        {
+          "Station": "5040",
+          "ARRTime": "02:31:30",
+          "DEPTime": "02:32:00",
+          "Order": "19"
+        },
+        {
+          "Station": "5050",
+          "ARRTime": "02:37:00",
+          "DEPTime": "02:39:00",
+          "Order": "20"
+        }
+      ]
+    },
+    {
+      "Train": "3636",
+      "CarClass": "1131",
+      "Line": "0",
+      "LineDir": "0",
+      "TimeInfos": [
+        {
+          "Station": "4400",
+          "ARRTime": "01:30:00",
+          "DEPTime": "01:30:00",
+          "Order": "1"
+        },
+        {
+          "Station": "4390",
+          "ARRTime": "01:32:30",
+          "DEPTime": "01:33:00",
+          "Order": "2"
+        },
+        {
+          "Station": "4380",
+          "ARRTime": "01:35:30",
+          "DEPTime": "01:36:00",
+          "Order": "3"
+        },
+        {
+          "Station": "4370",
+          "ARRTime": "01:38:00",
+          "DEPTime": "01:39:00",
+          "Order": "4"
+        },
+        {
+          "Station": "4360",
+          "ARRTime": "01:41:00",
+          "DEPTime": "01:41:30",
+          "Order": "5"
+        },
+        {
+          "Station": "4350",
+          "ARRTime": "01:43:00",
+          "DEPTime": "01:43:30",
+          "Order": "6"
+        },
+        {
+          "Station": "4340",
+          "ARRTime": "01:46:00",
+          "DEPTime": "01:47:00",
+          "Order": "7"
+        },
+        {
+          "Station": "4330",
+          "ARRTime": "01:51:30",
+          "DEPTime": "01:52:30",
+          "Order": "8"
+        },
+        {
+          "Station": "4320",
+          "ARRTime": "01:56:00",
+          "DEPTime": "01:56:30",
+          "Order": "9"
+        },
+        {
+          "Station": "4310",
+          "ARRTime": "02:00:00",
+          "DEPTime": "02:01:00",
+          "Order": "10"
+        },
+        {
+          "Station": "4300",
+          "ARRTime": "02:07:00",
+          "DEPTime": "02:07:30",
+          "Order": "11"
+        },
+        {
+          "Station": "4290",
+          "ARRTime": "02:11:00",
+          "DEPTime": "02:11:30",
+          "Order": "12"
+        },
+        {
+          "Station": "4270",
+          "ARRTime": "02:14:30",
+          "DEPTime": "02:15:00",
+          "Order": "13"
+        },
+        {
+          "Station": "4260",
+          "ARRTime": "02:18:00",
+          "DEPTime": "02:18:30",
+          "Order": "14"
+        },
+        {
+          "Station": "4250",
+          "ARRTime": "02:20:30",
+          "DEPTime": "02:21:00",
+          "Order": "15"
+        },
+        {
+          "Station": "4220",
+          "ARRTime": "02:27:00",
+          "DEPTime": "02:30:00",
+          "Order": "16"
+        },
+        {
+          "Station": "4210",
+          "ARRTime": "02:33:00",
+          "DEPTime": "02:33:30",
+          "Order": "17"
+        },
+        {
+          "Station": "4200",
+          "ARRTime": "02:37:00",
+          "DEPTime": "02:38:00",
+          "Order": "18"
+        },
+        {
+          "Station": "4190",
+          "ARRTime": "02:43:00",
+          "DEPTime": "02:44:00",
+          "Order": "19"
+        },
+        {
+          "Station": "4180",
+          "ARRTime": "02:48:30",
+          "DEPTime": "02:49:00",
+          "Order": "20"
+        },
+        {
+          "Station": "4170",
+          "ARRTime": "02:52:00",
+          "DEPTime": "02:53:00",
+          "Order": "21"
+        },
+        {
+          "Station": "4160",
+          "ARRTime": "02:57:00",
+          "DEPTime": "02:57:30",
+          "Order": "22"
+        },
+        {
+          "Station": "4150",
+          "ARRTime": "03:00:00",
+          "DEPTime": "03:01:00",
+          "Order": "23"
+        },
+        {
+          "Station": "4140",
+          "ARRTime": "03:05:30",
+          "DEPTime": "03:06:00",
+          "Order": "24"
+        },
+        {
+          "Station": "4130",
+          "ARRTime": "03:09:30",
+          "DEPTime": "03:10:00",
+          "Order": "25"
+        },
+        {
+          "Station": "4120",
+          "ARRTime": "03:13:00",
+          "DEPTime": "03:14:00",
+          "Order": "26"
+        },
+        {
+          "Station": "4110",
+          "ARRTime": "03:20:00",
+          "DEPTime": "03:20:30",
+          "Order": "27"
+        },
+        {
+          "Station": "4100",
+          "ARRTime": "03:25:30",
+          "DEPTime": "03:26:00",
+          "Order": "28"
+        },
+        {
+          "Station": "4090",
+          "ARRTime": "03:28:30",
+          "DEPTime": "03:29:00",
+          "Order": "29"
+        },
+        {
+          "Station": "4080",
+          "ARRTime": "03:35:00",
+          "DEPTime": "03:35:00",
+          "Order": "30"
+        }
+      ]
+    },
+    {
+      "Train": "4421",
+      "CarClass": "1131",
+      "Line": "0",
+      "LineDir": "1",
+      "TimeInfos": [
+        {
+          "Station": "7190",
+          "ARRTime": "00:45:00",
+          "DEPTime": "00:45:00",
+          "Order": "1"
+        },
+        {
+          "Station": "7200",
+          "ARRTime": "00:49:30",
+          "DEPTime": "00:50:00",
+          "Order": "2"
+        },
+        {
+          "Station": "7210",
+          "ARRTime": "00:55:00",
+          "DEPTime": "00:56:00",
+          "Order": "3"
+        },
+        {
+          "Station": "7220",
+          "ARRTime": "01:00:00",
+          "DEPTime": "01:00:30",
+          "Order": "4"
+        },
+        {
+          "Station": "7230",
+          "ARRTime": "01:05:00",
+          "DEPTime": "01:05:00",
+          "Order": "5"
+        }
+      ]
+    },
+    {
+      "Train": "4422",
+      "CarClass": "1131",
+      "Line": "0",
+      "LineDir": "0",
+      "TimeInfos": [
+        {
+          "Station": "7190",
+          "ARRTime": "01:40:00",
+          "DEPTime": "01:40:00",
+          "Order": "1"
+        },
+        {
+          "Station": "7180",
+          "ARRTime": "01:45:30",
+          "DEPTime": "01:46:00",
+          "Order": "2"
+        },
+        {
+          "Station": "7170",
+          "ARRTime": "01:48:00",
+          "DEPTime": "01:48:30",
+          "Order": "3"
+        },
+        {
+          "Station": "7160",
+          "ARRTime": "01:51:00",
+          "DEPTime": "01:52:00",
+          "Order": "4"
+        },
+        {
+          "Station": "7150",
+          "ARRTime": "01:56:30",
+          "DEPTime": "01:57:00",
+          "Order": "5"
+        },
+        {
+          "Station": "7130",
+          "ARRTime": "02:03:00",
+          "DEPTime": "02:04:00",
+          "Order": "6"
+        },
+        {
+          "Station": "7120",
+          "ARRTime": "02:10:00",
+          "DEPTime": "02:10:00",
+          "Order": "7"
+        }
+      ]
+    },
+    {
+      "Train": "6691",
+      "CarClass": "1112",
+      "Line": "0",
+      "LineDir": "1",
+      "TimeInfos": [
+        {
+          "Station": "4340",
+          "ARRTime": "02:00:00",
+          "DEPTime": "02:00:00",
+          "Order": "1"
+        },
+        {
+          "Station": "4400",
+          "ARRTime": "02:08:00",
+          "DEPTime": "02:10:00",
+          "Order": "2"
+        },
+        {
+          "Station": "4440",
+          "ARRTime": "02:16:00",
+          "DEPTime": "02:17:00",
+          "Order": "3"
+        },
+        {
+          "Station": "5000",
+          "ARRTime": "02:30:00",
+          "DEPTime": "02:32:00",
+          "Order": "4"
+        },
+        {
+          "Station": "5050",
+          "ARRTime": "02:44:00",
+          "DEPTime": "02:46:00",
+          "Order": "5"
+        },
+        {
+          "Station": "5120",
+          "ARRTime": "03:08:00",
+          "DEPTime": "03:40:00",
+          "Order": "6"
+        },
+        {
+          "Station": "5220",
+          "ARRTime": "04:40:00",
+          "DEPTime": "04:55:00",
+          "Order": "7"
+        }
+      ]
     }
   ]
 }
